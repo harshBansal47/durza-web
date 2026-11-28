@@ -3,7 +3,7 @@
   "slug": "wearyourwords",
   "template": "guide",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Wear Your Words",
     "apiSlug": "wearyourwords",
@@ -19,8 +19,17 @@
   "hero": {
     "title": "Wear Your Words — Rhinestone-Embellished, Pearl & Wide-Leg Statement Jeans",
     "lead": "Hand-finished Indian statement denim—from crystal-scattered wide-leg silhouettes to sequin-lace cutouts designed to turn a basic white tee into a full outfit.",
-    "context": [],
-    "chips": [],
+    "context": [
+      "Heat-set rhinestones and pearl rivets hold up best when jeans are turned inside out in a mesh laundry bag and washed cold. High-heat machine drying weakens adhesive backing, so care is part of the purchase decision, not an afterthought.",
+      "Statement denim is also a fit decision: wide-leg and bootcut cuts are relaxed through the thigh and hem, so garment measurements matter more than the tagged waist size."
+    ],
+    "chips": [
+      "Rhinestone denim",
+      "Pearl trim",
+      "Flèur Bloom",
+      "Wide-leg",
+      "Wash care"
+    ],
     "cta": {
       "label": "Shop Official Store",
       "href": "/go/wearyourwords?src=store-page",
@@ -28,11 +37,24 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Independent label",
+      "body": "Dehradun-founded denim label focused on rhinestone, pearl and lace-embellished jeans."
+    },
+    {
+      "title": "Measure first",
+      "body": "Wide-leg cuts are relaxed through thigh and hem — compare garment measurements with a pair you own."
+    },
+    {
+      "title": "Cold wash only",
+      "body": "Inside-out washing in a mesh bag preserves heat-set embellishments and adhesive backing."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
-      "heading": "Find your match",
+      "heading": "Match your denim to the occasion",
       "options": [
         {
           "id": "rhinestone",
@@ -44,7 +66,12 @@
             "href": "/go/wearyourwords?src=matcher-rhinestone",
             "via": "go",
             "src": "matcher-rhinestone"
-          }
+          },
+          "bullets": [
+            "High-rise wide-leg cut balances the sparkle with a relaxed silhouette",
+            "Check crystal placement against where a bag or jacket will sit",
+            "Wash inside out in a mesh bag; never tumble dry high"
+          ]
         },
         {
           "id": "fleur",
@@ -56,7 +83,12 @@
             "href": "/go/wearyourwords?src=matcher-fleur",
             "via": "go",
             "src": "matcher-fleur"
-          }
+          },
+          "bullets": [
+            "Floral appliqué and lace cutouts make the jeans the outfit's focal point",
+            "Check lining and sheerness of the lace panel before buying",
+            "Keep delicate lace away from rough Velcro or zips in the wash"
+          ]
         },
         {
           "id": "pearl",
@@ -68,7 +100,12 @@
             "href": "/go/wearyourwords?src=matcher-pearl",
             "via": "go",
             "src": "matcher-pearl"
-          }
+          },
+          "bullets": [
+            "Matte pearl rivets read dressier than crystal without the same shine",
+            "Bootcut versions work with heels; wide-leg versions with flats",
+            "Inspect rivet fixation on arrival and avoid pulling at seams"
+          ]
         },
         {
           "id": "fresh",
@@ -80,9 +117,16 @@
             "href": "/go/wearyourwords?src=matcher-fresh",
             "via": "go",
             "src": "matcher-fresh"
-          }
+          },
+          "bullets": [
+            "Small-batch washes change more often than core styles",
+            "Compare the garment chart even if you know your size in another pair",
+            "Check whether a capsule piece uses the same embellishment care as core denim"
+          ]
         }
-      ]
+      ],
+      "eyebrow": "Use-case matcher",
+      "intro": "Four embellishment directions, with the fit and care question each one raises."
     },
     {
       "type": "lineup",
@@ -91,35 +135,43 @@
           "title": "Rhinestone & Diamante Wide-Leg Jeans",
           "meta": {
             "path": "/stores/wearyourwords#lineup-rhinestone"
-          }
+          },
+          "copy": "Crystal-scattered high-rise denim in ice blue and midnight black — the most overt party option in the range."
         },
         {
           "title": "Flèur Bloom & Sequinned Lace Jeans",
           "meta": {
             "path": "/stores/wearyourwords#lineup-fleur"
-          }
+          },
+          "copy": "Embroidered florals and lace side panels for outfits where the jeans are the centrepiece."
         },
         {
           "title": "Pearl-Trimmed Wide-Leg & Bootcut Fits",
           "meta": {
             "path": "/stores/wearyourwords#lineup-pearl"
-          }
+          },
+          "copy": "Structured high-waist denim with matte pearl rivets along seams and pockets — restrained enough for dinner."
         },
         {
           "title": "The Fresh Edit & Limited-Edition Capsule Denim",
           "meta": {
             "path": "/stores/wearyourwords#lineup-fresh"
-          }
+          },
+          "copy": "Small-batch seasonal washes and trending wide-leg silhouettes; check the exact drop before ordering."
         }
-      ]
+      ],
+      "eyebrow": "Catalogue",
+      "heading": "Browse the Wear Your Words collections",
+      "intro": "Four directions in the statement-denim catalogue."
     },
     {
       "type": "prose",
       "paragraphs": [
-        "Official Store Guide",
-        "Hand-finished Indian statement denim—from crystal-scattered wide-leg silhouettes to sequin-lace cutouts designed to turn a basic white tee into a full outfit.",
-        "Heat-set rhinestones and pearl rivets hold up best when jeans are turned inside out in a mesh laundry bag and washed cold—skipping high-heat machine dryers that weaken adhesive backing."
-      ]
+        "Heat-set rhinestones and pearl rivets hold up best when the jeans are turned inside out, fastened and washed cold in a mesh laundry bag. Tumble drying on high heat weakens the adhesive backing and can dull the finish long before the denim itself wears out.",
+        "Treat lace panels and floral appliqués as delicate surfaces: wash with similar soft fabrics, avoid rough fasteners in the drum, and dry in the shade. If a crystal or rivet arrives loose, raise it with the seller before the first wash rather than attempting a home repair."
+      ],
+      "eyebrow": "Care before purchase",
+      "heading": "Embellished denim needs a different wash routine"
     },
     {
       "type": "lineup",
@@ -135,7 +187,7 @@
         },
         {
           "title": "Small-Batch Statement Drops",
-          "copy": "Explore The Fresh Edit and limited-edition capsule denim for trending wide-leg washes and embellished silhouettes. Visual Category Lineup"
+          "copy": "Explore The Fresh Edit and limited-edition capsule denim for trending wide-leg washes and embellished silhouettes."
         }
       ]
     },
@@ -158,7 +210,8 @@
           "meta": {
             "id": "lineup-rhinestone",
             "benefit": "Crystal-scattered high-rise wide-leg denim for night-out looks."
-          }
+          },
+          "copy": "Crystal-scattered high-rise wide-leg denim for night-out looks."
         },
         {
           "title": "Flèur Bloom & Sequinned Lace",
@@ -175,7 +228,8 @@
           "meta": {
             "id": "lineup-fleur",
             "benefit": "Embroidered florals and delicate lace side-slit paneling."
-          }
+          },
+          "copy": "Embroidered florals and delicate lace side-slit paneling."
         },
         {
           "title": "Pearl-Trimmed Wide-Leg & Bootcut",
@@ -192,7 +246,8 @@
           "meta": {
             "id": "lineup-pearl",
             "benefit": "Structured high-waist denim with matte pearl rivet accents."
-          }
+          },
+          "copy": "Structured high-waist denim with matte pearl rivet accents."
         },
         {
           "title": "The Fresh Edit & Capsule Denim",
@@ -209,16 +264,22 @@
           "meta": {
             "id": "lineup-fresh",
             "benefit": "Small-batch seasonal washes and trending wide-leg silhouettes."
-          }
+          },
+          "copy": "Small-batch seasonal washes and trending wide-leg silhouettes."
         }
       ]
     },
     {
       "type": "tips",
       "items": [
-        "Shop on Wear Your Words",
-        "Statement Wide-Leg Denim · Indian Label · Wash-Care Guide"
-      ]
+        "Measure your natural high waist and hips in inches, then compare with the garment chart on the product page — not just the tagged size.",
+        "Wide-leg cuts sit relaxed through the thigh and hem; if you want a cleaner line, compare the ankle opening as well as the waist.",
+        "Decide where the embellishment will sit under your usual bag, jacket or dupatta before choosing crystal-placed styles.",
+        "Turn jeans inside out, fasten the zip and wash on a cold delicate cycle in a mesh bag; air-dry in the shade.",
+        "Check the store's exchange policy for embellished pieces before ordering more than one size."
+      ],
+      "eyebrow": "Fit & care checks",
+      "heading": "Before you order statement denim"
     },
     {
       "type": "cta",
@@ -227,21 +288,24 @@
         "href": "/go/wearyourwords?src=store-page",
         "via": "go",
         "src": "store-page"
-      }
+      },
+      "eyebrow": "Official store",
+      "heading": "Browse the full statement-denim edit",
+      "text": "Explore rhinestone, pearl, lace and capsule washes directly on wearyourwords.in, and confirm measurements and wash care on the product page."
     },
     {
       "type": "prose",
       "heading": "Find your Wear Your Words fit",
       "paragraphs": [
-        "Select a tab to explore statement denim styles and shop via tracked links to the official store.",
-        "Statement Wide-Leg Denim · Indian Label · Wash-Care Guide"
+        "Start with the occasion: crystal-scattered wide-legs for a night out, pearl-trimmed denim for something quieter, lace cutouts when the jeans are the whole look, or The Fresh Edit when you want the newest wash.",
+        "Then check the garment measurements and care instructions on the exact product page. Embellished denim rewards a little preparation more than a faster checkout."
       ]
     },
     {
       "type": "prose",
-      "heading": "Buyer FAQs & related links",
+      "heading": "Related wardrobe reading",
       "paragraphs": [
-        "Curated internal links"
+        "The links below are editorial context for comparing denim styles and building outfits. Product availability, pricing and returns stay with the official store."
       ]
     },
     {
@@ -263,7 +327,9 @@
           "label": "Fashion category",
           "href": "/categories/fashion"
         }
-      ]
+      ],
+      "eyebrow": "Keep exploring",
+      "heading": "Adjacent denim guides"
     }
   ],
   "faqs": [
@@ -274,6 +340,14 @@
     {
       "question": "How should I wash rhinestone and pearl-embellished jeans?",
       "answer": "Turn the jeans inside out, fasten the zip/button, hand-wash or machine-wash on a cold delicate cycle, and air-dry flat or on a hanger in the shade."
+    },
+    {
+      "question": "Will rhinestones survive regular washing?",
+      "answer": "They can, with care: turn the jeans inside out, fasten them, use a cold delicate cycle in a mesh bag and air-dry in the shade. Avoid high-heat tumble drying, which loosens heat-set backing over time."
+    },
+    {
+      "question": "How do wide-leg jeans change size selection?",
+      "answer": "Wide-leg jeans are cut relaxed through the thigh and hem, so the tagged waist is only part of the fit story. Compare the garment's waist, hip, thigh and inseam measurements with a pair that already fits you."
     }
   ],
   "links": [],
@@ -290,7 +364,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)",
+      "Editorial pass: wearyourwords: rewrote matcher/catalogue/tips from collapsed labels into embellishment-care and sizing guidance; preserved all four images, tracked CTAs and original FAQs."
     ],
     "chrome": []
   },

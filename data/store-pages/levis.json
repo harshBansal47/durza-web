@@ -21,9 +21,17 @@
     "title": "Levi's India — 501® Originals, 511™ Slim & Denim Fit Decoder",
     "lead": "Find your exact waist-and-inseam fit across iconic straight, slim, and tapered selvedge denim—direct from Levi's official India store.",
     "context": [
-      "511™ Slim runs straight from knee to ankle to sit cleanly over sneakers, while 512™ Slim Taper narrows below the knee to spotlight Chelsea boots and low-top court shoes."
+      "511™ Slim runs straight from knee to ankle to sit cleanly over sneakers, while 512™ Slim Taper narrows below the knee to spotlight Chelsea boots and low-top court shoes.",
+      "Levi's fits are best decoded by numbers. Waist and inseam decide how a pair sits, while the cut — straight, slim or tapered — decides how it falls from knee to hem.",
+      "Fabric changes the feel as much as the fit number. Rigid cotton holds a shape and fades over time; stretch blends move more readily. Check the exact product page before assuming two pairs with the same number feel alike."
     ],
-    "chips": [],
+    "chips": [
+      "501® Original",
+      "511™ Slim",
+      "512™ Slim Taper",
+      "Trucker jackets",
+      "Waist & inseam"
+    ],
     "cta": {
       "label": "Visit Official Store",
       "href": "/go/levis?src=store-page",
@@ -31,7 +39,20 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Fit by silhouette",
+      "body": "501® is straight and classic, 511™ is slim through the leg, and 512™ tapers below the knee."
+    },
+    {
+      "title": "Numbers first",
+      "body": "Match waist and inseam to a pair you already own before choosing a wash."
+    },
+    {
+      "title": "Fabric changes feel",
+      "body": "Check cotton content and stretch on the exact product page."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
@@ -89,6 +110,60 @@
           }
         }
       ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Denim guide",
+      "heading": "How to read a Levi's fit",
+      "paragraphs": [
+        "The 501® Original is the straight-leg reference: a button fly, a classic rise and a leg that falls evenly from knee to hem. The 505™ keeps a similar easy shape with a different front closure. Both suit someone who wants room through the calf without a tapered finish.",
+        "The 511™ Slim sits closer through the thigh and continues slim to the ankle, which works neatly over sneakers. The 512™ Slim Taper keeps room at the thigh and narrows below the knee, better suited to Chelsea boots or low-profile shoes. Compare the leg opening on the exact product page before choosing.",
+        "Waist and inseam matter more than the fit name. If you are between sizes, check the fabric composition and stretch: rigid denim can feel snug at first, while stretch blends settle differently. Women's fits such as Ribcage and Wedgie use their own rise and hip measurements, so use the dedicated size chart."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Fit decoder",
+      "heading": "Which Levi's silhouette fits your wardrobe?",
+      "columns": [
+        "Fit",
+        "Silhouette",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "501® / 505™",
+          "Classic straight leg",
+          "Rise, waist and inseam; rigid versus stretch fabric"
+        ],
+        [
+          "511™ Slim",
+          "Slim from hip to ankle",
+          "Thigh room and leg opening over shoes"
+        ],
+        [
+          "512™ Slim Taper",
+          "Tapered below the knee",
+          "Knee fit and hem width"
+        ],
+        [
+          "Trucker jackets",
+          "Heritage outerwear layers",
+          "Chest size, sleeve length and layering room"
+        ]
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you order",
+      "heading": "A short denim checklist",
+      "items": [
+        "Measure a pair of jeans that already fits and compare waist, rise and inseam.",
+        "Decide the silhouette first — straight, slim or tapered — then choose the wash.",
+        "Check fabric composition: rigid cotton and stretch denim fit differently.",
+        "Wash dark denim inside out in cold water and air-dry in the shade.",
+        "Confirm the exact inseam, return terms and final amount on levi.in."
+      ]
     }
   ],
   "faqs": [
@@ -99,6 +174,14 @@
     {
       "question": "How should I wash raw or dark-indigo Levi's denim to prevent fading?",
       "answer": "Turn jeans inside out, wash cold with minimal detergent only when needed, and air-dry in the shade—avoiding hot water and tumble dryers."
+    },
+    {
+      "question": "How do I choose the right inseam?",
+      "answer": "Measure the inside leg of a pair that sits the way you like and match it to the product's inseam. Shoe height and whether you prefer a clean hem or a slight break both change the right number."
+    },
+    {
+      "question": "Will rigid denim stretch after a few wears?",
+      "answer": "Rigid cotton denim often softens and moulds with wear, but it does not become a different size. Check the fabric composition and fit notes on the exact product page before sizing down."
     }
   ],
   "links": [

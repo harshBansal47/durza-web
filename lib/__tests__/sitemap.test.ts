@@ -258,7 +258,9 @@ describe("sitemap shards (D1)", () => {
   });
 
   it("keeps custom priority for template-backed store pages", async () => {
-    listCoupons.mockResolvedValue(emptyPage);
+    // Parity with the page's metadata: a curated page only belongs in the
+    // sitemap when its store has live offers.
+    listCoupons.mockResolvedValue({ ...emptyPage, total: 1, items: [makeCoupons(1)[0]] });
     listStores.mockResolvedValue({
       items: [{
         id: "lavie-world",

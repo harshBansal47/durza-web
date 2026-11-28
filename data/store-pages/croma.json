@@ -21,9 +21,17 @@
     "title": "Croma — Tata Electronics, Home Appliances & ZipCare Protection",
     "lead": "Compare inverter split ACs, 4K OLED TVs, MacBooks, and kitchen appliances on Croma.com—with same-day express delivery or local Croma store pickup.",
     "context": [
-      "A 5-star inverter AC's ISEER rating measures seasonal cooling efficiency across varying outdoor temperatures—paying off most in bedrooms running 8+ hours every night from March to October."
+      "A 5-star inverter AC's ISEER rating measures seasonal cooling efficiency across varying outdoor temperatures—paying off most in bedrooms running 8+ hours every night from March to October.",
+      "Delivery and installation are part of the purchase decision for large appliances. Check whether the product page offers express delivery, store pickup and standard installation for your PIN code before comparing models.",
+      "Extended protection is separate from the manufacturer warranty. Read what ZipCare actually covers, how claims are made and whether the plan suits the appliance before adding it to the cart."
     ],
-    "chips": [],
+    "chips": [
+      "Split ACs",
+      "OLED & QLED TVs",
+      "Laptops & phones",
+      "ZipCare plans",
+      "Store pickup"
+    ],
     "cta": {
       "label": "Visit Official Store",
       "href": "/go/croma?src=store-page",
@@ -31,7 +39,20 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Compare efficiency",
+      "body": "For inverter ACs, read the ISEER rating and room-size guidance rather than star rating alone."
+    },
+    {
+      "title": "Check installation",
+      "body": "Confirm standard installation inclusions and any additional work required for your home."
+    },
+    {
+      "title": "Separate protection",
+      "body": "ZipCare is an optional plan; read its coverage against the manufacturer warranty on the listing."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
@@ -89,16 +110,78 @@
           }
         }
       ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Electronics guide",
+      "heading": "How to choose at Croma",
+      "paragraphs": [
+        "Start with the room, not the star rating. An inverter split AC is sized by room volume and heat load; the ISEER rating describes seasonal efficiency, while tonnage and installation conditions decide whether it cools comfortably. Check the product page for capacity, copper condenser details and what standard installation includes.",
+        "For TVs, decide the screen size and viewing distance first, then compare panel type, refresh rate and HDR support. A large OLED suits a darker room; a bright hall may favour a brighter QLED. Soundbar compatibility and wall-mount requirements deserve the same attention as the panel.",
+        "For laptops and phones, compare the exact processor, memory, storage and warranty rather than the family name. Payment offers, exchange values and Croma store pickup are eligibility-dependent — confirm them in the Croma.com checkout for your PIN code."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Category map",
+      "heading": "Which Croma category fits your need?",
+      "columns": [
+        "Need",
+        "Croma category",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "Cool a bedroom through summer",
+          "Inverter split ACs",
+          "Tonnage, ISEER, copper condenser and installation terms"
+        ],
+        [
+          "Upgrade a home theatre",
+          "4K OLED / QLED TVs and soundbars",
+          "Viewing distance, panel type, mounts and HDMI ports"
+        ],
+        [
+          "Work or study on a new machine",
+          "Laptops and tablets",
+          "Exact CPU, RAM, storage and warranty"
+        ],
+        [
+          "Replace a large appliance",
+          "Refrigerators and washing machines",
+          "Dimensions, doorstep delivery and installation"
+        ]
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you check out",
+      "heading": "A short Croma checklist",
+      "items": [
+        "Measure the room or doorway before ordering an AC, fridge or washing machine.",
+        "Compare the exact SKU specifications — family names can cover several configurations.",
+        "Check PIN-code delivery, express pickup and installation slots on the product page.",
+        "Read ZipCare coverage separately from the manufacturer warranty shown on the listing.",
+        "Confirm exchange eligibility and the final payable amount in the Croma.com checkout."
+      ]
     }
   ],
   "faqs": [
     {
       "question": "What is Croma ZipCare?",
-      "answer": "ZipCare is Croma's official extended warranty and accidental/liquid damage protection plan that extends coverage beyond the manufacturer's standard 1-year warranty."
+      "answer": "ZipCare is Croma's optional extended-protection plan, covering eligible defects and accidental damage beyond the manufacturer warranty shown on the product page. Check the exact plan terms, claim process and exclusions before adding it."
     },
     {
       "question": "Can I pick up an online Croma.com order from a nearby store?",
       "answer": "On eligible SKUs and PIN codes, Croma offers Express Store Pickup so you can inspect and collect your device at a local Croma showroom."
+    },
+    {
+      "question": "What should I compare between two inverter ACs?",
+      "answer": "Compare tonnage against room size, ISEER rating, condenser type, noise figures and the standard installation terms. The star label alone does not tell you how well a unit will suit your room."
+    },
+    {
+      "question": "Does store pickup work for every Croma order?",
+      "answer": "Store pickup is offered on eligible SKUs and PIN codes. Check the delivery options on the exact product page; larger appliances may require scheduled delivery and installation instead."
     }
   ],
   "links": [

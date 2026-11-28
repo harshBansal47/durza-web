@@ -106,7 +106,9 @@ function timeoutSignal(timeoutMs = REQUEST_TIMEOUT_MS): AbortSignal | undefined 
 
 function cacheTagsForPath(path: string): string[] {
   if (path.startsWith("/editorial")) {
-    const match = path.match(/content_type=([a-z-]+)/);
+    // content_type can contain an underscore (`store_page`); a detail URL such
+    // as /editorial/store_page/store-asus has no query string at all.
+    const match = path.match(/content_type=([a-z_-]+)/) ?? path.match(/^\/editorial\/([a-z_-]+)\//);
     return match ? ["editorial", `editorial:${match[1]}`] : ["editorial"];
   }
   if (path.startsWith("/coupons")) {

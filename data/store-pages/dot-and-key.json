@@ -21,9 +21,17 @@
     "title": "Dot & Key — Gel Sunscreens & Barrier Actives Built for Indian Weather",
     "lead": "Lightweight SPF 50 PA++++ sunscreens and ceramide moisturizers that sink in fast without leaving a chalky white cast in 38°C humidity.",
     "context": [
-      "PA++++ measures UVA protection—the rays that cause tanning and dark spots through window glass even on cloudy monsoon afternoons."
+      "PA++++ measures UVA protection—the rays that cause tanning and dark spots through window glass even on cloudy monsoon afternoons.",
+      "Dot & Key builds routines around Indian weather: lightweight sunscreens for humid days, ceramide moisturisers for a stressed barrier, and targeted actives for tone and breakouts. Introduce one active at a time so you can tell what is working.",
+      "SPF, PA rating and ingredient percentages are useful comparison points, but patch-testing and reading the exact product page matter more than a generic routine chart."
     ],
-    "chips": [],
+    "chips": [
+      "SPF 50 PA++++",
+      "Ceramide barrier care",
+      "Vitamin C serum",
+      "Cica & salicylic",
+      "Routine checks"
+    ],
     "cta": {
       "label": "Visit Official Store",
       "href": "/go/dot-and-key?src=store-page",
@@ -31,7 +39,20 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Texture matters",
+      "body": "Gel sunscreens suit humid weather; check the finish and white-cast notes on the exact product."
+    },
+    {
+      "title": "Barrier first",
+      "body": "Ceramide moisturisers support a compromised barrier before stronger actives are introduced."
+    },
+    {
+      "title": "One active at a time",
+      "body": "Add new treatments gradually and patch-test when you have sensitive skin."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
@@ -93,16 +114,78 @@
           }
         }
       ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Skincare guide",
+      "heading": "Build a routine, not a shelf",
+      "paragraphs": [
+        "A workable morning routine is simple: cleanse, treat where needed, moisturise, then apply a broad-spectrum sunscreen. The Watermelon Cooling sunscreen is positioned as a light gel for humid weather; check the SPF and PA details on the exact product page and reapply as directed during long sun exposure.",
+        "If your skin feels tight or over-exfoliated, pause strong actives and focus on gentle cleansing plus ceramide support. Vitamin C can help with uneven tone and niacinamide with oil control, but combining several new products at once makes it hard to know what is helping.",
+        "For breakouts, the cica and salicylic range is one option to compare; read the concentration, skin-type notes and usage directions before adding it. Patch-test new formulas, and confirm pack sizes, combo eligibility and pricing on the official dotandkey.com checkout."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Concern map",
+      "heading": "Which Dot & Key routine fits your concern?",
+      "columns": [
+        "Concern",
+        "Product family",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "Daily sun in humid weather",
+          "Watermelon Cooling sunscreen",
+          "SPF/PA details, texture and reapplication guidance"
+        ],
+        [
+          "Tight or over-exfoliated skin",
+          "Ceramide barrier repair and gentle cleanser",
+          "Ceramide list, fragrance and skin-type notes"
+        ],
+        [
+          "Dullness and uneven tone",
+          "Vitamin C and E serum",
+          "Concentration, stability notes and patch-test advice"
+        ],
+        [
+          "Breakouts and clogged pores",
+          "Cica and salicylic acid range",
+          "Salicylic percentage and usage frequency"
+        ]
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you add to cart",
+      "heading": "A short skincare checklist",
+      "items": [
+        "Read the ingredient list and product directions on the exact variant you are buying.",
+        "Introduce one new active at a time and patch-test if your skin is sensitive.",
+        "Check the SPF and PA rating for the sunscreen variant, not only the product family name.",
+        "Compare pack sizes and combos by cost per use rather than the headline bottle count.",
+        "Confirm current pricing, batch information and return terms on the official store."
+      ]
     }
   ],
   "faqs": [
     {
       "question": "Why order from dotandkey.com instead of marketplaces?",
-      "answer": "Official site carries the newest batch dates, full travel-size trial kits, and sitewide multi-product combo tiers."
+      "answer": "The official site is the clearest place to check current batch information, trial sizes, combo eligibility and the full product range. Compare pack sizes and final cart terms there; marketplace listings can vary by seller."
     },
     {
       "question": "How do I layer Dot & Key actives safely?",
       "answer": "Apply watery serums (Vitamin C or Niacinamide) on clean skin first, lock in with Ceramide moisturizer, and finish with two fingers' worth of SPF 50 every morning."
+    },
+    {
+      "question": "Can I use vitamin C and niacinamide together?",
+      "answer": "Many routines use both, but tolerance varies. Introduce one product at a time, read the directions on the exact formulations and stop or reduce use if your skin becomes irritated."
+    },
+    {
+      "question": "How much sunscreen should I apply?",
+      "answer": "Follow the directions on your specific product and reapply during prolonged sun exposure. A lightweight gel texture can make regular use easier in humid weather, but the stated SPF and PA rating still matter."
     }
   ],
   "links": [

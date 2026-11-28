@@ -17,7 +17,8 @@ import type { CouponPublic, EditorialContent, EditorialType } from "@/lib/types"
 import { editorialPath } from "@/lib/editorial-path";
 import { TOPICS } from "@/lib/topics";
 import { CUSTOM_STORE_SLUGS } from "@/lib/custom-store-pages";
-import { hasStorePageDoc } from "@/lib/store-pages/registry";
+import { storeIndexability } from "@/lib/custom-store-metadata";
+import { publishedStorePageSlugs } from "@/lib/store-pages/editorial-slugs";
 
 /**
  * Store slugs that permanently redirect to a canonical store URL.
@@ -127,23 +128,51 @@ export function sitemapUrlKey(value: string): string {
   }
 }
 
-const STATIC_URL_KEYS = new Set(
-  STATIC_PAGES.filter((entry) => entry.url.startsWith(SITE_URL)).map((entry) =>
-    sitemapUrlKey(entry.url),
-  ),
-);
+/**
+ * Only a top-level `/stores/{slug}` is a store page. Curated tool paths such as
+ * `/stores/firstcry/baby-gear-finder` are separate pages and stay unconditional.
+ */
+const TOP_LEVEL_STORE_PATH = /^\/stores\/([a-z0-9][a-z0-9-]*)$/;
+
+function topLevelStoreSlug(url: string): string | null {
+  try {
+    const pathname = new URL(url).pathname.replace(/\/+$/, "");
+    return TOP_LEVEL_STORE_PATH.exec(pathname)?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Apply the same live-offer verdict the dynamic `stores` shard uses to the
+ * hand-picked store URLs. The result also defines static ownership: a store
+ * dropped here must not be re-added by another shard.
+ */
+async function indexableStaticPages(): Promise<MetadataRoute.Sitemap> {
+  const checked = await Promise.all(
+    STATIC_PAGES.map(async (entry) => {
+      const slug = topLevelStoreSlug(entry.url);
+      if (!slug || (await storeIndexability(slug))) return entry;
+      return null;
+    }),
+  );
+  return checked.filter((entry): entry is MetadataRoute.Sitemap[number] => entry !== null);
+}
 
 /** A sitemap may only advertise URLs on this site, once. */
 function dedupeEntries(
   entries: MetadataRoute.Sitemap,
-  { excludeStatic = true }: { excludeStatic?: boolean } = {},
+  {
+    excludeStatic,
+    staticKeys,
+  }: { excludeStatic: boolean; staticKeys: ReadonlySet<string> },
 ): MetadataRoute.Sitemap {
   const seen = new Set<string>();
   return entries.filter((entry) => {
     if (!entry.url.startsWith(SITE_URL)) return false;
     const key = sitemapUrlKey(entry.url);
     if (seen.has(key)) return false;
-    if (excludeStatic && STATIC_URL_KEYS.has(key)) return false;
+    if (excludeStatic && staticKeys.has(key)) return false;
     seen.add(key);
     return true;
   });
@@ -191,9 +220,12 @@ async function indiaRelevantStoreIds(): Promise<Set<string>> {
   return new Set(allowedStoreIds(allStores));
 }
 
-async function shardEntriesUnfiltered({ kind, chunk }: SitemapId): Promise<MetadataRoute.Sitemap> {
+async function shardEntriesUnfiltered(
+  { kind, chunk }: SitemapId,
+  staticPages: MetadataRoute.Sitemap,
+): Promise<MetadataRoute.Sitemap> {
   const skip = chunk * SITEMAP_CHUNK_SIZE;
-  if (kind === "static") return STATIC_PAGES;
+  if (kind === "static") return staticPages;
   if (kind === "coupons") {
     // Fetch the allowed store IDs once so we can filter coupons from non-India stores.
     // HOMEPAGE_EXCLUDED_STORE_SLUGS excludes global/non-India programs from listing pages;
@@ -235,31 +267,36 @@ async function shardEntriesUnfiltered({ kind, chunk }: SitemapId): Promise<Metad
       skip,
       SITEMAP_CHUNK_SIZE,
     );
-    // Use the SAME predicate as the store page's generateMetadata: a description
-    // that is only Admitad program boilerplate is not shopper-facing copy, so a
-    // store with no live offers and boilerplate copy is `noindex` on the page and
-    // must not be submitted here. Custom-designed pages always carry unique
-    // content and are indexable by design.
-    return stores
-      .filter((store) => {
-        if (REDIRECTED_STORE_ALIAS_SLUGS.has(store.slug)) return false;
-        if (!isHomepageIndiaRelevant(store.slug)) return false;
-        const custom = store.slug !== "hok-makeup" && CUSTOM_STORE_SLUGS.has(store.slug);
-        return custom || isIndexableStore(store.offer_count, cleanStoreDescription(store.description));
-      })
-      .map((store) => {
-        const curated =
-          store.slug !== "hok-makeup" &&
-          (CUSTOM_STORE_SLUGS.has(store.slug) || hasStorePageDoc(store.slug));
+    // Use the SAME verdict as each store page's generateMetadata: a custom or
+    // template-backed page with no live offers is `noindex,follow` and must not
+    // be submitted here. The generic template keeps its thin-page predicate.
+    // Published store-page slugs come from the editorial API when the pilot is
+    // enabled (fail-closed); with it off, the legacy registry is used as before.
+    const editorialSlugs = await publishedStorePageSlugs();
+    const entries = await Promise.all(
+      stores.map(async (store) => {
+        if (REDIRECTED_STORE_ALIAS_SLUGS.has(store.slug)) return null;
+        if (!isHomepageIndiaRelevant(store.slug)) return null;
+        const handWritten = store.slug !== "hok-makeup" && CUSTOM_STORE_SLUGS.has(store.slug);
+        const templated = editorialSlugs.has(store.slug);
+        if (!handWritten && !templated) {
+          const description = cleanStoreDescription(store.description);
+          if (!isIndexableStore(store.offer_count, description)) return null;
+        }
+        if ((handWritten || templated) && !(await storeIndexability(store.slug, { storeId: store.id }))) {
+          return null;
+        }
         return {
           url: `${SITE_URL}/stores/${store.slug}`,
           // No honest per-page "last changed" signal exists for stores — so no lastmod.
           changeFrequency: "weekly" as const,
           // Curated brand pages — hand-written or template-backed — carry unique
           // tools and FAQs; give them the same weight as editorial pages.
-          priority: curated ? 0.8 : 0.6,
+          priority: handWritten || templated ? 0.8 : 0.6,
         };
-      });
+      }),
+    );
+    return entries.filter((entry): entry is NonNullable<typeof entry> => entry !== null);
   }
   if (kind === "sales") {
     const series = await api.listSales();
@@ -335,9 +372,17 @@ async function shardEntriesUnfiltered({ kind, chunk }: SitemapId): Promise<Metad
  * index's reported counts match what each shard actually serves.
  */
 export async function shardEntries(shard: SitemapId): Promise<MetadataRoute.Sitemap> {
-  // The static shard owns those URLs; only dynamic shards skip them.
-  return dedupeEntries(await shardEntriesUnfiltered(shard), {
+  // Build once per shard so static ownership reflects the *filtered* static
+  // list: a noindex store is neither published here nor re-added dynamically.
+  const staticPages = await indexableStaticPages();
+  const staticKeys = new Set(
+    staticPages
+      .filter((entry) => entry.url.startsWith(SITE_URL))
+      .map((entry) => sitemapUrlKey(entry.url)),
+  );
+  return dedupeEntries(await shardEntriesUnfiltered(shard, staticPages), {
     excludeStatic: shard.kind !== "static",
+    staticKeys,
   });
 }
 

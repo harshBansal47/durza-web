@@ -21,9 +21,17 @@
     "title": "Reliance Digital — Electronics, Large Appliances & resQ Installation",
     "lead": "Order smartphones, laptops, refrigerators, and washing machines on reliancedigital.in with multi-bank instant discounts and resQ technician setup.",
     "context": [
-      "Buying a split AC or front-load washing machine from a retailer with its own service network (resQ) means delivery and wall-mount/plumbing installation stay coordinated under one order."
+      "Buying a split AC or front-load washing machine from a retailer with its own service network (resQ) means delivery and wall-mount/plumbing installation stay coordinated under one order.",
+      "For large appliances, the retailer's service network can matter as much as the brand. Reliance Digital's resQ teams coordinate delivery and technician installation, but inclusions and slot availability still depend on your PIN code.",
+      "Payment offers and exchange valuations are checkout decisions. Compare the final payable amount with and without each option rather than assuming a headline benefit applies to every cart."
     ],
-    "chips": [],
+    "chips": [
+      "Smartphones",
+      "Laptops",
+      "Inverter ACs",
+      "Large appliances",
+      "resQ service"
+    ],
     "cta": {
       "label": "Visit Official Store",
       "href": "/go/reliance-digital?src=store-page",
@@ -31,7 +39,20 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "One-order coordination",
+      "body": "Check how delivery and resQ installation are scheduled for large appliances."
+    },
+    {
+      "title": "Exact configurations",
+      "body": "Compare processor, RAM, storage and warranty on the specific SKU."
+    },
+    {
+      "title": "Checkout decides",
+      "body": "Payment offers, exchange values and final amounts are confirmed in the cart."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
@@ -89,6 +110,60 @@
           }
         }
       ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Electronics guide",
+      "heading": "How to choose at Reliance Digital",
+      "paragraphs": [
+        "For phones and laptops, start with the exact configuration. Two models in the same family can differ in memory, storage and display, and the official listing is the place to confirm processor, warranty and included accessories.",
+        "For ACs, refrigerators and washing machines, measure the space and check delivery constraints before ordering. Door width, wall-mount location, drain access and voltage stability can all affect installation; resQ handles service coordination, but the product page lists what standard installation includes.",
+        "Bank discounts, EMI options and exchange values are evaluated at checkout. Compare the final payable amount and read the warranty and return terms on the exact listing rather than relying on a generic promotion summary."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Category map",
+      "heading": "Which Reliance Digital category fits your need?",
+      "columns": [
+        "Need",
+        "Category",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "A new phone or watch",
+          "Smartphones and wearables",
+          "Storage band, network support and exchange eligibility"
+        ],
+        [
+          "Study or work laptop",
+          "Thin-and-light and gaming laptops",
+          "Exact CPU, RAM, storage and warranty"
+        ],
+        [
+          "Cool a room",
+          "Inverter split ACs",
+          "Tonnage, energy rating and installation inclusions"
+        ],
+        [
+          "Replace a washer or fridge",
+          "Large appliances",
+          "Dimensions, delivery route and resQ installation"
+        ]
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you check out",
+      "heading": "A short Reliance Digital checklist",
+      "items": [
+        "Measure the intended space and access route before ordering a large appliance.",
+        "Confirm exact storage, memory and colour for the SKU you are buying.",
+        "Check whether resQ installation is included for your PIN code and product.",
+        "Compare exchange values and payment offers against the final cart amount.",
+        "Read the manufacturer warranty and any optional care plan separately."
+      ]
     }
   ],
   "faqs": [
@@ -99,6 +174,14 @@
     {
       "question": "How do bank instant discounts apply on reliancedigital.in?",
       "answer": "Select an eligible credit/debit card or EMI option on the payment step to verify live minimum-cart thresholds and instant discount caps."
+    },
+    {
+      "question": "What should I measure before ordering a washing machine?",
+      "answer": "Measure the installation space, doorway width and the path from the entrance to the room. Check the product's dimensions and whether the model needs a dedicated drain or voltage stabiliser."
+    },
+    {
+      "question": "How do I compare laptop configurations on Reliance Digital?",
+      "answer": "Look past the model family and compare processor, RAM, storage, display and warranty on the exact SKU. Check the final cart amount after any eligible payment or exchange option."
     }
   ],
   "links": [

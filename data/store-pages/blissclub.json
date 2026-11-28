@@ -21,9 +21,17 @@
     "title": "BlissClub — Technical Activewear Engineered for Indian Body Types",
     "lead": "Squat-proof 4-way stretch leggings with deep phone pockets, zero-camel-toe gussets, and breathable Cloud9 fabrics made for Indian weather.",
     "context": [
-      "A diamond-shaped crotch gusset and flatlock seams prevent thigh chafing and front-seam riding during deep squats, brisk walks, and humid yoga flows."
+      "A diamond-shaped crotch gusset and flatlock seams prevent thigh chafing and front-seam riding during deep squats, brisk walks, and humid yoga flows.",
+      "Activewear fit is a combination of fabric, rise and pocket placement. High-waist leggings stay put during squats; flatlock seams and a gusset reduce rubbing on long walks or humid yoga sessions.",
+      "Support level matters as much as style. A high-impact bra suits running, while a softer brushed fabric may be better for lounge and low-impact studio work."
     ],
-    "chips": [],
+    "chips": [
+      "Ultimate Leggings",
+      "Cloud9 bras",
+      "Flared yoga pants",
+      "Travel co-ords",
+      "Indian fit"
+    ],
     "cta": {
       "label": "Visit Official Store",
       "href": "/go/bliss-club?src=store-page",
@@ -31,7 +39,20 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Pockets that work",
+      "body": "Deep thigh pockets are designed to hold a phone without bouncing during a workout."
+    },
+    {
+      "title": "Seams and gusset",
+      "body": "Flatlock seams and a gusset help reduce chafing and front-seam ride during movement."
+    },
+    {
+      "title": "Match support",
+      "body": "Choose bras by impact level, not only by colour or style name."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
@@ -89,6 +110,60 @@
           }
         }
       ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Activewear guide",
+      "heading": "Fit, fabric and pocket logic",
+      "paragraphs": [
+        "The Ultimate Leggings are built around a high waist, four-way stretch and deep pockets for a phone during workouts or errands. Opacity depends on fabric density and fit, so check the fabric description and size chart rather than relying on a product photo alone.",
+        "For yoga, Pilates and lounge, the flared pants and Cloud9 tights trade compression for a softer brushed feel. If you run or do high-impact sessions, look at the support level, strap width and padding of the Limitless and Cloud9 bras instead of choosing by style name.",
+        "Travel co-ords are about wrinkle resistance and easy layering after a flight. Wash activewear according to the care label — cold water and air-drying help preserve stretch and shape — and confirm current sizes, colours and pricing on the official blissclub.com store."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Activity map",
+      "heading": "Which BlissClub fit suits your day?",
+      "columns": [
+        "Activity",
+        "Best-fit product",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "Gym, running and errands",
+          "Ultimate Leggings",
+          "Opacity, pocket depth and waist fit"
+        ],
+        [
+          "Yoga, Pilates and lounge",
+          "Flared pants and Cloud9 tights",
+          "Fabric feel, rise and length"
+        ],
+        [
+          "High- and medium-impact training",
+          "Limitless and Cloud9 bras",
+          "Support level, straps and padding"
+        ],
+        [
+          "Travel and airport layers",
+          "Co-ords and straight-leg trackpants",
+          "Wrinkle resistance and layering comfort"
+        ]
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you order",
+      "heading": "A short activewear checklist",
+      "items": [
+        "Measure your natural waist and fullest hip against the size chart on each product page.",
+        "Choose compression level based on your activity, not just the style name.",
+        "Check pocket depth and phone dimensions if pockets are part of your reason to buy.",
+        "Wash cold and air-dry where the care label allows, to protect stretch and shape.",
+        "Confirm current colours, sizes and return terms on the official store."
+      ]
     }
   ],
   "faqs": [
@@ -99,6 +174,14 @@
     {
       "question": "How do I pick the right size on blissclub.com?",
       "answer": "Measure your natural waist and fullest hip against BlissClub's Indian size chart on each PDP; size down only if you prefer high compression."
+    },
+    {
+      "question": "How do I care for leggings to keep their shape?",
+      "answer": "Follow the care label, wash cold with minimal detergent and air-dry where allowed. Heat and harsh wringing can weaken stretch fibres over time."
+    },
+    {
+      "question": "What does squat-proof mean?",
+      "answer": "It means the fabric stays opaque under a deep squat. Opacity can depend on size, stretch and lighting, so check the fabric description and size chart on the exact product page."
     }
   ],
   "links": [

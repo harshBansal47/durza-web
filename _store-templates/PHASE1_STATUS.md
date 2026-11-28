@@ -1,5 +1,7 @@
 # Phase 0 / Phase 1 status
 
+> **Superseded:** this is the historical Phase 1 record. The current architecture and pilot state are in `PHASE2_STATUS.md`. In particular, the editorial integration now uses `editorial_contents` (`store_page` rows), the needsReview docs are resolved, and the route patch is applied behind the pilot flag in this worktree only.
+
 **Branch/worktree:** `store-templates-phase1` at `/tmp/opencode/store-templates-phase1`  
 **Main working tree:** untouched; current uncommitted catalogue fixes were carried onto this branch in commit `8a4fb3f`.  
 **Production routes:** untouched. `_store-templates/route-integration.patch` is imported as a reference but **not applied**. No `app/stores/**` page or tool folder was deleted.

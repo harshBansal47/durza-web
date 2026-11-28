@@ -3,7 +3,7 @@
   "slug": "iba-cosmetics",
   "template": "showcase",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Iba Cosmetics",
     "apiSlug": "iba-cosmetics",
@@ -11,56 +11,82 @@
   },
   "seo": {
     "title": "Iba Cosmetics Coupons, Vegan & Halal Beauty Deals",
-    "description": "Iba Cosmetics coupons and offers on PETA-certified vegan, cruelty-free and Halal-certified beauty, including liquid lipsticks, alcohol-free attars/perfumes, and everyday skin tints.",
+    "description": "A buying guide to Iba Cosmetics vegan, cruelty-free and Halal-certified beauty — liquid lipsticks, alcohol-free attars and everyday skin tints. Check current details on the official store.",
     "canonical": "/stores/iba-cosmetics"
   },
   "hero": {
     "title": "Iba Cosmetics",
     "lead": "PETA-certified vegan, cruelty-free & Halal-certified beauty — breathable liquid lipsticks, alcohol-free attars/perfumes, and everyday skin tints",
-    "context": [],
-    "chips": [],
+    "context": [
+      "Iba Cosmetics is known for vegan, cruelty-free and Halal-certified beauty, with a catalogue that leans towards comfortable everyday wear: breathable liquid lipsticks, alcohol-free attars and perfumes, skin tints and nail colours.",
+      "Certifications and ingredient lists belong on the exact product page. This guide explains what to compare; prices, combo eligibility, delivery thresholds and checkout offers remain with the official store."
+    ],
+    "chips": [
+      "Vegan & cruelty-free",
+      "Halal-certified",
+      "Liquid lipsticks",
+      "Alcohol-free attars",
+      "Skin tints",
+      "Nail colours"
+    ],
     "cta": {
       "label": "Shop Iba Cosmetics",
       "href": "/go/iba-cosmetics?src=store-page",
       "via": "go",
       "src": "store-page"
-    }
+    },
+    "eyebrow": "Iba Cosmetics · Clean beauty guide"
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Read the label",
+      "body": "Check the product page for current vegan, cruelty-free and Halal certification details."
+    },
+    {
+      "title": "Comfort-first colour",
+      "body": "Breathable liquid lipsticks and skin tints are built around everyday wear rather than heavy, transfer-heavy finishes."
+    },
+    {
+      "title": "Fragrance without alcohol",
+      "body": "Iba's attars and perfumes are positioned as alcohol-free options; check the ingredient list on the exact variant."
+    }
+  ],
   "blocks": [
     {
       "type": "prose",
-      "heading": "Clean, Halal-Certified Beauty Guide",
+      "heading": "Clean, Halal-certified beauty: what to check",
       "paragraphs": [
-        "Iba Cosmetics highlights PETA-certified vegan, cruelty-free and Halal-certified formulations. Explore breathable transfer-proof liquid lipsticks, alcohol-free attars/perfumes, and everyday skin tints designed for comfortable wear. Always check the live product page for current ingredients, certifications, and offer terms."
-      ]
+        "Iba Cosmetics highlights PETA-certified vegan, cruelty-free and Halal-certified formulations. Those labels are a starting point, not a substitute for reading the exact ingredient list: check the product page for the current certification claim, shade name, net quantity and any allergens that matter to you.",
+        "For lip colour, compare finish and wear time rather than the shade name alone. A breathable transfer-resistant liquid lipstick can still feel different across shades, so look at the swatch, the stated finish and the ingredient list before committing to a full size.",
+        "The fragrance range includes alcohol-free attars and perfumes, while skin tints and nail colours cover everyday face and hand routines. Patch-test when you are trying a new formula, and let the official checkout decide which promotions or delivery thresholds apply to your cart."
+      ],
+      "eyebrow": "Store guide"
     },
     {
       "type": "prose",
-      "heading": "Related clean beauty guides & stores",
+      "heading": "Keep exploring clean beauty",
       "paragraphs": [
-        "Keep exploring vegan, skincare, and Ayurvedic beauty picks on Durza.",
-        "Dot & Key",
-        "Sunscreens and skincare actives for Indian routines",
-        "Classical Ayurvedic skincare and haircare essentials",
-        "Indian skincare actives & haircare guide",
-        "Educational picks for actives, routines, and tracked shopping"
+        "The links below point to adjacent routines rather than competing offers. Use them to compare how sunscreen actives, Ayurvedic care and a broader actives guide fit alongside an Iba cosmetics order.",
+        "Product availability, pricing and promotions stay with the official stores; these guides are editorial context only."
       ]
     },
     {
       "type": "linkList",
       "items": [
         {
-          "label": "Dot & Key Sunscreens and skincare actives for Indian routines",
-          "href": "/stores/dot-and-key"
+          "label": "Dot & Key",
+          "href": "/stores/dot-and-key",
+          "description": "Sunscreens and skincare actives for Indian routines"
         },
         {
-          "label": "Kama Ayurveda Classical Ayurvedic skincare and haircare essentials",
-          "href": "/stores/kama-ayurveda"
+          "label": "Kama Ayurveda",
+          "href": "/stores/kama-ayurveda",
+          "description": "Classical Ayurvedic skincare and haircare essentials"
         },
         {
-          "label": "Indian skincare actives & haircare guide Educational picks for actives, routines, and tracked shopping",
-          "href": "/guides/indian-skincare-actives-haircare-guide"
+          "label": "Indian skincare actives & haircare guide",
+          "href": "/guides/indian-skincare-actives-haircare-guide",
+          "description": "Educational picks for actives, routines and tracked shopping"
         }
       ]
     },
@@ -78,7 +104,7 @@
     {
       "type": "stack",
       "title": "How people stack savings on IBA Cosmetics",
-      "lead": "A clean-beauty face trio (cleanser + serum + sunscreen):",
+      "lead": "A cleanser, serum and sunscreen routine:",
       "lines": [
         {
           "label": "Add eligible items to cart",
@@ -95,6 +121,50 @@
       ],
       "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
       "note": "Prices, promo eligibility, shipping thresholds, and payment offers vary by product and time. Always verify details at checkout."
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Catalogue map",
+      "heading": "Choose by beauty need",
+      "columns": [
+        "Need",
+        "Iba category",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "Everyday colour with comfortable wear",
+          "Breathable liquid lipsticks",
+          "Shade, finish, net quantity and ingredient list"
+        ],
+        [
+          "Alcohol-free fragrance",
+          "Attars & perfumes",
+          "Variant, concentration and stated alcohol-free claim"
+        ],
+        [
+          "Light daily coverage",
+          "Skin tints",
+          "Shade range, coverage and skin-type notes"
+        ],
+        [
+          "Nail colour rotation",
+          "Breathable nail colours",
+          "Shade, finish and any combo terms at checkout"
+        ]
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you check out",
+      "heading": "How to shop Iba Cosmetics carefully",
+      "items": [
+        "Verify the current vegan, cruelty-free and Halal certification statements on the exact product page, not only on a category badge.",
+        "Read the ingredient list and allergen information if you have sensitive skin; patch-test a new formula before full use.",
+        "Compare shade descriptions in daylight and indoor light — lip and skin-tint shades can shift with undertones.",
+        "Check the net quantity and variant before adding to cart; attars, perfumes and lip colours often share a family name.",
+        "Apply only the promotion the cart actually accepts; combination eligibility and delivery thresholds are decided at checkout."
+      ]
     }
   ],
   "faqs": [
@@ -104,11 +174,19 @@
     },
     {
       "question": "How do I activate the Buy 2 Get 1 Free deal on Breathable Nail Colors?",
-      "answer": "Add any 3 shades of Iba Breathable Nail Enamel to your basket and apply code B2G1 at checkout; the third bottle is deducted automatically."
+      "answer": "Combo eligibility and promo codes change over time. Add the shades you want and check whether the cart auto-applies a bundle offer, then confirm the final payable amount at checkout."
     },
     {
       "question": "What is the minimum order threshold for free delivery?",
       "answer": "Check the current free-delivery threshold and eligibility on Iba Cosmetics at checkout."
+    },
+    {
+      "question": "How do I verify a vegan or Halal claim on an Iba product?",
+      "answer": "Open the exact product page and read the current certification statement and full ingredient list. Certification wording can vary by product and batch, so the product page is more reliable than a generic category description."
+    },
+    {
+      "question": "What should I do if a lipstick shade looks different in photos?",
+      "answer": "Compare the shade description, finish and swatches in both daylight and indoor light, then read the ingredient and net-quantity details. If you are between shades, start with one product rather than a full set."
     }
   ],
   "links": [],
@@ -126,7 +204,9 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first",
+      "Editorial pass: iba-cosmetics: expanded the single guide paragraph and collapsed related-link labels into certification, shade and routine guidance; added catalogue comparison, buying checklist and two FAQs with all links and stack terms preserved.",
+      "Editorial pass: replaced stale promo/framing in SEO description and 1 FAQ answer(s) with evergreen checkout guidance."
     ],
     "chrome": [
       "Shown at checkout"

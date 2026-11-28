@@ -3,7 +3,7 @@
   "slug": "firstcry",
   "template": "guide",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "FirstCry",
     "apiSlug": "firstcry",
@@ -13,22 +13,46 @@
   },
   "seo": {
     "title": "FirstCry Official Store Guide — Diapers, Baby Gear, Fashion & Nursery Essentials",
-    "description": "Shop FirstCry for diapers, wipes, strollers, car seats, feeding essentials, and kids' fashion. Use Durza's tools and tracked links to check live offers on the official store.",
+    "description": "Shop FirstCry for diapers, wipes, strollers, car seats, feeding essentials, and kids' fashion. Use Durza's tools and tracked links to verify pricing and eligibility on the official store.",
     "canonical": "/stores/firstcry"
   },
   "hero": {
     "title": "Diapers, Baby Gear & Nursery Essentials",
     "lead": "Shop taped and pant-style diapers, 99% water wipes, strollers, ISOFIX car seats, cotton kidswear, feeding essentials, and developmental toys — then use Durza’s tools to plan smarter monthly restocks.",
-    "context": [],
-    "chips": [],
+    "context": [
+      "FirstCry covers diapers and wipes, feeding, nursery gear, cotton clothing and toys in one catalogue. The page is arranged around a simple truth for parents: sizes, routines and restock intervals change quickly in the first year.",
+      "Use Durza's calculators to frame the numbers, then verify price, availability, delivery and returns on the official FirstCry product pages. The live offer ledger below stays separate from this guidance."
+    ],
+    "chips": [
+      "Diapers & wipes",
+      "Baby gear",
+      "Cotton clothing",
+      "Feeding",
+      "Toys",
+      "Parent tools"
+    ],
     "cta": {
       "label": "Shop FirstCry",
       "href": "/go/firstcry?src=store-page",
       "via": "go",
       "src": "store-page"
-    }
+    },
+    "eyebrow": "Durza · Parenting essentials"
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Plan the size",
+      "body": "Start with smaller diaper packs and move to jumbo boxes only after the fit and leak pattern settle."
+    },
+    {
+      "title": "Check the gear",
+      "body": "Compare harness type, fold mechanism, weight and PIN-code delivery on strollers and car seats."
+    },
+    {
+      "title": "Use the tools",
+      "body": "Durza's calculators turn your own routine into per-piece costs and membership estimates."
+    }
+  ],
   "blocks": [
     {
       "type": "lineup",
@@ -134,45 +158,57 @@
       "type": "lineup",
       "items": [
         {
-          "title": "Nursery restocks"
+          "title": "Nursery restocks",
+          "copy": "Compare diaper and wipe pack sizes with your monthly usage before buying jumbo boxes; a size change can make a large pack an expensive mistake."
         },
         {
-          "title": "Trusted baby gear picks"
+          "title": "Trusted baby gear picks",
+          "copy": "Check harness type, fold mechanism, weight and PIN-code delivery on strollers and car seats before comparing prices."
         },
         {
-          "title": "Club & diaper tools"
+          "title": "Club & diaper tools",
+          "copy": "Use Durza's calculators to estimate membership value and per-piece diaper cost from your own routine."
         },
         {
-          "title": "Live feed offers"
+          "title": "Live feed offers",
+          "copy": "The offer ledger below carries sourced promotions; eligibility, shipping and payment terms are confirmed on firstcry.com at checkout."
         }
-      ]
+      ],
+      "eyebrow": "Planning shortcuts",
+      "heading": "Four ways to use the FirstCry catalogue",
+      "intro": "Navigation cards that follow a parent's actual decisions, not a generic menu."
     },
     {
       "type": "prose",
       "paragraphs": [
-        "FirstCry Official Store Guide",
-        "for Every Stage",
-        "Smart shopping tip",
-        "Buy smaller diaper packs in the first weeks, then switch to jumbo monthly boxes once size stabilizes."
-      ]
+        "Shopping for a baby often starts with a simple mistake: buying large packs of newborn diapers before realising how quickly the first weeks pass. Start small, watch the fit and the leak pattern, then move to larger packs once a size stabilises.",
+        "On FirstCry you can compare taped diapers, pant-style diapers, wipes and rash care alongside clothing, feeding gear, strollers and toys. The useful question is not 'what is discounted?' but 'what does this stage actually need next?'",
+        "Smart shopping tip: weigh cost per diaper, check fabric and size charts on clothing, and read safety specifications on gear before adding anything to a monthly restock."
+      ],
+      "eyebrow": "Store guide",
+      "heading": "FirstCry for every stage"
     },
     {
       "type": "linkList",
       "items": [
         {
           "label": "Explore Categories",
-          "href": "#categories"
+          "href": "#categories",
+          "description": "Jump to the core baby and nursery categories on this page."
         }
-      ]
+      ],
+      "eyebrow": "Jump to",
+      "heading": "Browse the essentials"
     },
     {
       "type": "tips",
       "eyebrow": "Practical Buying Guide",
       "heading": "Shop by stage, not just by cart size",
       "items": [
-        "Compare per-piece diaper costs before bulk restocks",
-        "Check size charts, materials, and safety specs on product pages",
-        "Apply eligible promo/payment offers at checkout on FirstCry"
+        "Compare per-piece diaper costs before a bulk restock; pack size and brand both change the maths.",
+        "Check size charts, fabric composition and safety specifications on each product page rather than relying on the category name.",
+        "Confirm delivery timelines and return eligibility for your PIN code before buying gear or clothing in a single large order.",
+        "Apply only the promo or payment offer the cart accepts — eligibility can change by product and order value."
       ]
     },
     {
@@ -180,13 +216,15 @@
       "paragraphs": [
         "Shopping for a baby or growing toddler usually starts with a simple mistake: buying massive bulk packs of newborn or small diapers before realizing how fast babies outgrow them in the first weeks. Start with smaller packs early on, then move to jumbo monthly boxes once your baby settles into Medium or Large.",
         "On FirstCry, you can compare taped diapers (easy for early weeks and gentle around a healing umbilical stump) with pant-style diapers that slip on quickly once babies become more active. Beyond diapers, you’ll find wipes, rash care, cotton clothing, feeding bottles, sterilizers, strollers, ISOFIX car seats, and more in one place."
-      ]
+      ],
+      "heading": "Where a first order usually starts"
     },
     {
       "type": "prose",
       "heading": "Essentials for babies, toddlers & parents",
       "paragraphs": [
-        "Explore key FirstCry categories with practical buying context. Every CTA opens the official FirstCry store via a tracked link."
+        "Explore FirstCry categories with practical buying context. Every CTA opens the official FirstCry store through a tracked link; pricing and availability are shown there.",
+        "Diapers and wipes cover the daily rhythm, feeding and sterilising gear supports the next stage, cotton clothing has to survive frequent washing, and developmental toys should match the child's current abilities rather than an aspirational age band."
       ]
     },
     {
@@ -196,40 +234,59 @@
       "items": [
         {
           "title": "FirstCry Club Calculator",
-          "copy": "Estimate whether FirstCry Club pricing and perks make sense for your monthly baby essentials spend."
+          "copy": "Estimate whether FirstCry Club pricing and perks make sense for your monthly baby essentials spend.",
+          "cta": {
+            "label": "Open tool",
+            "href": "/stores/firstcry/club-calculator"
+          }
         },
         {
           "title": "Diaper Cost Tracker",
-          "copy": "Compare per-piece diaper costs across pack sizes and plan smarter bulk restocks as your baby grows."
+          "copy": "Compare per-piece diaper costs across pack sizes and plan smarter bulk restocks as your baby grows.",
+          "cta": {
+            "label": "Open tool",
+            "href": "/stores/firstcry/diaper-cost-tracker"
+          }
         },
         {
           "title": "Baby Gear Fit & Safety Matrix",
-          "copy": "Compare stroller and car seat weights, fold mechanisms and safety ratings to pick the right baby gear on FirstCry."
+          "copy": "Compare stroller and car seat weights, fold mechanisms and safety ratings to pick the right baby gear on FirstCry.",
+          "cta": {
+            "label": "Open tool",
+            "href": "/stores/firstcry/baby-gear-finder"
+          }
         }
       ]
     },
     {
       "type": "prose",
       "paragraphs": [
-        "Before locking in a monthly restock or FirstCry Club membership, run your numbers with Durza’s tools and then check live pricing, availability, and cart offers on the official store."
-      ]
+        "Run your own numbers before committing to a membership or a monthly diaper box. Durza's tools keep the maths visible; the official store remains the source for current prices, stock and checkout offers."
+      ],
+      "eyebrow": "Before you commit",
+      "heading": "Use the tools before the restock"
     },
     {
       "type": "linkList",
       "items": [
         {
-          "label": "Interactive Tool FirstCry Club Calculator Estimate whether FirstCry Club pricing and perks make sense for your monthly baby essentials spend. Open calculator",
-          "href": "/stores/firstcry/club-calculator"
+          "label": "FirstCry Club Calculator",
+          "href": "/stores/firstcry/club-calculator",
+          "description": "Estimate whether Club pricing and perks fit your monthly spend."
         },
         {
-          "label": "Interactive Tool Diaper Cost Tracker Compare per-piece diaper costs across pack sizes and plan smarter bulk restocks as your baby grows. Open tracker",
-          "href": "/stores/firstcry/diaper-cost-tracker"
+          "label": "Diaper Cost Tracker",
+          "href": "/stores/firstcry/diaper-cost-tracker",
+          "description": "Compare per-piece diaper costs across pack sizes."
         },
         {
-          "label": "Interactive Tool Baby Gear Fit & Safety Matrix Compare stroller and car seat weights, fold mechanisms and safety ratings to pick the right baby gear on FirstCry. Open finder",
-          "href": "/stores/firstcry/baby-gear-finder"
+          "label": "Baby Gear Fit & Safety Matrix",
+          "href": "/stores/firstcry/baby-gear-finder",
+          "description": "Compare stroller and car-seat weight, fold and safety details."
         }
-      ]
+      ],
+      "eyebrow": "Interactive tools",
+      "heading": "Plan with Durza's parenting tools"
     },
     {
       "type": "linkList",
@@ -253,14 +310,14 @@
       "type": "prose",
       "heading": "Live offers from our feed",
       "paragraphs": [
-        "Offers below are synced from our affiliate/feed sources when available. Always confirm final pricing, eligibility, PIN-code availability, and terms on firstcry.com before checkout."
+        "Offers on this page come from our sourced feed when available. Always confirm final pricing, eligibility, PIN-code availability and terms on firstcry.com before checkout."
       ]
     },
     {
       "type": "prose",
       "heading": "Ready to stock up for your little one?",
       "paragraphs": [
-        "Browse diapers, gear, fashion, feeding essentials, and toys on FirstCry’s official store. Check live prices, delivery, and checkout offers before placing your order."
+        "Browse diapers, gear, fashion, feeding essentials and toys on FirstCry's official store. Check live prices, delivery and checkout offers before placing your order."
       ]
     },
     {
@@ -271,6 +328,33 @@
         "via": "go",
         "src": "store-page-bottom"
       }
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Diaper decision",
+      "heading": "Taped or pant-style diapers?",
+      "columns": [
+        "Format",
+        "Best for",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "Taped",
+          "Early weeks and easy changes around the umbilical stump",
+          "Tab fit and size range"
+        ],
+        [
+          "Pant-style",
+          "Active babies who roll, crawl and kick",
+          "Waistband comfort and leak guards"
+        ],
+        [
+          "Monthly box",
+          "A settled size and predictable usage",
+          "Per-piece cost and storage space"
+        ]
+      ]
     }
   ],
   "faqs": [
@@ -285,6 +369,14 @@
     {
       "question": "What should I check before placing a FirstCry order?",
       "answer": "Confirm the product variant/size, delivery timeline for your PIN code, return/exchange terms, and any promo or payment offers at checkout on firstcry.com. Prices and eligibility can change by cart and time."
+    },
+    {
+      "question": "Which FirstCry tool should I use first?",
+      "answer": "Start with the Diaper Cost Tracker if your main expense is monthly diapers, then use the Club Calculator with your real spend. The Baby Gear Fit & Safety Matrix helps when comparing strollers or car seats."
+    },
+    {
+      "question": "How do I check whether a car seat fits my car?",
+      "answer": "Check the car-seat weight band, installation method and your car's anchor points on the product page, then verify fitting guidance from the manufacturer before ordering."
     }
   ],
   "links": [],
@@ -301,7 +393,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)",
+      "Editorial pass: firstcry: replaced collapsed navigation/label blocks with stage-based guidance, restored descriptive tool links while preserving all three tool hrefs, and added diaper-format comparison; FAQs and assets untouched."
     ],
     "chrome": [
       "Shop FirstCry Official Store",

@@ -1,4 +1,4 @@
-import { BLOCK_REGISTRY } from "@/components/content/registry";
+import { BLOCK_REGISTRY, STORE_TEMPLATE_BLOCK_TYPE } from "@/components/content/registry";
 import type { ContentBlock } from "@/lib/content/schema";
 
 /**
@@ -12,6 +12,12 @@ export function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
     <>
       {blocks.map((block, index) => {
         const type = (block as { type?: string })?.type;
+        // A storeTemplate block must never be rendered as an article block, in
+        // any environment — not even as a dev error that hides a routing bug.
+        if (type === STORE_TEMPLATE_BLOCK_TYPE) {
+          console.error("[content] refusing to render a storeTemplate block outside /stores/[slug]");
+          return null;
+        }
         const Component = type ? BLOCK_REGISTRY[type] : undefined;
         if (!Component) {
           if (process.env.NODE_ENV === "development") {

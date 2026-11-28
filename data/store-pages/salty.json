@@ -3,10 +3,10 @@
   "slug": "salty",
   "template": "luxury",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Salty",
-    "apiSlug": "salty-co-in-ecommerce-cps-india",
+    "apiSlug": "salty",
     "goSlug": "salty-co-in-ecommerce-cps-india"
   },
   "seo": {
@@ -17,41 +17,69 @@
   "hero": {
     "title": "Anti-Tarnish Everyday Jewellery",
     "lead": "Discover Salty’s layered necklaces, waterproof hoops, stackable rings, charm bracelets, and gift-ready organizers — styled for Indian weather, desk-to-dinner days, and easy gifting.",
-    "context": [],
-    "chips": [],
+    "context": [
+      "Indian heat, humidity and sunscreen can shorten the life of plated fashion jewellery. Salty's proposition is everyday anti-tarnish styling: stainless-steel based pieces with PVD or 18k gold-plated finishes, designed to be worn repeatedly with sensible care.",
+      "The categories below are arranged by routine — neckline, ears, hands and storage — so you can shortlist by how you dress rather than by a generic product grid. Prices, stock and offer eligibility stay on the official store."
+    ],
+    "chips": [
+      "Anti-tarnish",
+      "Layered chains",
+      "Waterproof hoops",
+      "Stackable rings",
+      "Gift-ready organizers"
+    ],
     "cta": {
       "label": "Shop Salty",
       "href": "/go/salty-co-in-ecommerce-cps-india?src=store-page",
       "via": "go",
       "src": "store-page"
-    }
+    },
+    "eyebrow": "Salty · Official store guide"
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Built for repeat wear",
+      "body": "Many pieces use stainless-steel bases with PVD or 18k gold-plated finishes and anti-tarnish positioning."
+    },
+    {
+      "title": "Styling made simple",
+      "body": "Pre-layered necklaces, lightweight hoops and adjustable rings reduce the guesswork in everyday stacking."
+    },
+    {
+      "title": "Care changes everything",
+      "body": "Perfume first, jewellery last; wipe after wear and store pieces separately to protect the finish."
+    }
+  ],
   "blocks": [
     {
       "type": "lineup",
       "items": [
         {
-          "title": "Anti-tarnish focus"
+          "title": "Anti-tarnish focus",
+          "copy": "Look for the finish and base-metal details on each product page. Anti-tarnish positioning helps, but plated jewellery still rewards a careful routine."
         },
         {
-          "title": "Everyday styling"
+          "title": "Everyday styling",
+          "copy": "Pre-layered chains and lightweight hoops are chosen to sit neatly over tees, shirts and kurtas without constant tangling or ear fatigue."
         },
         {
-          "title": "Gift-ready picks"
+          "title": "Gift-ready picks",
+          "copy": "Adjustable rings, charm bracelets and gift boxes make it easier to choose for someone else when you cannot check their exact size."
         },
         {
-          "title": "Tracked store links"
+          "title": "Tracked store links",
+          "copy": "Collection CTAs open the official Salty store through the existing tracked links; availability and checkout terms are confirmed there."
         }
       ]
     },
     {
       "type": "prose",
       "paragraphs": [
-        "Salty Official Store Guide",
-        "Made to Wear on Repeat",
-        "Apply perfume, sunscreen, and hairspray first, let them dry, then wear your jewellery. Wipe before storing."
-      ]
+        "Standard fashion jewellery can lose its shine quickly in heat and humidity. Salty focuses on pieces with anti-tarnish finishes — including stainless-steel based, PVD and 18k gold-plated styles on many designs — so layered chains, hoops, huggies and stackable rings can stay in regular rotation with proper care.",
+        "The styling is deliberately simplified: pre-layered necklaces that sit neatly over an outfit, light hoops for all-day comfort, adjustable rings for easier gifting, and organizers that keep chains from tangling in a drawer or travel pouch."
+      ],
+      "eyebrow": "Why Salty",
+      "heading": "Why anti-tarnish styling matters"
     },
     {
       "type": "linkList",
@@ -66,17 +94,21 @@
       "type": "tips",
       "heading": "Jewellery that fits real, everyday routines",
       "items": [
-        "Pre-layered looks without the tangling hassle",
-        "Lightweight everyday earrings and adjustable rings",
-        "Organizers and gift boxes for storage and gifting"
-      ]
+        "Pre-layered necklaces remove the hassle of matching two chains yourself; check the drop length against the neckline you wear most.",
+        "Lightweight hoops, huggies and studs are easier for long desk-to-dinner days than heavy statement earrings.",
+        "Open or adjustable rings are the safer choice when buying for someone else; check the size guide on the exact product page.",
+        "Apply perfume, sunscreen and hairspray first, let them dry, then put on jewellery. Wipe with a soft dry cloth before storing.",
+        "Store chains and rings separately in pouches or an organizer to reduce friction, scratches and tangling."
+      ],
+      "eyebrow": "Care and styling checks"
     },
     {
       "type": "prose",
       "paragraphs": [
-        "Standard fashion jewellery can lose its shine quickly in heat and humidity. Salty focuses on everyday pieces with anti-tarnish finishes (including stainless-steel based, PVD/18k gold-plated styles on many designs) so layered chains, hoops, huggies, and stackable rings can stay in regular rotation with proper care.",
-        "A lot of the styling is simplified for you — pre-layered necklaces that sit neatly over outfits, lightweight hoops for comfort, adjustable rings for easier gifting, and organizers to keep chains separated at home or on the go."
-      ]
+        "If this is your first Salty order, start with one versatile chain or hoop and see how the finish wears in your routine. Layering sets and curated gift boxes make more sense once you know which styles you reach for most.",
+        "Treat the collection links as a way to compare category details — finish, weight, closure and sizing — then confirm price, stock and offer eligibility on the official store."
+      ],
+      "heading": "Where to start"
     },
     {
       "type": "lineup",
@@ -193,6 +225,38 @@
       "paragraphs": [
         "Browse Salty’s necklaces, hoops, rings, bracelets, and gift-ready organizers on the official store. Check live prices and offers before checkout."
       ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Routine map",
+      "heading": "Which Salty piece fits your day?",
+      "columns": [
+        "Need",
+        "Salty category",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "A styled neckline without tangling",
+          "Layered necklaces & chains",
+          "Chain length, clasp and plating details"
+        ],
+        [
+          "Comfortable earrings for long wear",
+          "Waterproof hoops & earrings",
+          "Weight, closure and finish on the product page"
+        ],
+        [
+          "A gift without a precise ring size",
+          "Stackable rings & charm bracelets",
+          "Whether the ring is open/adjustable and how it is sized"
+        ],
+        [
+          "Safe storage and travel",
+          "Organizers & gift boxes",
+          "Compartment size and how pieces are separated"
+        ]
+      ]
     }
   ],
   "faqs": [
@@ -207,6 +271,14 @@
     {
       "question": "Where can I check live prices and offers for Salty?",
       "answer": "Browse the official Salty store to check current pricing, availability, shipping terms, and any live offers at checkout. Offer availability can change over time."
+    },
+    {
+      "question": "Should I take Salty jewellery off before a shower?",
+      "answer": "Many Salty pieces are positioned for everyday wear, but plated finishes last longer when you avoid prolonged contact with water, sweat, chlorine and cleaning products. Check the care note on the exact product and dry pieces thoroughly if they get wet."
+    },
+    {
+      "question": "How do I choose a Salty ring as a gift?",
+      "answer": "Prefer an open or adjustable design when you do not know the recipient's exact size. Check the product's size range and any adjustment guidance before ordering; a standard closed band needs an accurate measurement."
     }
   ],
   "links": [],
@@ -223,7 +295,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: luxury (medium) — Anti-tarnish jewellery; collections-led page"
+      "template: luxury (medium) — Anti-tarnish jewellery; collections-led page",
+      "Editorial pass: salty: rewrote collapsed hero chips/prose/tips into anti-tarnish, styling and care guidance; added a routine comparison and two care FAQs while keeping every collection image, CTA and tracked href."
     ],
     "chrome": [
       "Shop Salty Official Store",

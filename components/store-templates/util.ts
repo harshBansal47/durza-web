@@ -1,5 +1,5 @@
 import { GO_REL, storeGoHref } from "@/lib/go";
-import { getAffiliateLink, type AffiliateBrand } from "@/lib/affiliate";
+import { getAffiliateLink, getAmazonProductLink, type AffiliateBrand } from "@/lib/affiliate";
 import type { StoreOfferCard } from "@/lib/store-offers";
 import type { TrustStatsProps } from "@/components/store/TrustStats";
 import type { Cta, StorePage } from "@/lib/store-pages/schema";
@@ -18,6 +18,34 @@ export interface StoreLive {
 export type Variant = "luxury" | "guide" | "showcase";
 
 /**
+ * Amazon product links are a render-time mechanism, never stored data.
+ * `https://link.amazon/{ASIN}` is an editorial token; a hard-coded Amazon.in
+ * URL carrying `tag`/`linkId` is an already-resolved affiliate URL. Both are
+ * rebuilt through `getAmazonProductLink` so the live Associates tag and the
+ * per-placement `ascsubtag` are always current.
+ */
+const AMAZON_TOKEN = /^https:\/\/link\.amazon\/([A-Za-z0-9]{8,12})\/?$/i;
+const AMAZON_ASIN_PATH = /\/(?:dp|gp\/product)\/([A-Za-z0-9]{8,12})(?:[/?]|$)/i;
+const AMAZON_TRACKING_PARAMS = ["tag", "linkId", "linkCode", "ascsubtag"];
+export const AMAZON_DEFAULT_PLACEMENT = "store_page";
+
+export function resolveAmazonHref(href: string, subId?: string): string {
+  const placement = subId || AMAZON_DEFAULT_PLACEMENT;
+  const token = AMAZON_TOKEN.exec(href)?.[1];
+  if (token) return getAmazonProductLink(token, placement);
+  try {
+    const url = new URL(href);
+    if (url.hostname !== "amazon.in" && url.hostname !== "www.amazon.in") return href;
+    if (!AMAZON_TRACKING_PARAMS.some((key) => url.searchParams.has(key))) return href;
+    const asin = AMAZON_ASIN_PATH.exec(url.pathname)?.[1];
+    if (!asin) return href;
+    return getAmazonProductLink(asin, placement);
+  } catch {
+    return href;
+  }
+}
+
+/**
  * Resolve a CTA to the exact href the original hand-built page emitted.
  * The Admitad "forced" CPS link (when the API provides one) overrides /go and vCommission links,
  * but not Admitad `/out` deep links, matching the existing store pages.
@@ -28,6 +56,7 @@ export function ctaHref(
   forced?: string | null,
   offers?: StoreOfferCard[],
 ): string {
+  const href = resolveAmazonHref(cta.href, cta.sub);
   if (cta.liveOffer && offers?.length) {
     const offer = offers[0]!;
     return getAffiliateLink(
@@ -39,13 +68,13 @@ export function ctaHref(
   }
   switch (cta.via) {
     case "vcommission":
-      return getAffiliateLink((cta.brand ?? page.brand.goSlug) as AffiliateBrand, cta.href, cta.sub ?? "store_page", forced);
+      return getAffiliateLink((cta.brand ?? page.brand.goSlug) as AffiliateBrand, href, cta.sub ?? "store_page", forced);
     case "admitad-out":
-      return `/out?program=${encodeURIComponent(cta.program ?? "")}&ulp=${encodeURIComponent(cta.href)}&src=${encodeURIComponent(cta.sub ?? "store-page")}`;
+      return `/out?program=${encodeURIComponent(cta.program ?? "")}&ulp=${encodeURIComponent(href)}&src=${encodeURIComponent(cta.sub ?? "store-page")}`;
     case "direct":
-      return cta.href;
+      return href;
     default:
-      return cta.src && cta.href.startsWith("/go/") ? storeGoHref(page.brand.goSlug, cta.src, forced ?? undefined) : cta.href;
+      return cta.src && href.startsWith("/go/") ? storeGoHref(page.brand.goSlug, cta.src, forced ?? undefined) : href;
   }
 }
 

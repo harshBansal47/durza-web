@@ -3,10 +3,10 @@
   "slug": "hokmakeup",
   "template": "guide",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "HOK Makeup",
-    "apiSlug": "hokmakeup",
+    "apiSlug": "hok-makeup",
     "goSlug": "hokmakeup",
     "domain": "hokmakeup.com",
     "websiteUrl": "https://hokmakeup.com/"
@@ -19,8 +19,17 @@
   "hero": {
     "title": "HOK Makeup — Authentic Milani, Makeup Revolution & Global Beauty in India",
     "lead": "India's official multi-brand destination for 35+ cult international makeup labels—skip counterfeit marketplace resellers and shop direct-sourced batches.",
-    "context": [],
-    "chips": [],
+    "context": [
+      "Imported colour cosmetics lose pigment payoff and can oxidise faster when stored in unconditioned reseller warehouses. Buying through an authorised Indian distributor keeps batch codes and import labelling visible, which matters for shades that will sit on a vanity for months.",
+      "The categories below are organised by what you are trying to solve — lip colour, humidity-proof base, eyes, or a curated kit — rather than by brand name alone."
+    ],
+    "chips": [
+      "35+ global brands",
+      "Milani",
+      "Makeup Revolution",
+      "Kits & combos",
+      "Cruelty-free filters"
+    ],
     "cta": {
       "label": "Shop Official Store",
       "href": "/go/hokmakeup?src=store-page",
@@ -28,11 +37,24 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Authorised sourcing",
+      "body": "Official Indian retail partner for 35+ international beauty labels, with import labels and batch dates on stock."
+    },
+    {
+      "title": "Kit-first shopping",
+      "body": "Multi-piece lip, eye and brush sets make shade experimentation cheaper than buying full-size singles."
+    },
+    {
+      "title": "Filter by routine",
+      "body": "Vegan and cruelty-free filters help narrow the catalogue before you read individual ingredient lists."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
-      "heading": "Find your match",
+      "heading": "Match your makeup routine to a HOK category",
       "options": [
         {
           "id": "lips",
@@ -44,7 +66,12 @@
             "href": "/go/hokmakeup?src=matcher-lips",
             "via": "go",
             "src": "matcher-lips"
-          }
+          },
+          "bullets": [
+            "Lip stains for long wear; gloss sticks for shine with less stickiness",
+            "Multi-shade trios to test undertones before committing to a full size",
+            "Check shade swatches in daylight — Indian warm undertones shift pink and coral shades"
+          ]
         },
         {
           "id": "base",
@@ -56,7 +83,12 @@
             "href": "/go/hokmakeup?src=matcher-base",
             "via": "go",
             "src": "matcher-base"
-          }
+          },
+          "bullets": [
+            "Setting spray and long-wear complexion products for humid weather",
+            "Concealers and foundations should be matched at the jawline, not the wrist",
+            "Carry the shade name from your current product when comparing brands"
+          ]
         },
         {
           "id": "eyes",
@@ -68,7 +100,12 @@
             "href": "/go/hokmakeup?src=matcher-eyes",
             "via": "go",
             "src": "matcher-eyes"
-          }
+          },
+          "bullets": [
+            "Buildable palettes let you move from desk-neutral to evening definition",
+            "Waterproof liners survive heat, humidity and mask friction better",
+            "Check pan size and shade layout if you travel with one palette"
+          ]
         },
         {
           "id": "combos",
@@ -80,9 +117,16 @@
             "href": "/go/hokmakeup?src=matcher-combos",
             "via": "go",
             "src": "matcher-combos"
-          }
+          },
+          "bullets": [
+            "Lip-and-cheek duos reduce single-shade mistakes",
+            "Vegan synthetic brush sets are easier to clean between looks",
+            "Confirm the exact pieces in a kit — bundle contents change between listings"
+          ]
         }
-      ]
+      ],
+      "eyebrow": "Use-case matcher",
+      "intro": "Four starting points, each moving from a routine problem to the relevant brands and product types."
     },
     {
       "type": "lineup",
@@ -91,35 +135,43 @@
           "title": "Cult Lip Stains & Gloss",
           "meta": {
             "path": "/stores/hokmakeup#lineup-lips"
-          }
+          },
+          "copy": "Milani Color Fetish, Revolution Pout Gloss and Focallure transferproof lips — start here if wear time matters more than a subtle finish."
         },
         {
           "title": "Complexion, Concealers & Setting Sprays",
           "meta": {
             "path": "/stores/hokmakeup#lineup-base"
-          }
+          },
+          "copy": "Milani Make It Last, L.A. Girl Pro Conceal and Skin Silk foundations — compare coverage and finish for Indian humidity."
         },
         {
           "title": "Eyeshadow Palettes & Liners",
           "meta": {
             "path": "/stores/hokmakeup#lineup-eyes"
-          }
+          },
+          "copy": "Revolution Reloaded palettes, Lamel and Pinkflash eye kits — matte-and-shimmer combinations for everyday and evening looks."
         },
         {
           "title": "Value Makeup Kits & Brush Sets",
           "meta": {
             "path": "/stores/hokmakeup#lineup-combos"
-          }
+          },
+          "copy": "Curated lip-and-cheek sets and Jessup brush collections — the low-risk way to try several shades at once."
         }
-      ]
+      ],
+      "eyebrow": "Catalogue",
+      "heading": "Browse the HOK Makeup catalogue",
+      "intro": "Four aisles worth comparing before you choose a brand."
     },
     {
       "type": "prose",
       "paragraphs": [
-        "Official Store Guide",
-        "India's official multi-brand destination for 35+ cult international makeup labels—skip counterfeit marketplace resellers and shop direct-sourced batches.",
-        "Imported color cosmetics lose pigment payoff and oxidize faster when stored in unconditioned reseller warehouses—buying from an authorized Indian distributor keeps batch codes fresh and factory-sealed."
-      ]
+        "Imported colour cosmetics lose pigment payoff and oxidise faster when stored in unconditioned reseller warehouses. Buying from an authorised Indian distributor keeps batch codes and import labels visible, which matters when a palette or lipstick will stay in a vanity for months.",
+        "On each product page, check the shade name, finish, net weight and batch details before adding to the cart. A discount cannot fix a shade that oxidises or a formula that is wrong for your skin type."
+      ],
+      "eyebrow": "Why direct sourcing matters",
+      "heading": "Batch dates and import labels are part of the product"
     },
     {
       "type": "lineup",
@@ -135,7 +187,7 @@
         },
         {
           "title": "Filters for Your Routine",
-          "copy": "Browse cruelty-free and vegan filter tags and review product details on the official store before checkout. Visual Category Lineup"
+          "copy": "Browse cruelty-free and vegan filter tags and review product details on the official store before checkout."
         }
       ]
     },
@@ -158,7 +210,8 @@
           "meta": {
             "id": "lineup-lips",
             "benefit": "High-pigment lip stains, peptide gloss sticks, and multi-shade lip trios."
-          }
+          },
+          "copy": "High-pigment lip stains, peptide gloss sticks, and multi-shade lip trios."
         },
         {
           "title": "Complexion & Setting",
@@ -175,7 +228,8 @@
           "meta": {
             "id": "lineup-base",
             "benefit": "Humidity-resistant base essentials to lock makeup through Indian weather."
-          }
+          },
+          "copy": "Humidity-resistant base essentials to lock makeup through Indian weather."
         },
         {
           "title": "Eyeshadow Palettes & Liners",
@@ -192,7 +246,8 @@
           "meta": {
             "id": "lineup-eyes",
             "benefit": "Buildable matte-and-shimmer palettes and waterproof liquid liners."
-          }
+          },
+          "copy": "Buildable matte-and-shimmer palettes and waterproof liquid liners."
         },
         {
           "title": "Kits & Brush Sets",
@@ -209,16 +264,22 @@
           "meta": {
             "id": "lineup-combos",
             "benefit": "Curated lip-and-cheek combos and vegan synthetic brush sets."
-          }
+          },
+          "copy": "Curated lip-and-cheek combos and vegan synthetic brush sets."
         }
       ]
     },
     {
       "type": "tips",
       "items": [
-        "Shop on HOK Makeup",
-        "35+ Global Brands · Authorized India Importer · Factory-Sealed"
-      ]
+        "Read the product page for the exact shade name and finish — screenshots and swatches can look different under Indian daylight and indoor lighting.",
+        "Look for the import label and batch information; an authorised distributor should make these visible on the listing or packaging.",
+        "Compare kit contents before buying a combo — a two-piece lip set and a three-piece brush set solve very different problems.",
+        "Use vegan and cruelty-free filters as a shortcut, then confirm the specific formula if an ingredient matters to you.",
+        "Opened cosmetics are usually excluded from returns; verify the store's current policy before ordering multiple shades of the same product."
+      ],
+      "eyebrow": "Buying checks",
+      "heading": "Check these before you check out on HOK Makeup"
     },
     {
       "type": "cta",
@@ -227,21 +288,24 @@
         "href": "/go/hokmakeup?src=store-page",
         "via": "go",
         "src": "store-page"
-      }
+      },
+      "eyebrow": "Official store",
+      "heading": "Ready to browse the full HOK catalogue?",
+      "text": "Explore lip, base, eye and kit categories directly on hokmakeup.com, and confirm shade, batch and checkout terms there."
     },
     {
       "type": "prose",
       "heading": "Find your HOK Makeup pick",
       "paragraphs": [
-        "Select a tab to explore categories and shop via tracked links to the official store.",
-        "35+ Global Brands · Authorized India Importer · Factory-Sealed"
+        "Start with the routine you are solving: long-wear lips, a base that survives humidity, a palette that moves from desk to dinner, or a kit that lets you test several shades at once. The categories above are arranged in that order so the catalogue feels smaller than it is.",
+        "Once a product is shortlisted, check its shade description, finish, net quantity and batch date on the official store. Those details decide satisfaction far more than a generic discount badge."
       ]
     },
     {
       "type": "prose",
-      "heading": "Buyer FAQs & related links",
+      "heading": "Related beauty reading",
       "paragraphs": [
-        "Curated internal links"
+        "The links below point to adjacent guides and the beauty category. They are editorial context, not offers — product availability and pricing remain on the official store."
       ]
     },
     {
@@ -263,7 +327,9 @@
           "label": "Beauty category",
           "href": "/categories/beauty"
         }
-      ]
+      ],
+      "eyebrow": "Keep exploring",
+      "heading": "Adjacent beauty guides"
     }
   ],
   "faqs": [
@@ -274,6 +340,14 @@
     {
       "question": "Where can I find multi-piece combos and shade bundles on HOK Makeup?",
       "answer": "Check the official Kits & Combos section on hokmakeup.com for curated 2-piece and 3-piece lip, eye, and brush sets, and check your cart at checkout for active sitewide promo eligibility."
+    },
+    {
+      "question": "How can I check whether an imported makeup batch is fresh?",
+      "answer": "Look for the batch code and import label on the product page or packaging, and compare them with what the brand publishes. An authorised Indian distributor should make this information visible; ask customer care if it is missing."
+    },
+    {
+      "question": "Which HOK category is best for trying a new shade?",
+      "answer": "Kits and combos. Multi-piece lip or lip-and-cheek sets let you test several shades at a lower commitment than full-size singles, provided you check the exact contents before ordering."
     }
   ],
   "links": [],
@@ -290,7 +364,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)",
+      "Editorial pass: hokmakeup: rewrote matcher/catalogue labels and collapsed tips into batch-date, shade and humidity-specific guidance; kept all four tracked images, CTAs and both FAQs."
     ],
     "chrome": []
   },

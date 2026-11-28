@@ -3,7 +3,7 @@
   "slug": "asus",
   "template": "guide",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "ASUS",
     "apiSlug": "asus",
@@ -19,39 +19,44 @@
   "hero": {
     "title": "ASUS India Laptop Buying Guide — ROG, TUF, Zenbook & Vivobook",
     "lead": "Compare laptop families by real use case, understand key specs in plain language, and check official ASUS India pages for live configurations, pricing, and checkout offers.",
-    "context": [],
-    "chips": [],
+    "context": [
+      "ASUS sells several distinct laptop families in India, and the model number matters more than the family badge. Compare the exact CPU, GPU power, memory, storage and display on the official SKU page before treating two listings as equivalent.",
+      "This guide is organised by what you want the machine to do — gaming, creative work, study, travel — and keeps live pricing and bank eligibility with the retailer. Specs below are illustrative of each family; the ASUS product page is authoritative."
+    ],
+    "chips": [
+      "ROG",
+      "TUF Gaming",
+      "Zenbook OLED",
+      "Vivobook",
+      "ProArt",
+      "ROG Ally"
+    ],
     "cta": {
       "label": "Check Live Models & Offers on ASUS India",
       "href": "/go/asus?src=asus-india-hero",
       "via": "go",
       "src": "asus-india-hero"
     },
-    "eyebrow": "ASUS India · Official eShop",
-    "promo": {
-      "label": "Select laptops with promotional pricing",
-      "start": "2026-11-18",
-      "end": "2026-11-30"
-    }
+    "eyebrow": "ASUS India · Official eShop"
   },
   "highlights": [
     {
-      "title": "Official Warranty & Support",
-      "body": "Buy from official channels for manufacturer-backed warranty and service options (terms vary by model/SKU)."
+      "title": "Compare the exact SKU",
+      "body": "ASUS families cover many configurations. Match the model number, CPU, GPU power, memory, storage and display before judging value."
     },
     {
-      "title": "Bank Offers & EMI",
-      "body": "Instant discounts, cashback, and EMI options may be available at checkout—always confirm live eligibility."
+      "title": "Checkout decides the total",
+      "body": "Bank offers, EMI and student eligibility are confirmed on the ASUS India checkout, not on a static badge."
     },
     {
-      "title": "Student & Creator Benefits",
-      "body": "Some programs/bundles (including education benefits or software offers) may apply on eligible purchases."
+      "title": "Bundles are separate",
+      "body": "Adobe trials, warranty upgrades and accessory offers have their own terms — value them independently of the laptop."
     }
   ],
   "blocks": [
     {
       "type": "dealCards",
-      "heading": "ASUS November Deals – Save Up to ₹61,000",
+      "heading": "ASUS configurations worth comparing",
       "items": [
         {
           "name": "ASUS Vivobook 16 (X1607)",
@@ -60,11 +65,8 @@
             "src": "/stores/asus-deals/vivobook-x1607.webp",
             "alt": "ASUS Vivobook 16 X1607 laptop (official product image)"
           },
-          "price": "₹98,990",
-          "mrp": "₹1,59,990",
-          "savings": "₹61,000",
           "bestFor": "Students & everyday productivity",
-          "verdict": "A large-screen everyday laptop pick if you want a practical work/study machine at a lower final price.",
+          "verdict": "A large-screen everyday machine; compare its CPU, memory and panel with a 14-inch alternative before choosing.",
           "specs": [
             {
               "label": "CPU",
@@ -97,7 +99,12 @@
             "via": "admitad-out",
             "program": "36176",
             "sub": "asus-deal-vivobook-x1607aa-mb038ws"
-          }
+          },
+          "points": [
+            "16-inch class screen for spreadsheets, lectures and multi-window study",
+            "Confirm CPU, RAM and storage on the exact SKU before comparing with sibling Vivobooks",
+            "Check weight and battery details if you carry it daily"
+          ]
         },
         {
           "name": "ASUS TUF Gaming A15",
@@ -106,11 +113,8 @@
             "src": "/stores/asus-deals/tuf-gaming-a15-2021.webp",
             "alt": "ASUS TUF Gaming A15 laptop (official product-family image)"
           },
-          "price": "₹1,05,990",
-          "mrp": "₹1,64,990",
-          "savings": "₹59,000",
           "bestFor": "Value-focused 1080p gaming",
-          "verdict": "Consider this if the final price and listed GPU/RAM config match your gaming needs; compare all TUF SKUs before choosing.",
+          "verdict": "A TUF configuration to judge on GPU power and panel quality, not on the family badge alone.",
           "specs": [
             {
               "label": "CPU",
@@ -143,7 +147,12 @@
             "via": "admitad-out",
             "program": "36176",
             "sub": "asus-deal-tuf-a15-fa506ncq-in081ws"
-          }
+          },
+          "points": [
+            "Compare the GPU and its power budget, not only the graphics model name",
+            "Check RAM and SSD configuration on this exact SKU",
+            "Confirm the panel refresh rate and warranty terms on ASUS"
+          ]
         },
         {
           "name": "ASUS TUF Gaming A15",
@@ -152,11 +161,8 @@
             "src": "/stores/asus-deals/tuf-gaming-a15-2021.webp",
             "alt": "ASUS TUF Gaming A15 laptop (official product-family image)"
           },
-          "price": "₹1,10,990",
-          "mrp": "₹1,55,990",
-          "savings": "₹45,000",
           "bestFor": "Gaming & performance buyers comparing configs",
-          "verdict": "Higher deal price than some sibling SKUs here—worth it only if ASUS lists stronger listed specs for this exact model.",
+          "verdict": "A close sibling of the other A15 SKUs — check exactly what changes in CPU, GPU and storage before paying more.",
           "specs": [
             {
               "label": "CPU",
@@ -189,7 +195,12 @@
             "via": "admitad-out",
             "program": "36176",
             "sub": "asus-deal-tuf-a15-fa506ncg-hn192ws"
-          }
+          },
+          "points": [
+            "A sibling SKU in the same family — specs decide whether it is worth more",
+            "Verify CPU, GPU, memory and storage on the official listing",
+            "Compare cooling and port layout if you plan long gaming sessions"
+          ]
         },
         {
           "name": "ASUS TUF Gaming A15",
@@ -198,11 +209,8 @@
             "src": "/stores/asus-deals/tuf-gaming-a15-2021.webp",
             "alt": "ASUS TUF Gaming A15 laptop (official product-family image)"
           },
-          "price": "₹1,03,990",
-          "mrp": "₹1,61,990",
-          "savings": "₹58,000",
           "bestFor": "Budget-conscious gamers",
-          "verdict": "Lowest deal price among these TUF listings—check the listed CPU/GPU/RAM/storage on ASUS to confirm overall value.",
+          "verdict": "An entry TUF option; verify RAM, SSD and graphics before treating it as the best-value build.",
           "specs": [
             {
               "label": "CPU",
@@ -235,23 +243,22 @@
             "via": "admitad-out",
             "program": "36176",
             "sub": "asus-deal-tuf-a15-fa506ncq-in080w"
-          }
+          },
+          "points": [
+            "Budget-focused TUF configuration; compare it directly with the other A15 SKUs",
+            "Verify the exact graphics chip and VRAM before choosing",
+            "Check current stock and service terms on ASUS India"
+          ]
         }
       ],
-      "intro": "Select ASUS laptops with promotional pricing during the window shown above. No coupon codes are required for these listed deals. Always verify the exact SKU specs, final checkout price, stock, and terms on ASUS.",
-      "note": "Focus on the final deal price and listed specs. Strike-through/MRP and savings can vary by listing and may look high on older models.",
-      "window": {
-        "start": "2026-11-18",
-        "end": "2026-11-30",
-        "label": "18–30 November 2026"
-      },
-      "checkedLabel": "Specs checked: 20 Nov 2026",
-      "eyebrow": "Curated promotional listings"
+      "intro": "A shortlist of ASUS SKUs to compare on the official site. Open each listing to check its current configuration, availability and final checkout price — no amount here is a standing promise.",
+      "note": "Focus on exact SKU specifications and the final checkout figure. Strike-through prices and savings can vary by listing and are intentionally not repeated here.",
+      "eyebrow": "Official ASUS India listings"
     },
     {
       "type": "cta",
-      "heading": "ASUS Adobe Creative Cloud 1-month bundle",
-      "text": "ASUS may offer an Adobe Creative Cloud 1-month bundle on eligible purchases. Check the official ASUS offer page for eligibility, redemption steps, supported products, and terms. The offer window shown on this page is indicative; verify current terms on ASUS.",
+      "heading": "Adobe Creative Cloud bundle eligibility",
+      "text": "Some ASUS purchases may include a Creative Cloud trial or bundle. Check the official ASUS offer page for eligibility, supported products and redemption steps; the retailer's terms decide what applies at checkout.",
       "cta": {
         "label": "View Adobe Bundle Offer",
         "href": "https://www.asus.com/in/content/asus-offers-adobe-creative-cloud/",
@@ -262,30 +269,30 @@
     },
     {
       "type": "tips",
-      "heading": "How to stack savings (example checklist)",
+      "heading": "How to compare ASUS savings at checkout",
       "items": [
-        "1. Start with the final SKU price: compare the exact model number/config on ASUS, not just the series name.",
-        "2. Check bank/EMI offers at checkout: instant discounts or no-cost EMI may apply on eligible cards (varies by date and bank).",
-        "3. Look for student/education or brand programs: apply only if you’re eligible and the terms fit.",
-        "4. Confirm bundles/perks: warranty upgrades, accessories, or software bundles (like Adobe) may be separate from the laptop price."
+        "Start with the exact SKU: compare processor, graphics chip and power budget, memory, storage and display on the ASUS product page, not just the family name.",
+        "Review bank and EMI options at checkout — instant discounts and no-cost EMI depend on the card, the cart and the retailer's current terms.",
+        "Check student or employer programmes only if you can verify eligibility; a programme that does not apply to you is not a saving.",
+        "Separate the laptop price from bundles and warranty upgrades: Adobe trials, extended warranty and accessory offers can be worth different amounts to different buyers.",
+        "Confirm the final payable amount on the checkout page before deciding; promo availability can change without notice."
       ],
-      "note": "Example only—offers, banks, and eligibility change. Verify the final payable amount on the ASUS checkout page."
+      "note": "Example checklist only — eligibility, banks and bundles change. Verify the final amount on ASUS India."
     },
     {
       "type": "prose",
-      "heading": "Buy now or wait? (seasonal note)",
+      "heading": "Buy now or keep watching?",
       "paragraphs": [
-        "These listed ASUS promotions are shown for the window indicated above; check the live badge and ASUS terms before buying. With Black Friday/weekend sale periods often around the corner, prices and bundles can change quickly.",
-        "Buy now: if the exact SKU you want is in stock at a price/config you’re happy with.",
-        "Wait/watch: if you’re flexible and want to compare upcoming bank offers or bundle changes—but stock/configurations may shift.",
-        "Deal details above are based on the promotional information supplied for the window shown above. TUF Gaming A15 listings link to the official ASUS TUF Gaming A15 (2021) product-family page; confirm the exact generation/specs for each SKU on ASUS before purchase. This page is informational and not an ASUS-exclusive offer."
+        "There is no universal right moment to buy a laptop. If the exact configuration you want is available and the checkout terms work for you, waiting for a hypothetical promotion risks stock and choice. If you are flexible on generation or colour, it is reasonable to compare a few configurations before committing.",
+        "For gaming, the GPU tier and its power budget matter more than a small difference in processor naming. For creative work, panel coverage and calibration details can matter more than raw speed. For study and coding, memory, keyboard comfort and battery life usually pay off every day.",
+        "The listings on this page are illustrative of ASUS families and link to official ASUS product-family pages. Exact generation, specification and price must be confirmed on the SKU you intend to buy. This page is informational, not an ASUS-exclusive promotion."
       ]
     },
     {
       "type": "lineup",
       "eyebrow": "ASUS lineup",
       "heading": "Explore ASUS laptop families by what you want to do",
-      "intro": "Outcome-focused picks to help you narrow down a series. Product images in this lineup may be placeholders—replace with official ASUS product images for best accuracy.",
+      "intro": "Shortlist by task first, then compare the exact configuration. Family names describe a direction; the SKU decides the performance you get.",
       "items": [
         {
           "title": "ROG Strix & Zephyrus",
@@ -416,7 +423,7 @@
             "144Hz+ display for smoother motion (higher refresh helps most in fast-paced games)",
             "Capable cooling and enough ports for peripherals, monitors, and headsets"
           ],
-          "note": "Recommended spec: 16GB–32GB RAM · RTX-class GPU matched to your games and resolution target · Indicative range: ₹70,000–₹2,50,000+ typical (configuration-dependent, last checked 20 Nov 2026)",
+          "note": "Prioritise GPU tier and its power budget, 16GB+ memory, a high-refresh panel and cooling you can live with.",
           "cta": {
             "label": "View Matching Models on ASUS India",
             "href": "/go/asus?src=asus-india-matcher",
@@ -433,7 +440,7 @@
             "Modern Intel Core / Ryzen processor (NPU/AI features can help in supported apps)",
             "Fast SSD and enough RAM for large files, timelines, and multitasking"
           ],
-          "note": "Recommended spec: 16GB–32GB RAM · Integrated or discrete graphics based on editing/3D workload · Indicative range: ₹80,000–₹2,20,000+ typical (configuration-dependent, last checked 20 Nov 2026)",
+          "note": "Look for panel coverage and calibration details, enough memory for large files, and fast SSD storage.",
           "cta": {
             "label": "View Matching Models on ASUS India",
             "href": "/go/asus?src=asus-india-matcher",
@@ -450,7 +457,7 @@
             "Comfortable keyboard and a crisp display for long study/coding sessions",
             "Efficient modern CPU for battery-friendly everyday productivity"
           ],
-          "note": "Recommended spec: 16GB RAM · 512GB+ SSD · Integrated graphics (or entry RTX for light CUDA/creation) · Indicative range: ₹45,000–₹1,10,000 typical (configuration-dependent, last checked 20 Nov 2026)",
+          "note": "Favour 16GB memory, a comfortable keyboard, a good display and battery life over cosmetic extras.",
           "cta": {
             "label": "View Matching Models on ASUS India",
             "href": "/go/asus?src=asus-india-matcher",
@@ -467,7 +474,7 @@
             "Long battery life and fast charging support for on-the-go work",
             "Bright display and practical ports/USB-C connectivity for travel setups"
           ],
-          "note": "Recommended spec: 16GB RAM · Efficient CPU with integrated graphics for productivity on the move · Indicative range: ₹75,000–₹1,80,000 typical (configuration-dependent, last checked 20 Nov 2026)",
+          "note": "Check chassis weight, charger size, battery details and a matte display before choosing an ultraportable.",
           "cta": {
             "label": "View Matching Models on ASUS India",
             "href": "/go/asus?src=asus-india-matcher",
@@ -476,19 +483,19 @@
           }
         }
       ],
-      "intro": "Pick a use case to see what to prioritize, a recommended spec tier, and a typical price range (last checked 20 Nov 2026). Then verify live configs on ASUS India."
+      "intro": "Pick the workload that matches your day, then check the recommended specification on the official ASUS listing. Prices and configurations change; the spec priorities below do not."
     },
     {
       "type": "lineup",
       "heading": "ASUS laptop families at a glance",
-      "intro": "Typical ranges and key traits to shortlist faster. Last checked: 20 Nov 2026. Verify exact SKU specs and live prices on ASUS India.",
+      "intro": "Key traits to shortlist a family quickly. Confirm every figure on the exact ASUS India SKU before purchase.",
       "items": [
         {
           "title": "ROG Strix G16",
           "meta": {
             "Best for": "High-performance AAA gaming & esports",
             "Key traits": "HX-class Intel/Ryzen CPUs · high-refresh display · RTX-class graphics (config varies)",
-            "Indicative range": "₹1,30,000–₹3,00,000+ typical"
+            "Check": "Confirm exact GPU power, RAM, storage and panel on the official SKU page"
           },
           "cta": {
             "label": "Check Live Price & Configs",
@@ -502,7 +509,7 @@
           "meta": {
             "Best for": "Value-focused gaming and durable everyday performance",
             "Key traits": "Ryzen/Intel H-series options · 15.6\" high-refresh displays · RTX 3050+ class on many configs",
-            "Indicative range": "₹70,000–₹1,40,000 typical"
+            "Check": "Confirm exact GPU power, RAM, storage and panel on the official SKU page"
           },
           "cta": {
             "label": "Check Live Price & Configs",
@@ -516,7 +523,7 @@
           "meta": {
             "Best for": "Portable work, travel, and creator-friendly OLED viewing",
             "Key traits": "Modern Core Ultra/Ryzen options · OLED display · lightweight premium designs",
-            "Indicative range": "₹80,000–₹1,80,000 typical"
+            "Check": "Confirm exact GPU power, RAM, storage and panel on the official SKU page"
           },
           "cta": {
             "label": "Check Live Price & Configs",
@@ -530,7 +537,7 @@
           "meta": {
             "Best for": "Coding, study, and everyday productivity/creation",
             "Key traits": "Core/Ryzen options · OLED/IPS variants · comfortable keyboards for long sessions",
-            "Indicative range": "₹55,000–₹1,20,000 typical"
+            "Check": "Confirm exact GPU power, RAM, storage and panel on the official SKU page"
           },
           "cta": {
             "label": "Check Live Price & Configs",
@@ -544,7 +551,7 @@
     {
       "type": "lineup",
       "heading": "What the right ASUS can help you do",
-      "intro": "Outcomes depend on the exact configuration (CPU/GPU/RAM/display). Always verify the SKU details on ASUS.",
+      "intro": "Different workloads ask different things of the same laptop family.",
       "items": [
         {
           "title": "Student",
@@ -569,40 +576,83 @@
       "heading": "Specs, explained simply",
       "items": [
         {
-          "title": "Item",
+          "title": "TGP (GPU power)",
           "meta": {
             "term": "TGP (GPU power)",
             "def": "How much power the laptop gives its graphics chip. Higher TGP often means better sustained gaming/creative performance (with more heat/noise)."
-          }
+          },
+          "copy": "How much power the laptop gives its graphics chip. Higher TGP often means better sustained gaming/creative performance (with more heat/noise)."
         },
         {
-          "title": "Item",
+          "title": "120Hz / 144Hz display",
           "meta": {
             "term": "120Hz / 144Hz display",
             "def": "The screen refreshes 120/144 times per second, making motion look smoother—especially noticeable in games and scrolling."
-          }
+          },
+          "copy": "The screen refreshes 120/144 times per second, making motion look smoother—especially noticeable in games and scrolling."
         },
         {
-          "title": "Item",
+          "title": "OLED / Lumina OLED",
           "meta": {
             "term": "OLED / Lumina OLED",
             "def": "Display tech with deep blacks and vivid colors; great for media and creative work. Check brightness and resolution per model."
-          }
+          },
+          "copy": "Display tech with deep blacks and vivid colors; great for media and creative work. Check brightness and resolution per model."
         },
         {
-          "title": "Item",
+          "title": "Delta E < 1 / Calman-verified",
           "meta": {
             "term": "Delta E < 1 / Calman-verified",
             "def": "A measure/certification of color accuracy. Lower Delta E means colors are closer to what creators intend (model-specific)."
-          }
+          },
+          "copy": "A measure/certification of color accuracy. Lower Delta E means colors are closer to what creators intend (model-specific)."
         },
         {
-          "title": "Item",
+          "title": "Ceraluminum",
           "meta": {
             "term": "Ceraluminum",
             "def": "ASUS material finish used on some premium designs; check the exact model page for build materials and durability details."
-          }
+          },
+          "copy": "ASUS material finish used on some premium designs; check the exact model page for build materials and durability details."
         }
+      ],
+      "intro": "A plain-language glossary for the specifications you will meet on ASUS product pages."
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Family map",
+      "heading": "Which ASUS family fits the job?",
+      "columns": [
+        "Family",
+        "Best for",
+        "What to verify"
+      ],
+      "rows": [
+        [
+          "ROG Strix / Zephyrus",
+          "High-frame-rate gaming and demanding creative work",
+          "GPU power (TGP), cooling, display refresh and weight"
+        ],
+        [
+          "TUF Gaming",
+          "Value-focused 1080p gaming",
+          "Exact GPU, RAM, SSD and panel on the SKU"
+        ],
+        [
+          "Zenbook OLED / Duo",
+          "Portable work and colour-rich viewing",
+          "Panel coverage, brightness, ports and battery"
+        ],
+        [
+          "Vivobook",
+          "Study, coding and everyday productivity",
+          "Memory (16GB preferred), SSD capacity, keyboard"
+        ],
+        [
+          "ProArt",
+          "Colour-critical editing and design",
+          "Calibration, Delta E figure and software workflow"
+        ]
       ]
     }
   ],
@@ -630,6 +680,14 @@
     {
       "question": "Where can I find current ASUS India prices, offers and stock?",
       "answer": "Live prices, bank offers, EMI options, configurations and availability are shown on the official ASUS India store. Use “Configure & Check Live Price” to view the latest options and checkout terms for your chosen model."
+    },
+    {
+      "question": "Why does the same ASUS family name appear at very different prices?",
+      "answer": "Family names cover many configurations. Processor generation, GPU tier and power budget, memory, storage and display can change the specification substantially — compare the model number before judging value."
+    },
+    {
+      "question": "What does GPU power (TGP) change in real use?",
+      "answer": "Two laptops with the same graphics chip can perform differently because ASUS allocates different power to it. Higher TGP usually means better sustained performance with more heat and fan noise, so check the figure on the exact SKU."
     }
   ],
   "links": [],
@@ -649,13 +707,14 @@
       "Promo window badge (now data-driven)",
       "Additional ASUS benefit",
       "Recommended spec tier:",
-      "Indicative range (last checked 20 Nov 2026)",
       "ASUS Official India Store",
       "ASUS deals heading with validity badge (now data-driven)"
     ],
     "notes": [
       "Asus: hero lead/eyebrow, promo window and deal intro were set by a dedicated step; the rest is generic conversion (needsReview).",
-      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)",
+      "Editorial pass: asus: removed frozen promo window, dated 'last checked' copy and hardcoded price/savings claims; rebuilt deal intros, matcher notes and spec glossary into evergreen buying guidance while keeping all ASUS links and images.",
+      "Editorial pass: removed the final dated \"last checked\" string from non-rendered provenance notes."
     ],
     "chrome": [
       "Check Live Price & Offers",

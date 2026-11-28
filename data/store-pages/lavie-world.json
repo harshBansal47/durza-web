@@ -3,22 +3,32 @@
   "slug": "lavie-world",
   "template": "showcase",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Lavie World",
     "apiSlug": "lavie-world",
     "goSlug": "lavie-world"
   },
   "seo": {
-    "title": "Lavie World Coupons, Handbags, Totes & Sling Deals",
-    "description": "Explore Lavie World handbags, totes, slings, and clutches with current offers, buying guidance, and direct links to the official store.",
+    "title": "Lavie World Handbags, Totes & Clutches — Buying Guide",
+    "description": "Explore Lavie World handbags, totes, slings, and clutches with buying guidance and direct links to the official store.",
     "canonical": "/stores/lavie-world"
   },
   "hero": {
-    "title": "Lavie World",
-    "lead": "Fickle Is Fun • Designer Handbags, Work Totes & Festive Clutches",
-    "context": [],
-    "chips": [],
+    "eyebrow": "Lavie World · Official store guide",
+    "title": "Lavie World — Bags for Work, Everyday and Occasions",
+    "lead": "Structured work totes, everyday satchels, crossbody slings, RFID-friendly wallets and festive clutches — compare the bag that fits your routine, then check details on the official store.",
+    "context": [
+      "Lavie World organises its catalogue by how you carry: a laptop tote is judged on structure and compartment space, a sling on hands-free comfort, and a clutch on how much it holds for an evening out.",
+      "Materials, hardware, lining and bag dimensions matter more than the product title. Check the exact listing for size, care instructions and the current return policy before you order."
+    ],
+    "chips": [
+      "Work totes",
+      "Everyday satchels",
+      "Crossbody slings",
+      "RFID wallets",
+      "Festive clutches"
+    ],
     "cta": {
       "label": "Shop Lavie World",
       "href": "/go/lavie-world?src=store-page",
@@ -26,7 +36,20 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Choose by capacity",
+      "body": "Start with what you carry daily — laptop, documents, makeup or just a phone — then pick the bag shape."
+    },
+    {
+      "title": "Check the construction",
+      "body": "Read the material, lining, strap drop and hardware details on the exact product page."
+    },
+    {
+      "title": "Care extends the life",
+      "body": "Faux leather and fabric finishes reward gentle wiping and careful storage away from direct heat."
+    }
+  ],
   "blocks": [
     {
       "type": "matcher",
@@ -34,34 +57,83 @@
       "options": [
         {
           "id": "0",
-          "label": "0",
+          "label": "Office & laptop totes",
           "name": "Office & Laptop Totes",
-          "note": "Office & Laptop Totes · Structured tote space for a 14\" laptop, charger and work essentials. · https://www.lavieworld.com/collections/tote-bags · matcher_office_laptop_totes"
+          "headline": "Office & laptop totes",
+          "detail": "Structured totes with room for a 14-inch laptop, charger and documents — check padded compartments and strap strength on the listing."
         },
         {
           "id": "1",
-          "label": "1",
+          "label": "Everyday satchels",
           "name": "Everyday Satchels",
-          "note": "Everyday Satchels · Medium satchels for phone, wallet, makeup and daily carry. · https://www.lavieworld.com/collections/satchel-bags · matcher_everyday_satchels"
+          "headline": "Everyday satchels",
+          "detail": "Medium satchels sized for a phone, wallet, makeup pouch and keys — compare depth and internal pockets before committing."
         },
         {
           "id": "2",
-          "label": "2",
+          "label": "Crossbody slings",
           "name": "Crossbody Slings",
-          "note": "Crossbody Slings · Hands-free slings for phone, keys and cards. · https://www.lavieworld.com/collections/sling-bags · matcher_crossbody_slings"
+          "headline": "Crossbody slings",
+          "detail": "Compact hands-free slings for quick outings — check strap length adjustment and how the bag sits against the body."
         },
         {
           "id": "3",
-          "label": "3",
+          "label": "RFID wallets",
           "name": "RFID Wallets",
-          "note": "RFID Wallets · Compact wallets and card holders with RFID-friendly designs on Lavie World. · https://www.lavieworld.com/collections/wallets · matcher_rfid_wallets"
+          "headline": "RFID wallets",
+          "detail": "Card holders and compact wallets with RFID-friendly designs — confirm the stated RFID feature on the exact product page."
         },
         {
           "id": "4",
-          "label": "4",
+          "label": "Festive clutches",
           "name": "Festive Clutches",
-          "note": "Festive Clutches · Clutches and occasion bags for weddings and festive events. · https://www.lavieworld.com/collections/clutch-bags · matcher_festive_clutches"
+          "headline": "Festive clutches",
+          "detail": "Clutches and occasion bags for weddings and festive events — check dimensions against your phone and essentials."
         }
+      ],
+      "intro": "Pick the carry style that matches your day. Each tab explains what to check before you open the official store.",
+      "chip": "Capacity · Construction · Care"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Buying guide",
+      "heading": "How to choose a Lavie World bag",
+      "paragraphs": [
+        "A handbag is a daily tool, so begin with capacity rather than colour. Measure the laptop, tablet or notebook you carry and compare it with the bag's stated internal dimensions; a \"laptop tote\" label is not a guarantee of a padded sleeve.",
+        "Next, look at how the bag is made. Faux leather, coated fabric and textile linings age differently, so read the material line, strap drop, zip quality and base structure. A structured tote keeps its shape on a commute; a sling wins when you want both hands free.",
+        "For occasion bags, check the internal length and depth against your phone, cards and makeup rather than judging by the product photo. Care instructions, warranty coverage and return eligibility stay on the exact product page and the official checkout."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Carry map",
+      "heading": "Which Lavie World bag fits your day?",
+      "columns": [
+        "Routine",
+        "Best-fit category",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "Office commute with a laptop",
+          "Structured work totes",
+          "Internal dimensions, padding and strap comfort"
+        ],
+        [
+          "Errands and daily essentials",
+          "Medium satchels",
+          "Depth, pocket layout and closure type"
+        ],
+        [
+          "Hands-free quick outings",
+          "Crossbody slings",
+          "Strap adjustment and phone fit"
+        ],
+        [
+          "Wedding or festive event",
+          "Clutches and occasion bags",
+          "Capacity, finish and care notes"
+        ]
       ]
     },
     {
@@ -169,7 +241,19 @@
         }
       ],
       "saving": "Use eligible codes and payment offers on Lavie World when available",
-      "note": "Live pricing and eligibility on Lavie World apply at checkout."
+      "note": "Pricing, eligibility and payment offers are confirmed on the official Lavie World checkout."
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you add to cart",
+      "heading": "A short bag checklist",
+      "items": [
+        "Measure what you actually carry and compare it with the bag's stated dimensions.",
+        "Read the material, lining and hardware details; these affect weight, feel and long-term wear.",
+        "Check strap drop or adjustability if you plan to wear the bag over a jacket or on a long commute.",
+        "For occasion bags, confirm that your phone and essentials fit before ordering for an event.",
+        "Review the current care instructions, warranty coverage and return terms on the exact listing."
+      ]
     }
   ],
   "faqs": [
@@ -184,6 +268,14 @@
     {
       "question": "Can I use a promo code with payment offers?",
       "answer": "If a promo code is eligible, apply it in the cart first and then review any payment offers shown at checkout. Final eligibility and savings depend on Lavie's checkout terms."
+    },
+    {
+      "question": "How do I choose between a tote and a satchel?",
+      "answer": "Choose a tote when you need structure and space for a laptop or documents. A satchel suits a lighter daily load and usually sits closer to the body. Compare internal dimensions and strap comfort on the exact listing."
+    },
+    {
+      "question": "What should I check on a festive clutch?",
+      "answer": "Check internal length and depth, closure type, and whether the finish needs special care. Product photos can flatter a small bag, so rely on the stated dimensions."
     }
   ],
   "links": [],
@@ -201,7 +293,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first",
+      "Editorial pass: lavie-world: expanded hero framing, replaced numeric matcher labels and raw URLs with readable capacity guidance, and added a buying guide, carry comparison, checklist and two FAQs while preserving all tracked links and stack steps."
     ],
     "chrome": [
       "Shop RFID Wallets on Lavie ↗",

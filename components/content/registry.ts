@@ -5,6 +5,13 @@ import * as blocks from "@/components/content/blocks";
  * Block registry: `type` → React component. Adding a new block = one schema
  * entry + one component + one line here.
  */
+/**
+ * Store-page blocks are validated by the content schema but deliberately have
+ * no renderer here: `storeTemplate` is rendered by components/store-templates,
+ * never by the generic article page.
+ */
+export const STORE_TEMPLATE_BLOCK_TYPE = "storeTemplate";
+
 export const BLOCK_REGISTRY: Record<string, ComponentType<Record<string, unknown>>> = {
   audience: blocks.AudienceBlock as ComponentType<Record<string, unknown>>,
   verdict: blocks.VerdictBlock as ComponentType<Record<string, unknown>>,

@@ -3,7 +3,7 @@
   "slug": "tatacliq-com-ecommerce-cps-india",
   "template": "showcase",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Tata CLiQ",
     "apiSlug": "tatacliq-com-ecommerce-cps-india",
@@ -12,57 +12,151 @@
     "websiteUrl": "https://www.tatacliq.com"
   },
   "seo": {
-    "title": "Tata CLiQ Coupons & Offers – Bank & Neu App Deals",
-    "description": "Live Tata CLiQ codes and bank/UPI partner offers on electronics, fashion and luxury — refreshed regularly.",
+    "title": "Tata CLiQ Fashion, Electronics & Luxury — Buying Guide",
+    "description": "Tata CLiQ fashion, electronics and luxury buying guide — check seller, category exclusions and final cart eligibility on the official store.",
     "canonical": "/stores/tatacliq-com-ecommerce-cps-india"
   },
   "hero": {
-    "title": "Tata CLiQ Coupons & Offers",
-    "lead": "Marketplace from the House of Tata — bank-partner codes, Neu-app drops and electronics deals.",
-    "context": [],
-    "chips": [],
+    "title": "Tata CLiQ — Fashion, Electronics & Luxury",
+    "lead": "Marketplace from the House of Tata — compare aisles, sellers and rewards eligibility before you check out.",
+    "context": [
+      "Tata CLiQ spans fashion, electronics and luxury, and its savings routinely arrive through card-partner codes, Tata Neu rewards and seller-specific promises. This guide explains the aisles and the checks; the live ledger below carries whatever is currently sourced.",
+      "Because CLiQ, Tata Neu and CLiQ Luxury share an account but not identical terms, the seller line and the rewards badge on each product page matter more than a generic discount headline."
+    ],
+    "chips": [
+      "Fashion",
+      "Electronics",
+      "Luxury",
+      "Tata Neu",
+      "Seller checks"
+    ],
     "cta": {
       "label": "Shop Tata CLiQ",
       "href": "/go/tatacliq-com-ecommerce-cps-india?src=store-page",
       "via": "go",
       "src": "store-page"
-    }
+    },
+    "eyebrow": "Tata CLiQ · Official store guide"
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Identify the seller",
+      "body": "Tata retail stock and marketplace sellers can share a search result; warranty and returns follow the seller."
+    },
+    {
+      "title": "Compare the exact SKU",
+      "body": "Model number, colour and configuration matter more than a category headline."
+    },
+    {
+      "title": "Read rewards separately",
+      "body": "NeuCoins and payment benefits have their own eligibility rules — check the cart before treating them as a price cut."
+    }
+  ],
   "blocks": [
+    {
+      "type": "lineup",
+      "eyebrow": "Aisle guide",
+      "heading": "Choose your Tata CLiQ aisle",
+      "intro": "Three storefronts, three different sets of checks.",
+      "items": [
+        {
+          "title": "Tata CLiQ fashion",
+          "copy": "Everyday and premium labels across men's, women's and kids' wear. Check fabric, size chart and the return badge before applying a card code."
+        },
+        {
+          "title": "Electronics & appliances",
+          "copy": "Compare model numbers, warranty and the seller name. Card offers can be substantial, but only the final checkout amount is authoritative."
+        },
+        {
+          "title": "CLiQ Luxury",
+          "copy": "Designer and premium fashion with its own delivery and return promises; verify the exact brand and item before assuming marketplace terms apply."
+        },
+        {
+          "title": "Tata Neu rewards",
+          "copy": "NeuCoins appear on eligible PDPs and are redeemed in the Tata Neu app. Read the earning and expiry rules attached to the item."
+        }
+      ]
+    },
     {
       "type": "tips",
       "heading": "How to maximise savings on Tata CLiQ",
       "items": [
-        "Bank codes are the headline here — AMEX/BOB/DBS/RBL/Kotak cardholders should check the code for their bank before buying.",
-        "Tata-owned brands drop NeuCoins on PDP-marked items — redeem them in the Tata Neu app for your next order.",
-        "PayZapp/UPI partners sometimes drop instant offers with no minimum — cross-check the payment-partner row at cart.",
-        "Tata CLiQ Pass (membership) may be worth considering for regular shoppers — compare the current membership fee with your expected yearly spend.",
-        "CLIQDEAL/NEW400-style codes are most useful on mid-ticket fashion — not on single low-value orders.",
-        "For electronics, confirm seller = ‘Tata CLiQ Retail Limited’ vs marketplace seller — warranty and returns differ by seller.",
-        "Shopping guidance only — prices, eligibility and exclusions change; the checkout always wins."
+        "Card-partner promotions rotate, so check the card requirement and offer terms on the exact code before filling the cart.",
+        "Assume one card code per order unless the cart explicitly allows more; instant discounts usually replace, rather than stack with, other coupons.",
+        "Tata-owned brands can earn NeuCoins on PDP-marked items. Check the badge and the redemption rules in Tata Neu before treating coins as cash.",
+        "PayZapp and UPI partner offers sometimes appear without a minimum cart; compare the payment-partner row with the coupon row at checkout.",
+        "Tata CLiQ Pass is a membership decision, not a saving: compare the current fee with your realistic annual spend on the platform before opting in.",
+        "Mid-ticket fashion is where percentage codes tend to help most; a flat code on a single low-value item may add little after delivery charges.",
+        "For electronics, confirm whether the seller is Tata CLiQ Retail Limited or a marketplace seller — warranty handling and returns differ."
+      ],
+      "eyebrow": "How to shop",
+      "note": "Guidance only — promo eligibility, NeuCoins and shipping are shown by the checkout."
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Aisle map",
+      "heading": "Which Tata CLiQ aisle fits your need?",
+      "columns": [
+        "Need",
+        "Aisle",
+        "Check before buying"
+      ],
+      "rows": [
+        [
+          "Everyday and premium fashion",
+          "Tata CLiQ fashion",
+          "Fabric, size chart and return badge"
+        ],
+        [
+          "Electronics and appliances",
+          "Electronics",
+          "Exact model, seller name and warranty"
+        ],
+        [
+          "Designer and premium labels",
+          "CLiQ Luxury",
+          "Brand authenticity, delivery and return terms"
+        ],
+        [
+          "Rewards on eligible items",
+          "Tata Neu",
+          "Badge, earning rules and redemption terms"
+        ]
       ]
     },
     {
       "type": "stack",
       "title": "How to check savings on Tata CLiQ",
-      "lead": "Review eligible offers and checkout terms before placing an order:",
+      "lead": "Review the cart in the sequence Tata CLiQ evaluates it:",
       "lines": [
         {
-          "label": "Add eligible products to cart",
+          "label": "Add eligible products",
           "value": "Build cart"
         },
         {
-          "label": "Apply any eligible promo or bank offer",
-          "value": "If available"
+          "label": "Apply one promo / bank offer",
+          "value": "If accepted"
         },
         {
-          "label": "Review NeuCoins, shipping, and seller terms",
+          "label": "Review NeuCoins & shipping",
           "value": "As shown"
+        },
+        {
+          "label": "Confirm seller terms",
+          "value": "Per listing"
         }
       ],
-      "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
+      "saving": "Final payable amount · Tata CLiQ checkout",
       "note": "Promo codes, bank offers, NeuCoins, and shipping terms vary by product, seller, and payment method. Always verify details at checkout."
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Read the listing",
+      "heading": "What to verify before a CLiQ checkout",
+      "paragraphs": [
+        "Identify the seller first. Tata CLiQ Retail Limited stock and marketplace seller stock can appear under the same search result; warranty, invoice issuer and return handling follow the seller, not the platform name.",
+        "Then compare the exact model or SKU and the final payable amount after any accepted bank code. NeuCoins are a separate benefit with their own earning and redemption rules, so do not treat them as an immediate price reduction."
+      ]
     }
   ],
   "faqs": [
@@ -72,7 +166,7 @@
     },
     {
       "question": "Which banks do the Tata CLiQ codes belong to?",
-      "answer": "Most Tata CLiQ codes are tied to card partnerships — American Express, BOBCARD, DBS, RBL, Kotak and PayZapp customers get the headline offers. Check the code's card requirement before you add to cart."
+      "answer": "Tata CLiQ rotates card-partner promotions, so the eligible bank and terms change. Check the offer details on the exact code and confirm the final payable amount in your cart."
     },
     {
       "question": "Can I combine a bank-code with another offer?",
@@ -85,6 +179,14 @@
     {
       "question": "Are these codes usable on sale items?",
       "answer": "Some bank codes work on sale collections, some don't. The code page at checkout says what applies; when in doubt, look at the final ‘after-code’ price before you pay."
+    },
+    {
+      "question": "Does a Tata CLiQ code work on every category?",
+      "answer": "No. Card codes and sale promotions carry category and product exclusions shown with the offer. Electronics, luxury and marketplace-seller items can have separate eligibility — check the cart after applying the code."
+    },
+    {
+      "question": "How do I know which seller is fulfilling my order?",
+      "answer": "The seller name appears on the product page and invoice. Confirm it before purchase, especially for electronics, because warranty service and return windows differ between Tata retail stock and marketplace sellers."
     }
   ],
   "links": [],
@@ -101,7 +203,11 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first",
+      "Editorial pass: tatacliq: rewrote collapsed guidance into bank/NeuCoins/seller-specific notes, added aisle lineup and PDP checks, expanded FAQs; all existing links and the worked example preserved.",
+      "Editorial pass: replaced stale promo/framing in SEO description and 0 FAQ answer(s) with evergreen checkout guidance.",
+      "Editorial pass: softened 1 bank/promo FAQ answer(s) into evergreen checkout guidance.",
+      "Editorial pass: added highlight cards and an aisle comparison, and softened remaining bank-name and offer-led hero copy into evergreen seller/rewards guidance."
     ],
     "chrome": [
       "Offers refresh weekly. Tap",

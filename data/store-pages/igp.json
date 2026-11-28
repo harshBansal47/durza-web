@@ -3,7 +3,7 @@
   "slug": "igp",
   "template": "showcase",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "IGP (Indian Gifts Portal)",
     "apiSlug": "igp",
@@ -11,32 +11,55 @@
   },
   "seo": {
     "title": "IGP (Indian Gifts Portal) Coupons, Cakes & Gifting Deals",
-    "description": "IGP (Indian Gifts Portal) coupons and offers for same-day cakes and flowers in major Indian metros, personalized hampers, and international gift delivery for NRIs sending gifts to India.",
+    "description": "IGP (Indian Gifts Portal) gifting guide: cakes and flowers, personalized hampers, midnight slots and international gifting for NRIs sending gifts to India. Check slots at checkout.",
     "canonical": "/stores/igp"
   },
   "hero": {
     "title": "IGP (Indian Gifts Portal)",
     "lead": "Same-day delivery in major Indian metros for cakes and flowers, personalized hampers, and international gift delivery for NRIs sending gifts to India.",
-    "context": [],
-    "chips": [],
+    "context": [
+      "Gifting on IGP is mainly a timing decision. Fresh cakes and flowers depend on local dispatch and a delivery slot; personalized hampers, photo gifts and keepsakes need production time; international orders need an address and customs-aware timeline.",
+      "This guide explains how to choose a slot and what to check before checkout. Slot availability, delivery promises, promo eligibility and final amounts stay with the official IGP store."
+    ],
+    "chips": [
+      "Cakes & flowers",
+      "Personalized gifts",
+      "Hampers",
+      "Midnight slots",
+      "International gifting"
+    ],
     "cta": {
       "label": "Shop IGP (Indian Gifts Portal)",
       "href": "/go/igp?src=store-page",
       "via": "go",
       "src": "store-page"
-    }
+    },
+    "eyebrow": "IGP · Gifting guide"
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Start with the slot",
+      "body": "Choose midnight, express or standard delivery before comparing products; not every item is available in every slot."
+    },
+    {
+      "title": "Personalisation needs lead time",
+      "body": "Photo gifts, lamps and custom hampers usually need more planning than locally dispatched flowers."
+    },
+    {
+      "title": "Confirm the recipient details",
+      "body": "Check address, phone number and delivery PIN code before paying, especially for perishable gifts."
+    }
+  ],
   "blocks": [
     {
       "type": "prose",
-      "heading": "Delivery & Gifting Guide",
+      "heading": "Delivery & gifting guide",
       "paragraphs": [
-        "IGP (Indian Gifts Portal) offers same-day delivery in major Indian metros for cakes and flowers, plus personalized hampers and international gift delivery options for NRIs sending gifts to India. Check live slot availability and eligibility at checkout.",
-        "Tonight at 12:00 AM",
-        "Today in 2-3 Hours",
-        "In 2 to 4 Days"
-      ]
+        "IGP (Indian Gifts Portal) offers same-day delivery in major Indian metros for cakes and flowers, plus personalized hampers and international gift delivery for NRIs sending gifts to India. Start with the delivery slot: a midnight surprise, an express same-day drop and a planned two-to-four-day parcel solve different problems.",
+        "Fresh cakes and flowers depend on local dispatch and a confirmed PIN code, while photo frames, LED lamps and custom hampers need production time before they ship. Check the product page for the dispatch location and the checkout for the slots your address can actually book.",
+        "For international gifting, confirm the destination address, local delivery norms and any customs or duty notes shown at checkout. Offer codes and delivery fees can vary by occasion and slot, so treat the final checkout summary as authoritative."
+      ],
+      "eyebrow": "Delivery guide"
     },
     {
       "type": "cta",
@@ -52,28 +75,27 @@
       "type": "prose",
       "heading": "Related gifting picks on Durza",
       "paragraphs": [
-        "Explore curated festive gifting, fragrance, and wellness options.",
-        "Wedding & Festive Luxury Gifting Edit",
-        "Curated gifting ideas for celebrations in India",
-        "Bath & Body Works",
-        "Fragrance mists, candles, and gift-ready body care",
-        "Ayurvedic skincare and wellness gifting staples"
+        "The links below are editorial context for comparing gift types. They are not delivery promises or offer claims; availability and pricing stay on the linked stores and collections.",
+        "Use them to widen the shortlist when the occasion calls for fragrance, festive styling or wellness-led gifting rather than cakes and flowers."
       ]
     },
     {
       "type": "linkList",
       "items": [
         {
-          "label": "Wedding & Festive Luxury Gifting Edit Curated gifting ideas for celebrations in India",
-          "href": "/collections/wedding-and-festive-luxury-gifting-edit-india"
+          "label": "Wedding & Festive Luxury Gifting Edit",
+          "href": "/collections/wedding-and-festive-luxury-gifting-edit-india",
+          "description": "Curated gifting ideas for celebrations in India"
         },
         {
-          "label": "Bath & Body Works Fragrance mists, candles, and gift-ready body care",
-          "href": "/stores/bath-and-body-works"
+          "label": "Bath & Body Works",
+          "href": "/stores/bath-and-body-works",
+          "description": "Fragrance mists, candles and gift-ready body care"
         },
         {
-          "label": "Kama Ayurveda Ayurvedic skincare and wellness gifting staples",
-          "href": "/stores/kama-ayurveda"
+          "label": "Kama Ayurveda",
+          "href": "/stores/kama-ayurveda",
+          "description": "Ayurvedic skincare and wellness gifting staples"
         }
       ]
     },
@@ -108,24 +130,76 @@
       ],
       "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
       "note": "Prices, promo eligibility, shipping thresholds, and payment offers vary by product and time. Always verify details at checkout."
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Slot planner",
+      "heading": "Which IGP delivery slot fits the occasion?",
+      "columns": [
+        "Slot",
+        "Best for",
+        "Check at checkout"
+      ],
+      "rows": [
+        [
+          "Midnight",
+          "Birthday surprises and timed reveals",
+          "Whether midnight delivery is offered for the PIN code and product"
+        ],
+        [
+          "Same-day / express",
+          "Cakes, flowers and local impulse gifts",
+          "Dispatch cutoff time and the recipient's phone number"
+        ],
+        [
+          "Planned 2–4 days",
+          "Personalized keepsakes and hampers",
+          "Production time, tracking and delivery date"
+        ],
+        [
+          "International",
+          "NRIs sending gifts to India",
+          "Address accuracy, customs notes and available delivery window"
+        ]
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Before you pay",
+      "heading": "A short gifting checklist",
+      "items": [
+        "Confirm the recipient's full address, PIN code and phone number before selecting a perishable gift.",
+        "Check whether the product is dispatched locally for your slot or needs production time first.",
+        "For personalized gifts, proof-read names, dates and messages before placing the order.",
+        "Compare delivery fees and any occasion-specific code at checkout; eligibility can change by slot and order value.",
+        "For international orders, review destination delivery norms and any customs notes shown by IGP."
+      ]
     }
   ],
   "faqs": [
     {
       "question": "How does Midnight Delivery work on IGP.com?",
-      "answer": "Select the Midnight Delivery slot during checkout; the surprise arrives between 11:00 PM and 11:59 PM across 400+ cities."
+      "answer": "Choose a midnight delivery slot during checkout if it is offered for your PIN code and product. Confirm the recipient's address and phone number, and rely on the checkout-confirmed window rather than a generic time promise."
     },
     {
       "question": "Can coupon code IGP10 be applied to personalized gifts?",
-      "answer": "Yes, IGP10 provides an additional 10% discount on custom photo frames, LED lamps, and hampers with no minimum."
+      "answer": "Promo-code eligibility varies by product, slot and occasion. Add the gift to your cart and check which codes the checkout actually accepts for personalized items."
     },
     {
       "question": "Are there any IGP codes for midnight or same-day delivery?",
-      "answer": "Midnight and same-day deliveries occasionally run occasion-specific codes — wedding season, anniversaries, Rakhi — which appear in the offers panel above this answer when they are source-checked. IGP10 remains the standing site code; checkout will show whether an occasion code applies to your slot."
+      "answer": "Occasion-specific promotions may appear for midnight or same-day slots, but eligibility changes by PIN code and product. Check the offers shown in your IGP cart for the slot you select."
     },
     {
       "question": "What happens if the recipient is not available?",
       "answer": "For perishables, delivery agents coordinate via phone; standard products ship with courier partners and SMS tracking."
+    },
+    {
+      "question": "How early should I order a personalized IGP gift?",
+      "answer": "Allow more time than you would for locally dispatched flowers or cakes. Photo frames, lamps and hampers need production before dispatch, so check the product page and the slot available for your PIN code before choosing a delivery date."
+    },
+    {
+      "question": "Can I send an IGP gift to India from another country?",
+      "answer": "IGP supports international gift delivery for recipients in India. Confirm the delivery address and phone number, then review any customs, duty or international-shipping notes shown at checkout."
     }
   ],
   "links": [],
@@ -143,7 +217,9 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first",
+      "Editorial pass: igp: replaced collapsed delivery-slot strings and link labels with slot-planning guidance, added a delivery comparison and gifting checklist, and kept all existing CTAs, related links and stack terms.",
+      "Editorial pass: replaced stale promo/framing in SEO description and 3 FAQ answer(s) with evergreen checkout guidance."
     ],
     "chrome": [
       "Shown at checkout"

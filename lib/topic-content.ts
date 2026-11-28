@@ -71,7 +71,9 @@ export function staticDiscoverableContent(): DiscoverableContent[] {
 }
 
 function fromEditorial(content: EditorialContent): DiscoverableContent | null {
-  if (!content.is_indexable) return null;
+  // Store pages are editorial rows for storage only; their own route/template
+  // owns the URL. Never let one leak into topic hubs or the homepage feed.
+  if (content.content_type === "store_page" || !content.is_indexable) return null;
   const structured = (content.structured_data ?? {}) as Record<string, unknown>;
   const declaredCategory = typeof structured.category === "string" ? structured.category : null;
   const topicId = classifyCategory(declaredCategory)

@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Info, ShieldCheck, TriangleAlert } from "lucide-re
 import type { StoreBlock, StorePage } from "@/lib/store-pages/schema";
 import MatcherBlock from "./MatcherBlock";
 import CodeButton from "./CodeButton";
-import { ACCENTS, THEME, ctaHref, outbound, windowState, type StoreLive, type Variant } from "./util";
+import { ACCENTS, THEME, ctaHref, outbound, resolveAmazonHref, windowState, type StoreLive, type Variant } from "./util";
 
 type B<T extends StoreBlock["type"]> = Extract<StoreBlock, { type: T }>;
 interface Ctx { page: StorePage; live: StoreLive; variant: Variant }
@@ -115,7 +115,7 @@ function DealCards({ b, ctx }: { b: B<"dealCards">; ctx: Ctx }) {
           const href = it.cta ? ctaHref(page, it.cta, live.forcedStoreHref, live.offers) : undefined;
           const bar = (it.accent && ACCENTS[it.accent]) || "var(--sp-accent)";
           return (
-            <li key={it.name} className={`${t.card} flex flex-col overflow-hidden ${ended ? "opacity-60" : ""}`}>
+            <li key={it.model ?? it.name} className={`${t.card} flex flex-col overflow-hidden ${ended ? "opacity-60" : ""}`}>
               <div className="h-1" style={{ background: bar }} />
               {it.image && (
                 <div className="relative aspect-[4/3] bg-gradient-to-b from-paper-alt to-white">
@@ -260,11 +260,14 @@ function LinkList({ b, ctx }: { b: B<"linkList">; ctx: Ctx }) {
     <section className={ctx.variant === "showcase" ? "mt-8" : t.section}>
       <Head v={ctx.variant} eyebrow={b.eyebrow} heading={b.heading} />
       <ul className="mt-4 flex flex-wrap gap-2">
-        {b.items.map((l) => (
-          <li key={l.href + l.label}>
-            {l.href.startsWith("/") ? <Link href={l.href} className={`${t.chip} inline-block transition hover:border-[var(--sp-accent)] hover:text-ink`}>{l.label}</Link> : <Out href={l.href} className={`${t.chip} inline-block`}>{l.label}</Out>}
-          </li>
-        ))}
+        {b.items.map((l) => {
+          const href = resolveAmazonHref(l.href);
+          return (
+            <li key={href + l.label}>
+              {href.startsWith("/") ? <Link href={href} className={`${t.chip} inline-block transition hover:border-[var(--sp-accent)] hover:text-ink`}>{l.label}</Link> : <Out href={href} className={`${t.chip} inline-block`}>{l.label}</Out>}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

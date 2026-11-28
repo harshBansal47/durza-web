@@ -3,7 +3,7 @@
   "slug": "lenskart",
   "template": "showcase",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Lenskart",
     "apiSlug": "lenskart",
@@ -13,14 +13,24 @@
   },
   "seo": {
     "title": "Lenskart Coupons, Offers & Eyewear Guide",
-    "description": "Browse live Lenskart coupon codes and offers for frames, lenses, and sunglasses, plus practical tips on coatings, home eye tests, and checkout terms.",
+    "description": "Compare Lenskart frames, lenses and sunglasses with coating guidance and checkout checks on the official store.",
     "canonical": "/stores/lenskart"
   },
   "hero": {
-    "title": "Lenskart Coupons & Offers",
-    "lead": "Eyewear, lenses, and sunglasses with live Lenskart offers, practical buying tips, and direct links to the official store.",
-    "context": [],
-    "chips": [],
+    "eyebrow": "Lenskart · Eyewear buying guide",
+    "title": "Lenskart — Frames, Lenses and Sunglasses",
+    "lead": "Compare frame shapes, lens coatings and fit options with practical guidance, then confirm availability and final amounts on the official Lenskart store.",
+    "context": [
+      "Eyewear is a fit decision before it is a discount decision. Frame width, bridge fit and lens material affect comfort through a long Indian workday more than any promotion.",
+      "Lenskart lists home eye-test and home try-on options in some locations. Treat them as services to check for your PIN code, not guarantees; the booking or checkout flow shows what is actually available."
+    ],
+    "chips": [
+      "Frames & fits",
+      "Lens coatings",
+      "Sunglasses",
+      "Home try-on (where available)",
+      "Checkout checks"
+    ],
     "cta": {
       "label": "Shop Lenskart →",
       "href": "/go/lenskart?src=store-page",
@@ -28,19 +38,74 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Fit comes first",
+      "body": "Frame width, bridge fit and temple length decide comfort; check the size measurements on each product page."
+    },
+    {
+      "title": "Coatings are choices",
+      "body": "Anti-reflective, blue-light, photochromic and thinner lens options suit different prescriptions and routines."
+    },
+    {
+      "title": "Services vary",
+      "body": "Home eye tests and home try-on are location-dependent — confirm them during booking or checkout."
+    }
+  ],
   "blocks": [
     {
       "type": "tips",
-      "heading": "How to buy Lenskart eyewear without overpaying",
+      "heading": "How to buy Lenskart eyewear carefully",
       "items": [
-        "For long screen hours, consider lens coatings such as anti-reflective or blue-light options if they suit your prescription and comfort needs.",
-        "Photochromic lenses are brilliant in Indian sun — they'll darken at UV triggers; pricier than AR but worth it for outdoor commuters.",
-        "Home eye-test = free in many cities with a frame purchase — book it when you enter your pin-code at checkout.",
-        "Do the Home Try-on (5 frames → choose 1) — Lenskart sends frames to pick your fit from the couch.",
-        "Promotional offers can change frequently — review the current offer details on the product and checkout pages before placing your order.",
-        "Sunglasses with powered lenses: ask the store for fused-edge finish — the line where lens meets frame should be smooth, no bubbles.",
-        "Shopping guidance only — prices, eligibility and exclusions change; the checkout always wins."
+        "Compare frame width, bridge and temple measurements with a pair you already find comfortable.",
+        "For long screen hours, ask whether anti-reflective or blue-light coatings suit your prescription and comfort needs.",
+        "Photochromic lenses can be useful for outdoor commutes, but confirm the tint behaviour and price on the exact product page.",
+        "If a home eye test or home try-on is offered for your PIN code, book it during checkout and confirm the terms shown there.",
+        "For powered sunglasses, ask about the finish where the lens meets the frame and check the return terms for prescription lenses.",
+        "Promotions, lens upgrades and exclusions change — compare the final payable amount in the cart before paying."
+      ],
+      "eyebrow": "Before you order"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Fit and lens guide",
+      "heading": "Frames, lenses and fit",
+      "paragraphs": [
+        "Start with the frame. A style that looks good in a product photo can still pinch at the temples or slide down the nose; the printed frame measurements are a better guide than the model shot. If you already own comfortable glasses, compare their numbers with the listing.",
+        "Then consider the lens. Anti-reflective coatings can reduce glare from screens and headlights, photochromic lenses adapt to changing light outdoors, and higher-index or thinner lenses may be relevant for stronger prescriptions. Suitability depends on your prescription and how you use the glasses, so read the option descriptions on the exact product page.",
+        "Sunglasses add another decision: powered lenses, wrap fit and lens tint all change how they feel on a bright commute. Check whether the pair you want can be made to your prescription and what the return or exchange terms are for customised lenses."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Lens upgrade map",
+      "heading": "Which lens option suits your routine?",
+      "columns": [
+        "Option",
+        "Helps when",
+        "Verify on the product page"
+      ],
+      "rows": [
+        [
+          "Anti-reflective coating",
+          "Long screen hours and night driving glare",
+          "Coating details and whether it is included"
+        ],
+        [
+          "Blue-light option",
+          "Heavy indoor screen use",
+          "Claim wording and comfort fit for your prescription"
+        ],
+        [
+          "Photochromic lenses",
+          "Frequent movement between indoors and strong sun",
+          "Tint behaviour, indoor clarity and price"
+        ],
+        [
+          "Thinner / higher-index lenses",
+          "Stronger prescriptions where lens thickness shows",
+          "Available index, fit and final cart amount"
+        ]
       ]
     },
     {
@@ -120,6 +185,14 @@
     {
       "question": "Which lens upgrades are worth considering?",
       "answer": "Lens add-ons such as anti-reflective, blue-light, photochromic, or thinner lens options can improve comfort and usability, but suitability depends on your prescription and usage. Review the options on the product page."
+    },
+    {
+      "question": "What measurements should I compare when buying frames online?",
+      "answer": "Compare frame width, bridge width and temple length with a pair that already fits you well. Product photos do not show scale reliably, so use the printed measurements on the listing."
+    },
+    {
+      "question": "Are prescription sunglasses returnable?",
+      "answer": "Customised and prescription lenses can carry different return or exchange terms. Check the exact product page and your order terms before placing the order."
     }
   ],
   "links": [],
@@ -136,7 +209,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first",
+      "Editorial pass: lenskart: removed live-offer framing from the hero and tips, added fit/lens guidance, a lens comparison and two fit FAQs while keeping all existing links and checkout steps."
     ],
     "chrome": [
       "Offers refresh weekly. Tap",

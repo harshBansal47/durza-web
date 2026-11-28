@@ -3,7 +3,7 @@
   "slug": "nordpass",
   "template": "showcase",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "NordPass",
     "apiSlug": "nordpass",
@@ -11,14 +11,24 @@
   },
   "seo": {
     "title": "NordPass Official Store Guide, Plans & Offers",
-    "description": "Compare NordPass password manager plans, features, and current offers on the official store. Pricing and billing terms vary by region and are shown at checkout.",
+    "description": "Compare NordPass password manager plans and security features; verify pricing, billing currency and renewal terms on the official store.",
     "canonical": "/stores/nordpass"
   },
   "hero": {
-    "title": "NordPass",
-    "lead": "Password manager plans, passkeys, and security features — compare options on the official NordPass site.",
-    "context": [],
-    "chips": [],
+    "eyebrow": "NordPass · Password manager guide",
+    "title": "NordPass — Plans, Passkeys and Vault Security",
+    "lead": "Compare NordPass plan types, sharing features and recovery options, then confirm billing terms on the official store.",
+    "context": [
+      "A password manager is only useful if you can recover the vault when a device is lost. Look beyond the headline feature list: recovery codes, emergency access and the number of included users matter as much as the cipher name.",
+      "Pricing, currency and billing periods vary by region. Use the official pricing page to compare the total you will actually pay, including taxes and renewal terms."
+    ],
+    "chips": [
+      "Individual & Family",
+      "Passkeys",
+      "Secure sharing",
+      "Breach monitoring",
+      "Recovery planning"
+    ],
     "cta": {
       "label": "Shop NordPass",
       "href": "/go/nordpass?src=store-page",
@@ -26,17 +36,68 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Plan by user count",
+      "body": "Compare Individual, Family and business options by how many vaults and shared items you need."
+    },
+    {
+      "title": "Plan for recovery",
+      "body": "Store the recovery code offline and consider emergency access before you rely on the vault daily."
+    },
+    {
+      "title": "Read the checkout",
+      "body": "Billing period, currency, taxes and renewal amount appear on the official checkout."
+    }
+  ],
   "blocks": [
     {
       "type": "tips",
       "heading": "Compare NordPass plans before checkout",
       "items": [
-        "NordPass pricing, billing periods, currencies, and promotions vary by region. Use the official pricing page to compare Individual, Family, and business plans and confirm the final checkout total in your currency.",
-        "Compare monthly vs multi-year billing on the official pricing page.",
-        "Check how many users/vaults are included in Family or team plans.",
-        "Review features such as passkeys, breach monitoring, and secure sharing.",
-        "Confirm taxes, currency conversion, and refund terms at checkout."
+        "Choose by use case first: an individual vault, a family plan with shared items, or a business plan with team controls.",
+        "Compare monthly and longer billing periods on the official pricing page using the total payable amount, not only the headline figure.",
+        "Check how many users, vaults and shared folders the plan includes before paying for extra seats.",
+        "Review passkey support, breach monitoring, secure sharing and emergency access features on the official feature list.",
+        "Save your recovery code offline at setup and confirm the refund and renewal terms shown at checkout."
+      ],
+      "eyebrow": "Before you subscribe"
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Security basics",
+      "heading": "What to check before trusting a vault",
+      "paragraphs": [
+        "A zero-knowledge password manager protects the vault with a master password or key that the provider cannot read. That also means a forgotten master password cannot simply be reset from a help desk, so your recovery code and any emergency-access contact deserve as much attention as the encryption itself.",
+        "Match the plan to real usage. A single user needs reliable sync across devices and a safe way to generate unique passwords. Families need shared logins and clear recovery arrangements. Teams add admin controls, onboarding and offboarding — compare those features on the official plan page rather than assuming every tier includes them.",
+        "Check the current pricing page for billing period, currency, taxes and renewal amount. Security software is a recurring commitment, so the second-year total matters as much as the first payment."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Plan map",
+      "heading": "Which NordPass plan fits?",
+      "columns": [
+        "Plan type",
+        "Best for",
+        "Check before paying"
+      ],
+      "rows": [
+        [
+          "Individual",
+          "One person consolidating passwords and passkeys across devices",
+          "Device sync, recovery options and billing period"
+        ],
+        [
+          "Family",
+          "Households sharing selected logins safely",
+          "Included users, shared folders and emergency access"
+        ],
+        [
+          "Business / Teams",
+          "Small teams needing controlled sharing and offboarding",
+          "Admin controls, seat count and renewal terms"
+        ]
       ]
     },
     {
@@ -97,7 +158,15 @@
     },
     {
       "question": "How does the 30-day money-back guarantee operate?",
-      "answer": "Buy any premium plan, try it risk-free, and request a full refund within 30 days via live chat or email with no questions asked — the charge is reversed to your original payment method."
+      "answer": "Refund eligibility, the request window and the support channel can change. Check the current guarantee and refund process on the official NordPass site before subscribing."
+    },
+    {
+      "question": "What should I do with my recovery code?",
+      "answer": "Store it offline in a secure place you can reach if your devices are lost. A recovery code is separate from your master password, and its exact format and use are described in NordPass setup guidance."
+    },
+    {
+      "question": "Can NordPass share logins with family members?",
+      "answer": "Family and business plans generally include sharing tools, but the number of users and shared items varies by plan. Check the current plan comparison on the official site."
     }
   ],
   "links": [],
@@ -115,7 +184,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first",
+      "Editorial pass: nordpass: expanded hero and plan guidance, added security basics, a plan comparison and recovery FAQs, and replaced a stale refund claim with a checkout-first answer while keeping all tracked links."
     ],
     "chrome": []
   }

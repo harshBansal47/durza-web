@@ -3,7 +3,7 @@
   "slug": "amazon-in",
   "template": "guide",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Amazon",
     "apiSlug": "amazon-in",
@@ -13,14 +13,24 @@
   },
   "seo": {
     "title": "Amazon India Offers & Best Deals (2026) — Curated Professional Picks",
-    "description": "Hand-picked Amazon India picks curated by the Durza editor — work-from-home gear, PC components, audio, kitchen, home gym, personal care devices and health. Refreshed with live check dates.",
+    "description": "Hand-picked Amazon India picks curated by the Durza editor — work-from-home gear, PC components, audio, kitchen, home gym, personal care devices and health. Verify live availability on Amazon.",
     "canonical": "/stores/amazon-in"
   },
   "hero": {
-    "title": "Amazon — hand-picked best",
-    "lead": "Work-from-home, components, audio, kitchen, home gym, personal care devices and health — curated picks from Amazon India, every card brand-backed and professionally chosen.",
-    "context": [],
-    "chips": [],
+    "eyebrow": "Amazon India · Editor-curated buying guide",
+    "title": "Amazon — hand-picked picks, explained",
+    "lead": "Work-from-home gear, components, audio, kitchen, home gym, personal care devices and health — curated by purpose, with the checks that matter before you buy.",
+    "context": [
+      "This page is an editorial shortlist, not a live deal feed. Each row groups products by the problem they solve, then explains the specs, compatibility and care questions worth asking before checkout.",
+      "Prices, stock and promotion eligibility change on Amazon.in. Open the tracked links to confirm the current figure, seller, delivery promise and return terms for your PIN code."
+    ],
+    "chips": [
+      "Editor-curated",
+      "Spec-first guidance",
+      "Work from home",
+      "Home & kitchen",
+      "Audio & components"
+    ],
     "cta": {
       "label": "Go to Amazon",
       "href": "/go/amazon-in?src=store-page",
@@ -28,41 +38,54 @@
       "src": "store-page"
     }
   },
-  "highlights": [],
+  "highlights": [
+    {
+      "title": "Chosen by purpose",
+      "body": "Picks are grouped by the job they do, not by a rotating sale badge."
+    },
+    {
+      "title": "Specs, not price claims",
+      "body": "The guide explains label values and compatibility; Amazon shows the live price."
+    },
+    {
+      "title": "Checkout is authoritative",
+      "body": "Seller, delivery, warranty and final amount are confirmed on Amazon.in."
+    }
+  ],
   "blocks": [
     {
       "type": "lineup",
       "items": [
         {
-          "title": "Amazon Prime, Audible & Kindle Unlimited India 2026 — subscriptions, trials and Renewed",
+          "title": "Amazon Prime, Audible & Kindle Unlimited — what is included",
           "copy": "What Prime, Audible, Kindle Unlimited, Amazon Business and Amazon Renewed actually include — and when each is worth it.",
           "meta": {
             "slug": "amazon-prime-audible-kindle-subscriptions-guide"
           }
         },
         {
-          "title": "Amazon & Flipkart Sale Dates India 2026 — Black Friday, Christmas & New Year",
+          "title": "Amazon and Flipkart sale timing for big-ticket buys",
           "copy": "Real sale windows and honest timing for big-ticket electronics.",
           "meta": {
             "slug": "amazon-flipkart-sale-dates-2026"
           }
         },
         {
-          "title": "Best Credit Card for Online Shopping India 2026 — the honest answer",
+          "title": "Choosing a card for online shopping",
           "copy": "Which card actually pays back on online-shopping weekends.",
           "meta": {
             "slug": "best-credit-card-online-shopping-india-2026"
           }
         },
         {
-          "title": "ICICI Bank Offers India 2026 — the live list",
+          "title": "Amazon co-brand and bank offers — what to check",
           "copy": "ICICI issues the Amazon co-brand — where its offers rotate.",
           "meta": {
             "slug": "icici-bank-offers-india-2026"
           }
         },
         {
-          "title": "RBL Bank Offers India 2026 — the live list",
+          "title": "RBL and other card offers on Amazon",
           "copy": "RBL offers that land at checkout on sale weekends.",
           "meta": {
             "slug": "rbl-bank-offers-india-2026"
@@ -168,30 +191,13 @@
     {
       "type": "prose",
       "paragraphs": [
-        "Micronised Creatine Monohydrate",
-        "View on Amazon",
-        "Side by side",
-        "Premium Gold Whey",
-        "High Protein Oats",
-        "What it is",
-        "Whey isolate-first blend, flavoured (Rich Chocolate)",
-        "Wholegrain oat cereal with protein blend",
-        "Micronised creatine monohydrate, unflavoured",
-        "Per serving (pack label)",
-        "25 g protein / 37 g scoop",
-        "26 g protein / 100 g oats",
-        "3 g creatine / 1 scoop",
-        "Informed Choice (UK) — monthly batch testing",
-        "No third-party badge claimed — check batch on arrival",
-        "Training-day protein gap",
-        "Breakfast that pulls its weight",
-        "Strength and power blocks · ~33 days at 3 g/day",
-        "Think twice if",
-        "Heavy dairy intolerance with no lactase support",
-        "You dislike a textured cereal bowl",
-        "Your doctor flagged kidney concerns — ask first",
-        "Figures are the brands' own label values, not a lab audit by Durza — scan the pack's batch/QR code when your order arrives. Nothing on this page shows a price or a “was” anchor: Amazon sets the live figure. Every card is an Amazon Associates link (tag=durza02-21), so a qualifying purchase supports Durza at no extra cost to you. Pregnant, nursing or managing a condition? Talk to your doctor before you start any supplement."
-      ]
+        "Whey, oats and creatine solve different problems. The whey listing states roughly 25 g of protein per scoop, the high-protein oats about 26 g per 100 g, and the creatine 3 g per scoop. Those are the brands' own label figures — useful for comparison, not an independent lab result.",
+        "Look at the quality signals as well as the headline number. The whey listing mentions Informed Choice batch testing; for the oats and creatine, check the batch or QR details when the pack arrives. A third-party badge is not the same as a guarantee for every variant.",
+        "Think twice if you have a heavy dairy intolerance with no lactase support, dislike textured cereal, or have been advised by a doctor to limit protein or creatine. Pregnant, nursing or managing a condition? Ask your clinician before starting a supplement.",
+        "Nothing here quotes a price or a \"was\" anchor: Amazon sets the live figure. Every product link uses Amazon Associates, so a qualifying purchase supports Durza at no extra cost to you."
+      ],
+      "heading": "Supplements: read the label first",
+      "eyebrow": "Label check"
     },
     {
       "type": "linkList",
@@ -275,30 +281,13 @@
     {
       "type": "prose",
       "paragraphs": [
-        "Foot & nail care",
-        "Electric clipper + grinder",
-        "LED · 3 speeds · USB",
-        "Dr Trust USA",
-        "Oxygen clip · Midnight Black",
-        "CE & USFDA Approved",
-        "View on Amazon",
-        "Read this before you buy",
-        "Nail Clipper & Grinder",
-        "Pulse Oximeter 201",
-        "What it reads",
-        "How cleanly a nail is trimmed — grind and cut",
-        "SpO2 % · pulse rate · perfusion index",
-        "SBP / DBP / pulse per minute",
-        "Watch out for",
-        "Grind in short passes — never force against the growth line",
-        "Cold fingers read lower — warm up and sit still, 6-8 seconds",
-        "One reading proves nothing — track weekly, same arm, same time",
-        "Not a substitute for",
-        "Foot clinic care for ingrown nails and diabetic foot checks",
-        "An ER or your physician reviewing persistent low SpO2",
-        "Your doctor's diagnosis or medication plan",
-        "Screening, not diagnosis — bring your readings to your doctor, especially before changing medication. Prices and availability live on Amazon; every card is an Amazon Associates link (tag=durza02-21) and Durza earns a referral at no extra cost to you. Devices here show the listing's own blurb, not an independent lab audit."
-      ]
+        "The nail clipper and grinder is about tidy foot care: an LED-lit cutting window, three speeds and a USB-rechargeable grinding platform. Use short passes and never force the tool against the growth line; it is not a substitute for clinic care for ingrown nails or diabetic foot checks.",
+        "The fingertip pulse oximeter reads SpO2, pulse rate and perfusion index on a rotatable display, while the BP monitor shows systolic, diastolic and pulse readings. Cold fingers can read low — warm up, sit still and follow the device timing before trusting a number.",
+        "One reading proves little. Track measurements at the same time, on the same arm, under similar conditions, and bring the log to your doctor. Persistent low oxygen, unusual blood pressure or symptoms need medical attention, not a device purchase.",
+        "Listings show the manufacturer's own claims, not a Durza lab audit. Prices, stock and warranty terms live on Amazon; qualifying purchases support Durza through Amazon Associates at no extra cost to you."
+      ],
+      "heading": "Home health devices: screening, not diagnosis",
+      "eyebrow": "Device check"
     },
     {
       "type": "linkList",
@@ -404,15 +393,14 @@
     {
       "type": "tips",
       "items": [
-        "Medium · 180 count",
-        "30 × 6 rolls · 19×21\"",
-        "Set of 6 · Grey",
-        "Window · 45×33×22 cm",
-        "Drill & screwdriver kit",
-        "TiN-coated · 50 pieces",
-        "View on Amazon",
-        "Descriptions reflect the listings' stated specs and contents — check the live Amazon page for current pack details and compatibility. No prices or “was” anchors are shown here. Every card is an Amazon Associates link (tag=durza02-21) and Durza earns a referral on qualifying purchases at no extra cost to you."
-      ]
+        "Match bin liners to your bin size: the featured bags are medium, 19 × 21 inches, with 180 bags across six rolls.",
+        "Wardrobe covers are useful only if they fit the shelf — the featured set is 45 × 33 × 22 cm with a viewing window.",
+        "For a drill-and-bit kit, check that the set includes the bit types your project needs instead of buying on piece count alone.",
+        "A heat gun needs the right temperature range and a cable long enough for the workspace; the featured model is corded with a 3-metre lead.",
+        "Descriptions reflect the listings' stated specs and contents. Confirm current pack details, compatibility and warranty on the live Amazon page before buying."
+      ],
+      "heading": "Household and DIY: check the basics",
+      "eyebrow": "Practical checks"
     },
     {
       "type": "linkList",
@@ -540,13 +528,14 @@
     {
       "type": "tips",
       "items": [
-        "Juicer · Mixer · Grinder",
-        "3 jars · 2 blades · Gold",
-        "Heat sealer for packets",
-        "Portable · hand-held",
-        "View on Amazon",
-        "Specs, included accessories and warranty terms are taken from the listings — confirm the live Amazon page before you buy, as variants (colour, jar count, moulds) can differ by seller. No prices or “was” anchors are shown here. Every card is an Amazon Associates link (tag=durza02-21) and Durza earns a referral on qualifying purchases at no extra cost to you."
-      ]
+        "The juicer-mixer-grinder listing states three jars and two blades; confirm the jar count and motor rating for the exact variant before ordering.",
+        "A mini waffle maker is compact but single-serving — check plate size if you cook for a family.",
+        "For the digital kitchen scale, confirm capacity, units and platform size against your baking or portion-control needs.",
+        "The cordless noodle maker ships with moulds; check what is included and how the attachments are cleaned.",
+        "Specs, accessories and warranty terms come from the listings. Variants can differ by seller, so confirm the exact product page before checkout."
+      ],
+      "heading": "Kitchen appliances: check the details",
+      "eyebrow": "Before you buy"
     },
     {
       "type": "linkList",
@@ -622,7 +611,7 @@
           },
           "cta": {
             "label": "View on official store",
-            "href": "https://www.amazon.in/ShineXPro-Microfiber-Cleaning-Cloth-Roll/dp/B0FS1VB862?pd_rd_w=PzNgP&content-id=amzn1.sym.b908f532-cbe7-4274-8b24-b671acc58bd2&pf_rd_p=b908f532-cbe7-4274-8b24-b671acc58bd2&pf_rd_r=NGJDWMGF74DBC4GWTNAM&pd_rd_wg=2GQjb&pd_rd_r=83637cff-77e6-4ca4-ba9f-e56aaf6afb04&pd_rd_i=B0FS1VB862&th=1&linkCode=ll2&tag=durza02-21&linkId=61b2163cf9a498bd24554c01a3e1c94a&ref_=as_li_ss_tl",
+            "href": "https://link.amazon/B0FS1VB862",
             "via": "direct"
           },
           "meta": {
@@ -720,9 +709,12 @@
     {
       "type": "prose",
       "paragraphs": [
-        "View on Amazon",
-        "Selection reflects what our editor found genuinely useful in the Home & Kitchen category — not a claim about popularity. Every link on this row is an Amazon Associates link."
-      ]
+        "This row is deliberately practical: cleaning sponges and microfibre cloths for daily washing, adhesive hooks for a drill-free wall, a filter cartridge for borewell water, a compact extension board with a master switch, and a spin mop for larger floors.",
+        "Check pack counts and dimensions before buying — a \"pack of 4\" sponge and a 20-cloth roll solve different jobs, and a filter cartridge must match your existing unit. The extension board's amp rating and cord length matter more than its colour.",
+        "Selection reflects what the editor found genuinely useful in the Home & Kitchen category, not a claim about popularity. Every link uses Amazon Associates, and a qualifying purchase supports Durza at no extra cost to you."
+      ],
+      "heading": "Home & kitchen picks that earn their shelf space",
+      "eyebrow": "Editorial selection"
     },
     {
       "type": "linkList",
@@ -737,7 +729,7 @@
         },
         {
           "label": "ShineXPro Microfiber Cleaning Cloth Roll | 20 pcs | Ultra-absorbent, washable — View on Amazon",
-          "href": "https://www.amazon.in/ShineXPro-Microfiber-Cleaning-Cloth-Roll/dp/B0FS1VB862?pd_rd_w=PzNgP&content-id=amzn1.sym.b908f532-cbe7-4274-8b24-b671acc58bd2&pf_rd_p=b908f532-cbe7-4274-8b24-b671acc58bd2&pf_rd_r=NGJDWMGF74DBC4GWTNAM&pd_rd_wg=2GQjb&pd_rd_r=83637cff-77e6-4ca4-ba9f-e56aaf6afb04&pd_rd_i=B0FS1VB862&th=1&linkCode=ll2&tag=durza02-21&linkId=61b2163cf9a498bd24554c01a3e1c94a&ref_=as_li_ss_tl"
+          "href": "https://link.amazon/B0FS1VB862"
         },
         {
           "label": "Zulaxy Photo Frame Hooks for Wall Without Drilling | 10 Pack Self Adhesive — View on Amazon",
@@ -885,9 +877,12 @@
     {
       "type": "prose",
       "paragraphs": [
-        "View on Amazon",
-        "Specs and compatibility are taken from the listings — confirm the live Amazon page (system support, VESA size, chair dimensions) before you buy. No prices or “was” anchors are shown here. Every card is an Amazon Associates link (tag=durza02-21) and Durza earns a referral on qualifying purchases at no extra cost to you."
-      ]
+        "A good remote-work setup is a chain of small compatibility checks. The 1080p webcam and USB microphone cover video and audio; a two-in/four-out USB switch shares peripherals between machines; a full-size keyboard and a monitor arm tidy the desk; the chair supports longer sitting sessions.",
+        "Before buying, confirm operating-system support for the webcam and mic, the number and type of USB ports on the switch, the VESA pattern and weight range for the monitor arm, and the chair's dimensions against your desk and height.",
+        "Specs and compatibility are taken from the listings — confirm the live Amazon page before you buy. No prices or \"was\" anchors are shown here; Amazon sets the final amount. Every card is an Amazon Associates link, and qualifying purchases support Durza at no extra cost."
+      ],
+      "heading": "Work-from-home setup: compatibility before checkout",
+      "eyebrow": "Desk setup check"
     },
     {
       "type": "linkList",
@@ -1000,25 +995,13 @@
     {
       "type": "prose",
       "paragraphs": [
-        "View on Amazon",
-        "Side by side",
-        "Check before buying",
-        "Crucial BX500 (500GB)",
-        "2.5\" SATA III",
-        "Primary OS + apps on older laptops/desktops",
-        "Confirm your laptop has a 2.5\" SATA bay (not M.2-only)",
-        "Kingston A400 (240GB)",
-        "2.5\" SATA III",
-        "Basic office/Linux boot drive",
-        "Windows 11 + apps use ~65GB; pick 500GB if storing media",
-        "Crucial 8GB DDR4 RAM",
-        "Doubling an 8GB DDR4 laptop to 16GB",
-        "Check Task Manager -> Performance -> Memory for DDR4 & free slots",
-        "Samsung EVO Plus (128GB)",
-        "4K video, dashcams & phone expansion",
-        "Buy only from Amazon-fulfilled / authorized brand sellers",
-        "Specs and compatibility are taken from the product listings — confirm your device's supported interface, slot type, and capacity limits on the live Amazon page before buying. No prices or “was” anchors are shown here. Every card is an Amazon Associates link (tag=durza02-21) and Durza earns a referral on qualifying purchases at no extra cost to you."
-      ]
+        "A SATA SSD is a sensible refresh for an older laptop or desktop with a 2.5-inch bay; the 500 GB Crucial BX500 suits an OS plus apps, while the 240 GB Kingston A400 is a lighter boot drive. Check whether your machine has a 2.5-inch SATA slot rather than M.2-only storage before ordering.",
+        "The 8 GB DDR4 SODIMM is a straightforward way to double a laptop's memory, but confirm the memory type, speed and free slots first — Task Manager's Performance tab is a useful starting point. Windows 11 and apps consume a meaningful share of a small drive, so size the SSD for your media too.",
+        "The Samsung EVO Plus microSD card targets 4K capture, dashcams and phone expansion; buy from Amazon-fulfilled or authorised brand sellers because counterfeit storage is common. Specs here come from the listings — confirm interface, slot type and capacity limits on the live Amazon page.",
+        "No prices or \"was\" anchors are shown here. Every card uses Amazon Associates, and a qualifying purchase supports Durza at no extra cost to you."
+      ],
+      "heading": "PC upgrades: match the interface to the machine",
+      "eyebrow": "Upgrade check"
     },
     {
       "type": "linkList",
@@ -1106,25 +1089,12 @@
     {
       "type": "prose",
       "paragraphs": [
-        "View on Amazon",
-        "Side by side",
-        "Connection & Battery",
-        "Fit & Sound",
-        "Think twice if",
-        "Bluetooth 5.2 Multipoint · 50 hrs",
-        "On-ear · Customizable EQ via Sony App",
-        "You need active noise cancellation (ANC) or a wired 3.5mm backup jack",
-        "JBL Tune 510BT",
-        "Bluetooth 5.0 Multipoint · 40 hrs",
-        "On-ear foldable · Warm, punchy bass",
-        "You wear glasses for 4+ hours straight (snug on-ear clamp)",
-        "Sennheiser HD 206",
-        "Wired 3.5mm (3m cable) · No battery",
-        "Over-ear · Balanced, clean vocals",
-        "You want wireless phone calls (no built-in inline mic)",
-        "Specs and compatibility are taken from the product listings — confirm Bluetooth codecs, mic support, and connector compatibility on the live Amazon page before buying. No prices or “was” anchors are shown here. Every card is an Amazon Associates link (tag=durza02-21) and Durza earns a referral on qualifying purchases at no extra cost to you.",
-        "Amazon best deal"
-      ]
+        "The Sony WH-CH520 is a wireless on-ear option with multipoint pairing and a long stated battery life; the JBL Tune 510BT leans towards a punchy, warm on-ear sound with quick charging. Both suit commuting and calls, but neither is a noise-cancelling upgrade — check whether you need ANC or a wired backup before choosing.",
+        "The Sennheiser HD 206 is a wired over-ear pair with no battery and a focus on balanced vocals. It suits desk listening and long sessions where a cable is acceptable, but it will not replace a headset with a built-in mic for calls.",
+        "Fit matters as much as sound: on-ear clamps can feel tight over glasses, and over-ear cups vary in size. Confirm Bluetooth codecs, mic support, connector type and included cables on the live Amazon page. Prices live on Amazon; every card uses Amazon Associates, and qualifying purchases support Durza at no extra cost."
+      ],
+      "heading": "Audio: choose by connection and fit",
+      "eyebrow": "Audio check"
     },
     {
       "type": "linkList",
@@ -1155,11 +1125,11 @@
     },
     {
       "question": "Are these Amazon affiliate links?",
-      "answer": "Yes. Clicks route through Amazon Associates (tag=durza02-21) at no extra cost to you. We never alter prices or keep a copy of what you buy; Amazon decides the shipping, returns and warranty."
+      "answer": "Yes. Clicks route through Amazon Associates; a qualifying purchase supports Durza at no extra cost to you. We do not alter Amazon's prices, and shipping, returns and warranty are handled by Amazon."
     },
     {
       "question": "Can I combine Amazon offers with bank discounts?",
-      "answer": "Yes. Bank instant discounts stack on top of Amazon's own prices. The checkout panel decides the final discount — we never promise a price you cannot reach."
+      "answer": "Check the checkout panel. Bank-partner benefits, coupons and price reductions can apply differently by order — the final payable amount shown on Amazon.in is the one that matters."
     },
     {
       "question": "Does Durza price-match Amazon?",
@@ -1167,7 +1137,15 @@
     },
     {
       "question": "How often is this page refreshed?",
-      "answer": "The offer list is re-read whenever Amazon India updates its catalogue. Products that fall out of stock or are discontinued are retired automatically; new additions appear after editorial review."
+      "answer": "Picks are reviewed by the editor. Availability, stock and pricing change on Amazon.in, so the live product page is always the source of truth."
+    },
+    {
+      "question": "How should I compare supplement listings on Amazon?",
+      "answer": "Compare the label figures, serving size, third-party testing notes and batch information on the exact product page. Treat label values as brand-declared, not an independent audit, and ask a clinician if you have a medical condition."
+    },
+    {
+      "question": "What should I verify before buying a gadget from a marketplace listing?",
+      "answer": "Check the seller name, exact variant, included accessories, warranty terms and return window. Marketplace listings can share a product title while differing on fulfilment and support."
     }
   ],
   "links": [],
@@ -1184,7 +1162,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)",
+      "Editorial pass: amazon-in: rewrote eight collapsed table-fragment blocks into readable supplement, device, household, kitchen, desk, component and audio guidance; refreshed evergreen guide titles, hero framing, highlights and FAQs while preserving every Amazon Associates link, anchor and canonical."
     ],
     "chrome": []
   }

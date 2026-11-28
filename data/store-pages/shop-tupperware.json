@@ -3,7 +3,7 @@
   "slug": "shop-tupperware",
   "template": "showcase",
   "status": "published",
-  "needsReview": true,
+  "needsReview": false,
   "brand": {
     "name": "Tupperware",
     "apiSlug": "shoptupperware-in-ecommerce-cps-india",
@@ -19,14 +19,23 @@
   "hero": {
     "title": "Shop Tupperware — dry storage that actually seals.",
     "lead": "Airtight containers, stackable lunch systems and modular kitchen storage — food-safe polyethylene that India has borderline-impossible to keep out of kitchens.",
-    "context": [],
-    "chips": [],
+    "context": [
+      "Tupperware's value is in repeatable sealing and modular shapes: the same lid system, stacked in a pantry, keeps atta, rice and dal dry across monsoon humidity. The exact seal, material and warranty depend on the product line.",
+      "Match the container to the food and the cleaning method — dry storage, lunch systems, herb-keeping and spice jars each have different care requirements."
+    ],
+    "chips": [
+      "Airtight storage",
+      "Lunch systems",
+      "Modular kitchen",
+      "Spice jars"
+    ],
     "cta": {
       "label": "Shop Tupperware India",
       "href": "/go/shoptupperware-in-ecommerce-cps-india?src=store-page",
       "via": "go",
       "src": "store-page"
-    }
+    },
+    "eyebrow": "Durza · Kitchen storage"
   },
   "highlights": [
     {
@@ -45,26 +54,27 @@
   "blocks": [
     {
       "type": "lineup",
-      "eyebrow": "Tupperware range — what to pick",
+      "eyebrow": "Product families",
       "heading": "The four families at Tupperware India",
       "items": [
         {
           "title": "Airtight Dry Storage",
-          "copy": "Modular stackable containers in 400ml–5L. Best for rice, dal, atta, sugar and every state your Indian pantry needs."
+          "copy": "Modular, stackable containers for atta, rice, dal and sugar. Check lid design and capacity; a smaller container with a reliable seal beats an oversized one that is hard to empty and clean."
         },
         {
           "title": "Lunch Box & Crates",
-          "copy": "Insulated lunch systems and stackable snacks crates — meal prep approved."
+          "copy": "Insulated lunch systems and stackable snack crates for office or school. Check compartment count, leak resistance and whether the inserts are dishwasher safe."
         },
         {
           "title": "Fresh & Green",
-          "copy": "Containers with water reservoirs for herbs — keeps coriander and mint fresh for a week."
+          "copy": "Containers with water reservoirs for herbs such as coriander and mint. They help extend freshness, but still need regular water changes and gentle drying."
         },
         {
           "title": "Spice & Small Jars",
-          "copy": "Spice click-top series with measure marks — the South Indian pantry upgrade."
+          "copy": "Click-top jars with measure marks for everyday masalas. Check the seal and spoon design; small jars are easier to use than scooping from a large tin."
         }
-      ]
+      ],
+      "intro": "Four ranges, each with a specific pantry job."
     },
     {
       "type": "cta",
@@ -74,6 +84,60 @@
         "via": "go",
         "src": "store-page"
       }
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Storage planning",
+      "heading": "How to build a Tupperware pantry that stays organised",
+      "paragraphs": [
+        "Start with what you actually store in volume: atta, rice, dal and sugar usually justify the largest modular containers. Choose sizes that empty within a reasonable time so older stock does not sit at the bottom of a bin, and check that lids can be replaced if one goes missing.",
+        "Keep dry storage separate from lunch systems and herb containers. Leak-resistant lunch boxes are designed for transit; herb containers manage moisture; neither is a substitute for an airtight pantry seal.",
+        "Before buying, read the care label. Some parts are top-rack dishwasher safe, while lids and seals last longer with hand washing and thorough drying. Heat can warp plastic, so check microwave and oven compatibility per container rather than assuming the whole range behaves the same."
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Practical checks",
+      "heading": "Before you order Tupperware storage",
+      "items": [
+        "Measure shelf height and depth before choosing a tall modular stack.",
+        "Check the exact capacity in litres or kilograms, not just the product photograph.",
+        "Look for replaceable lids and gaskets — those are the parts most likely to need spares.",
+        "Confirm which components are dishwasher or microwave safe on the individual listing.",
+        "Dry containers fully before sealing dry staples to avoid moisture trapping."
+      ]
+    },
+    {
+      "type": "comparison",
+      "eyebrow": "Pantry map",
+      "heading": "Which container for which job?",
+      "columns": [
+        "Job",
+        "Recommended range",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Bulk dry staples",
+          "Airtight modular storage",
+          "Stacks neatly and keeps moisture out"
+        ],
+        [
+          "Office or school meals",
+          "Lunch boxes & crates",
+          "Portable compartments and leak resistance"
+        ],
+        [
+          "Fresh herbs",
+          "Fresh & Green",
+          "Reservoir manages humidity"
+        ],
+        [
+          "Everyday masalas",
+          "Spice & small jars",
+          "Small openings and measure marks"
+        ]
+      ]
     }
   ],
   "faqs": [
@@ -88,6 +152,14 @@
     {
       "question": "Are Tupperware India products modular for stacking?",
       "answer": "Yes — Tupperware was designed to nest and stack. Their dry-storage range, lunch box range and modular kitchen range are all engineered to occupy minimum shelf volume."
+    },
+    {
+      "question": "Are Tupperware lids replaceable?",
+      "answer": "Many modular ranges offer replacement lids and seals, but availability depends on the exact line and region. Check the product listing or customer care before buying a system you plan to expand later."
+    },
+    {
+      "question": "Can I put Tupperware containers in the microwave?",
+      "answer": "It depends on the specific container and lid. Follow the markings on the item — vented or microwave-safe containers may be suitable, while some seals and rigid bases are not."
     }
   ],
   "links": [],
@@ -104,7 +176,8 @@
     ],
     "unmapped": [],
     "notes": [
-      "template: showcase (medium) — Hero + short lineup/CTA: CTA and content only"
+      "template: showcase (medium) — Hero + short lineup/CTA: CTA and content only",
+      "Editorial pass: shop-tupperware: replaced a four-title lineup with pantry-job guidance and added care, sizing and warranty checks plus a pantry map; CTA and FAQs preserved."
     ],
     "chrome": []
   }

@@ -15,5 +15,7 @@ export async function storePageMetadata(page: StorePage): Promise<Metadata> {
     openGraph: { title, description, url: canonical, type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
-  return customStoreMetadata(page.brand.apiSlug, base);
+  // The page owns the canonical URL; apiSlug is the canonical backend store
+  // slug used for the live-offer verdict (it may differ from the public slug).
+  return customStoreMetadata(page.slug, base, { storeLookupSlug: page.brand.apiSlug });
 }
