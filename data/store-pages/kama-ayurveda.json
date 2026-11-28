@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "slug": "kama-ayurveda",
+  "template": "guide",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Kama Ayurveda",
+    "apiSlug": "kama-ayurveda",
+    "goSlug": "kama-ayurveda",
+    "domain": "kamaayurveda.in",
+    "websiteUrl": "https://www.kamaayurveda.in"
+  },
+  "seo": {
+    "title": "Kama Ayurveda Official Store — Ayurvedic Skin & Hair Care | Durza",
+    "description": "Explore Kama Ayurveda skincare, haircare and gifting by concern. Check authentic ranges and live availability on the official Kama Ayurveda store.",
+    "canonical": "/stores/kama-ayurveda"
+  },
+  "hero": {
+    "eyebrow": "Official store guide",
+    "title": "Kama Ayurveda Official Store — Ayurvedic Skin, Hair & Gifting",
+    "lead": "Discover Kama Ayurveda rituals by concern, explore signature collections, and check live availability and details on the official store.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Kama Ayurveda",
+      "href": "/go/kama-ayurveda?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Authentic Ayurvedic formulations",
+      "body": "Shop directly for authentic Kama Ayurveda products and ranges as presented on the official store."
+    },
+    {
+      "title": "Consultation & guidance",
+      "body": "Kama Ayurveda offers consultation/guidance options on its site to help you choose suitable rituals — check availability on the official store."
+    },
+    {
+      "title": "Signature ranges & gifting",
+      "body": "Access core collections, travel formats and curated gift sets directly from the brand."
+    },
+    {
+      "title": "Samples & checkout benefits",
+      "body": "Complimentary samples or checkout benefits may be offered on qualifying orders — see live terms on kamaayurveda.in."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find your Kama Ayurveda ritual",
+      "intro": "Choose your concern to get a simple routine checklist, then explore the matching collection on the official store.",
+      "options": [
+        {
+          "id": "glow",
+          "label": "Glow & Radiance",
+          "headline": "Nighttime nourishment and glow-focused rituals",
+          "bullets": [
+            "Cleanse gently and layer hydration before facial oils as suited to your skin",
+            "Patch-test active or essential-oil rich products before regular use",
+            "Check ingredients and usage directions on the product page"
+          ],
+          "cta": {
+            "label": "Explore radiance rituals →",
+            "href": "/go/kama-ayurveda?src=matcher-glow",
+            "via": "go",
+            "src": "matcher-glow"
+          }
+        },
+        {
+          "id": "hair",
+          "label": "Hair & Scalp Care",
+          "headline": "Nourishing oils and cleansers for hair routines",
+          "bullets": [
+            "Choose pre-wash oils and cleansers suited to your scalp/hair needs",
+            "Follow recommended application time and wash routine",
+            "Review ingredients and suitability on the official listing"
+          ],
+          "cta": {
+            "label": "Explore hair care →",
+            "href": "/go/kama-ayurveda?src=matcher-hair",
+            "via": "go",
+            "src": "matcher-hair"
+          }
+        },
+        {
+          "id": "balance",
+          "label": "Balance & Hydration",
+          "headline": "Toning, cleansing and daily skin balance",
+          "bullets": [
+            "Pick gentle cleansers and mists suited to your skin type",
+            "Introduce new products one at a time and patch-test",
+            "Confirm usage guidance and ingredients on Kama Ayurveda"
+          ],
+          "cta": {
+            "label": "Explore skin care →",
+            "href": "/go/kama-ayurveda?src=matcher-balance",
+            "via": "go",
+            "src": "matcher-balance"
+          }
+        },
+        {
+          "id": "gifting",
+          "label": "Gifting & Discovery",
+          "headline": "Curated sets and discovery-friendly picks",
+          "bullets": [
+            "Choose pre-curated gift boxes for ready-to-present options",
+            "Consider discovery/travel sizes when trying a new ritual",
+            "Check contents and availability on the official store"
+          ],
+          "cta": {
+            "label": "Explore gifting →",
+            "href": "/go/kama-ayurveda?src=matcher-gifting",
+            "via": "go",
+            "src": "matcher-gifting"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "eyebrow": "Signature collections",
+      "heading": "Explore Kama Ayurveda collections",
+      "intro": "Browse signature Ayurvedic collections and check live availability and details on the official store.",
+      "items": [
+        {
+          "title": "Kumkumadi & Face Oils",
+          "badge": "Face care",
+          "copy": "Signature facial oils and serums — review ingredients and usage guidance.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/kama-ayurveda?src=lineup-kumkumadi",
+            "via": "go",
+            "src": "lineup-kumkumadi"
+          }
+        },
+        {
+          "title": "Bringadi & Hair Care",
+          "badge": "Hair care",
+          "copy": "Hair oils and cleansers for scalp and hair rituals — check suitability.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/kama-ayurveda?src=lineup-hair",
+            "via": "go",
+            "src": "lineup-hair"
+          }
+        },
+        {
+          "title": "Floral Waters & Mists",
+          "badge": "Toning",
+          "copy": "Pure mists and toning essentials — see ingredients and formats.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/kama-ayurveda?src=lineup-mists",
+            "via": "go",
+            "src": "lineup-mists"
+          }
+        },
+        {
+          "title": "Cleansers & Ubtans",
+          "badge": "Cleansing",
+          "copy": "Gentle cleansers and masks for daily routines — review directions.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/kama-ayurveda?src=lineup-cleansers",
+            "via": "go",
+            "src": "lineup-cleansers"
+          }
+        },
+        {
+          "title": "Body Care & Oils",
+          "badge": "Body",
+          "copy": "Body oils and care rituals — check textures and ingredients.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/kama-ayurveda?src=lineup-body",
+            "via": "go",
+            "src": "lineup-body"
+          }
+        },
+        {
+          "title": "Gift Boxes & Sets",
+          "badge": "Gifting",
+          "copy": "Curated Ayurvedic gift sets — view contents on the official store.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/kama-ayurveda?src=lineup-gifting",
+            "via": "go",
+            "src": "lineup-gifting"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why buy Kama Ayurveda from the official store?",
+      "answer": "Shopping direct helps you access authentic Kama Ayurveda ranges, current collections and official product information. Any samples, consultations or checkout benefits are subject to the terms shown on kamaayurveda.in."
+    },
+    {
+      "question": "How do I choose the right Kama Ayurveda product for my concern?",
+      "answer": "Start with your skin or hair concern and pick gentle, suitable formulations. Patch-test new products (especially oils/actives) and follow the usage directions on the official product page or seek professional advice if needed."
+    },
+    {
+      "question": "Are consultations or samples available?",
+      "answer": "Kama Ayurveda may offer consultation options and complimentary samples on qualifying orders. Availability and terms can vary — check the latest details on the official site."
+    },
+    {
+      "question": "What about shipping and returns?",
+      "answer": "Shipping thresholds and return/replacement eligibility depend on the order and item condition and are governed by Kama Ayurveda’s policies. Review current shipping/returns information on the official store before ordering."
+    },
+    {
+      "question": "Where can I check live availability and pricing?",
+      "answer": "Live product availability, pricing and checkout offers are shown on kamaayurveda.in. Browse the relevant collection via this page to confirm current details."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "guide-kit",
+    "sourceFiles": [
+      "app/stores/kama-ayurveda/client.tsx",
+      "app/stores/kama-ayurveda/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs"
+    ],
+    "chrome": []
+  },
+  "faqNote": "Skincare results and suitability vary by individual. Patch-test new products and refer to official product guidance; this page does not provide medical advice.",
+  "mobileCta": {
+    "label": "Check live range & offers on Kama Ayurveda",
+    "href": "/go/kama-ayurveda?src=mobile-sticky",
+    "via": "go",
+    "src": "mobile-sticky"
+  }
+}

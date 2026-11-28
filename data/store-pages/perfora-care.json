@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "slug": "perfora-care",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Perfora Care",
+    "apiSlug": "perforacare-com-ecommerce-cps-india",
+    "goSlug": "perforacare-com-ecommerce-cps-india",
+    "domain": "perforacare.com",
+    "websiteUrl": "https://perforacare.com/"
+  },
+  "seo": {
+    "title": "Perfora Smart Oral Care — Toothbrushes, Whitening Serums & Water Flossers",
+    "description": "Perfora Care: smart electric toothbrushes, teeth whitening serums and water flossers. Oral-care matcher; shop direct from Perfora India.",
+    "canonical": "/stores/perfora-care"
+  },
+  "hero": {
+    "title": "Perfora Care — India's smart oral-care upgrade.",
+    "lead": "Smart electric toothbrushes with AI brushing-zones, teeth-whitening serums, and water flossers — engineered for Indian mouths, priced for Indian homes.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Perfora Care",
+      "href": "/go/perforacare-com-ecommerce-cps-india?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "AI Guidance",
+      "body": "Smart app, zone tracking"
+    },
+    {
+      "title": "Ingredients",
+      "body": "Less H2O2 than US versions"
+    },
+    {
+      "title": "Care",
+      "body": "Vegetarian, cruelty-free"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lineup",
+      "eyebrow": "Perfora range — what to pick",
+      "heading": "The three product families at Perfora",
+      "items": [
+        {
+          "title": "Smart Electric Brush",
+          "copy": "Electric toothbrush with app-guided brushing modes and pressure-sensing features. Check live specs and pricing on the official Perfora page."
+        },
+        {
+          "title": "Teeth Whitening Serum",
+          "copy": "Low-H2O2 whitening with potassium nitrate — dental-clinic level results, clinic-safe daily applicator."
+        },
+        {
+          "title": "Water Flosser",
+          "copy": "Cordless water flosser, 4 pressure settings, 300ml tank — braces, implants and gum pockets."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Shop Perfora Care",
+        "href": "/go/perforacare-com-ecommerce-cps-india?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is a smart electric toothbrush different from a manual?",
+      "answer": "Smart brushes deliver 40,000+ strokes per minute with AI bristle tracking, app coaching on brushing zones, built-in timers and pressure sensors to protect gums. For plaque-light users, the gain is marginal; for anyone with gum sensitivity or inconsistent routine, it's transformative."
+    },
+    {
+      "question": "Is teeth whitening serum safe for frequent use?",
+      "answer": "Perfora whitening serum is formulated with 44% less hydrogen peroxide than US drugstore store-controlled versions, combining with potassium nitrate for minimal sensitivity. Still, limit use to the recommended weekly cadence — overuse can thin enamel."
+    },
+    {
+      "question": "Does the water flosser replace traditional floss?",
+      "answer": "Water flossers are excellent for gum pockets, braces and implants but not a complete replacement for string floss on tight interdental spaces. Used together they deliver the best 360°-clean for adults."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Perfora Care FAQs",
+  "legacy": {
+    "family": "hero-only",
+    "sourceFiles": [
+      "app/stores/perfora-care/client.tsx",
+      "app/stores/perfora-care/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + short lineup/CTA: CTA and content only"
+    ],
+    "chrome": []
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "slug": "hacoo",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Hacoo",
+    "apiSlug": "hacoo",
+    "goSlug": "hacoo",
+    "domain": "hacoo.app",
+    "websiteUrl": "https://www.hacoo.app/"
+  },
+  "seo": {
+    "title": "Hacoo Official Store Guide — Streetwear & Social Finds",
+    "description": "Understand how Hacoo's community-curated streetwear, sneakers, and accessories marketplace works. Check sizing, seller ratings, and FAQs on Durza.",
+    "canonical": "/stores/hacoo"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Hacoo — Community-Curated Streetwear, Sneakers & Lifestyle Finds",
+    "lead": "Browse visual community lookbooks, buyer photo reviews, and trending streetwear drops—with clear checklist tips before ordering.",
+    "context": [
+      "On visual social-commerce marketplaces, real buyer-uploaded photos and size-chart measurements in centimeters are far more reliable than generic S/M/L labels."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/hacoo?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Finds Matcher",
+      "heading": "Choose your Hacoo category",
+      "intro": "Select a tab to browse the right category or checklist. Every CTA opens the official store via a tracked link.",
+      "chip": "CM Size Guide · Community Reviews · Buyer Check",
+      "options": [
+        {
+          "id": "apparel",
+          "label": "Streetwear & Oversized Apparel",
+          "name": "Hoodies, Graphic Tees & Relaxed Cargos",
+          "detail": "Compare chest and shoulder measurements in centimeters before selecting a size.",
+          "cta": {
+            "label": "Shop Streetwear",
+            "href": "/go/hacoo?src=matcher-streetwear",
+            "via": "go",
+            "src": "matcher-streetwear"
+          }
+        },
+        {
+          "id": "sneakers",
+          "label": "Sneakers & Everyday Footwear",
+          "name": "Retro Court Trainers & Chunky Runners",
+          "detail": "Check EU/UK foot-length conversion tables on each listing.",
+          "cta": {
+            "label": "Shop Sneakers",
+            "href": "/go/hacoo?src=matcher-sneakers",
+            "via": "go",
+            "src": "matcher-sneakers"
+          }
+        },
+        {
+          "id": "accessories",
+          "label": "Bags, Caps & Daily Accessories",
+          "name": "Crossbody Bags, Eyewear & Travel Organizers",
+          "detail": "Browse community photo reviews for material texture and hardware details.",
+          "cta": {
+            "label": "Shop Accessories",
+            "href": "/go/hacoo?src=matcher-accessories",
+            "via": "go",
+            "src": "matcher-accessories"
+          }
+        },
+        {
+          "id": "buyer",
+          "label": "Buyer Protection & Shipping Check",
+          "name": "Delivery Windows, Currency & Return Terms",
+          "detail": "Verify shipping destination eligibility and refund windows before checkout.",
+          "cta": {
+            "label": "Check Buyer Terms",
+            "href": "/go/hacoo?src=matcher-buyer-check",
+            "via": "go",
+            "src": "matcher-buyer-check"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What should I check before placing an order on Hacoo?",
+      "answer": "Confirm shipping eligibility for your PIN code/country, review buyer-submitted photos on the product listing, and match your measurements in centimeters against the seller's size chart."
+    },
+    {
+      "question": "How are refunds and disputes handled?",
+      "answer": "Always check the listing's return window and platform buyer-protection terms before paying, and keep unboxing photos if an item arrives damaged."
+    }
+  ],
+  "links": [
+    {
+      "label": "Bewakoof store guide",
+      "href": "/stores/bewakoof"
+    },
+    {
+      "label": "Fashion category",
+      "href": "/categories/fashion"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "LookbookIcon",
+    "iconShapes": [
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "10",
+          "y": "12",
+          "width": "18",
+          "height": "18",
+          "rx": "3"
+        }
+      },
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "36",
+          "y": "12",
+          "width": "18",
+          "height": "18",
+          "rx": "3"
+        }
+      },
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "10",
+          "y": "36",
+          "width": "18",
+          "height": "18",
+          "rx": "3"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M36 40h18M36 46h14M36 52h10"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M45 34v-4"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Hacoo FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/hacoo/client.tsx",
+      "app/stores/hacoo/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and categories",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse Hacoo listings and check live availability, shipping eligibility, and buyer terms directly on the official platform.",
+    "cta": {
+      "label": "Explore Hacoo",
+      "href": "/go/hacoo?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

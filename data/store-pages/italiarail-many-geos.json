@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "slug": "italiarail-many-geos",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "ItaliaRail",
+    "apiSlug": "italiarail-many-geos",
+    "goSlug": "italiarail-many-geos",
+    "domain": "italiarail.com",
+    "websiteUrl": "https://www.italiarail.com/"
+  },
+  "seo": {
+    "title": "ItaliaRail Official Guide — Trenitalia & Italy Rail Tickets",
+    "description": "Book Trenitalia Frecciarossa high-speed trains and regional routes across Rome, Florence, Venice, and Milan in English with multi-currency checkout.",
+    "canonical": "/stores/italiarail-many-geos"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "ItaliaRail — English-Language Booking for High-Speed Italian Trains",
+    "lead": "Reserve seat-assigned Frecciarossa high-speed tickets between Rome, Florence, Venice, and Milan with multi-currency checkout and instant mobile e-tickets.",
+    "context": [
+      "Italian high-speed Frecciarossa tickets include mandatory reserved seats and spike in price closer to departure—booking point-to-point tickets early locks in Base, Economy, or Super Economy fare tiers.",
+      "Global multi-currency checkout: ItaliaRail supports currencies such as EUR, USD, and GBP (availability may vary). No local UPI assumptions apply."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/italiarail-many-geos?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Route Matcher",
+      "heading": "Choose your Italy rail journey",
+      "intro": "Select a tab to find the right route or pass option. Every CTA opens the official store via a tracked link.",
+      "chip": "Official Trenitalia Partner · Multi-Currency · E-Tickets",
+      "options": [
+        {
+          "id": "highspeed",
+          "label": "Rome ↔ Florence ↔ Venice ↔ Milan",
+          "name": "Frecciarossa High-Speed Point-to-Point Tickets",
+          "detail": "City-center-to-city-center rail travel at up to 300 km/h with reserved seating.",
+          "cta": {
+            "label": "Book High-Speed Tickets",
+            "href": "/go/italiarail-many-geos?src=matcher-highspeed",
+            "via": "go",
+            "src": "matcher-highspeed"
+          }
+        },
+        {
+          "id": "multicity",
+          "label": "Multi-City Italy Itinerary",
+          "name": "Trenitalia Pass & Multi-Leg Trip Planner",
+          "detail": "Compare flexible multi-day rail passes against individual point-to-point tickets.",
+          "cta": {
+            "label": "Plan Multi-City Trip",
+            "href": "/go/italiarail-many-geos?src=matcher-multicity",
+            "via": "go",
+            "src": "matcher-multicity"
+          }
+        },
+        {
+          "id": "daytrips",
+          "label": "Day Trips (Cinque Terre / Pisa / Como)",
+          "name": "Regionale & Intercity Connections",
+          "detail": "Direct regional connections to coastal and lake towns.",
+          "cta": {
+            "label": "Find Day Trip Routes",
+            "href": "/go/italiarail-many-geos?src=matcher-daytrips",
+            "via": "go",
+            "src": "matcher-daytrips"
+          }
+        },
+        {
+          "id": "family",
+          "label": "Group & Family Seating",
+          "name": "Reserved Coach & Seat-Selection Booking",
+          "detail": "Keep family seats together in Standard, Premium, Business, or Executive coaches.",
+          "cta": {
+            "label": "Book Family Seats",
+            "href": "/go/italiarail-many-geos?src=matcher-family-seating",
+            "via": "go",
+            "src": "matcher-family-seating"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need to print ItaliaRail e-tickets before boarding?",
+      "answer": "For high-speed Frecciarossa and Intercity trains with reserved seats, showing the PNR/QR code on your phone to the conductor is valid—regional tickets may require online check-in before departure."
+    },
+    {
+      "question": "Which currency should Indian travelers pay in on ItaliaRail?",
+      "answer": "ItaliaRail supports EUR, USD, and GBP checkout; paying in EUR with a zero-forex-markup credit card typically avoids dynamic currency conversion markups."
+    }
+  ],
+  "links": [
+    {
+      "label": "Bank offers",
+      "href": "/bank-offers"
+    },
+    {
+      "label": "Travel category",
+      "href": "/categories/travel"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "TrainIcon",
+    "iconShapes": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M14 38h36l-4-16a6 6 0 0 0-6-4H24a6 6 0 0 0-6 4l-4 16Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M18 38v8M46 38v8M22 46h20"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "24",
+          "cy": "46",
+          "r": "3"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "40",
+          "cy": "46",
+          "r": "3"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M26 24h12M10 54h44"
+        }
+      },
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "46",
+          "y": "12",
+          "width": "10",
+          "height": "10",
+          "rx": "1.5"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M49 15h4M49 18h4"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "ItaliaRail FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/italiarail-many-geos/client.tsx",
+      "app/stores/italiarail-many-geos/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and pages",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse Italy rail routes and check live fares, multi-currency checkout, and ticket terms directly on the official store."
+  }
+}

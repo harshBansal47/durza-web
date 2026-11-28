@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "slug": "moglix",
+  "template": "guide",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Moglix",
+    "apiSlug": "moglix",
+    "goSlug": "moglix",
+    "domain": "moglix.com",
+    "websiteUrl": "https://www.moglix.com"
+  },
+  "seo": {
+    "title": "Moglix Official Store — Tools, Electricals & Industrial Supplies | Durza",
+    "description": "Shop Moglix for power tools, safety gear, electricals and industrial supplies. Compare specs and check live prices, GST invoicing and bulk options on the official store.",
+    "canonical": "/stores/moglix"
+  },
+  "hero": {
+    "eyebrow": "Official store guide",
+    "title": "Moglix Official Store — Power Tools, Electricals & Industrial Supplies",
+    "lead": "Find the right tools and supplies by task or business need, then check live specs, pricing, GST invoicing and bulk options on the official Moglix store.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Moglix",
+      "href": "/go/moglix?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "GST-compliant invoicing",
+      "body": "GST invoices can be generated for eligible orders (enter GSTIN at checkout where applicable) to support business purchases and input tax credit."
+    },
+    {
+      "title": "Bulk & business buying options",
+      "body": "Volume pricing and bulk quote/RFQ options are available for many industrial and business supplies, subject to product and quantity."
+    },
+    {
+      "title": "Wide MRO & industrial catalogue",
+      "body": "Access a broad range of power tools, safety, electricals and facility supplies with detailed specs on official listings."
+    },
+    {
+      "title": "Payment & delivery options",
+      "body": "Multiple payment modes (including prepaid/EMI where eligible) and PIN-code based delivery are available — check live terms at checkout."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find supplies for your job",
+      "intro": "Select your use case to get a quick checklist, then browse matching categories on Moglix.",
+      "options": [
+        {
+          "id": "diy",
+          "label": "Home DIY & Repairs",
+          "headline": "Reliable tools for home maintenance and projects",
+          "bullets": [
+            "Choose tool power, chuck/size and accessories for your tasks",
+            "Check voltage compatibility and included warranty/support",
+            "Verify return eligibility and specs on the product page"
+          ],
+          "cta": {
+            "label": "Explore power tools →",
+            "href": "/go/moglix?src=matcher-diy",
+            "via": "go",
+            "src": "matcher-diy"
+          }
+        },
+        {
+          "id": "safety",
+          "label": "Safety & PPE",
+          "headline": "Compliant safety gear for sites and workplaces",
+          "bullets": [
+            "Check relevant safety standards/ratings (e.g. footwear/helmets) as listed",
+            "Pick the right size, material and protection level for the job",
+            "Order correct quantities and confirm return terms for consumables"
+          ],
+          "cta": {
+            "label": "Explore safety & PPE →",
+            "href": "/go/moglix?src=matcher-safety",
+            "via": "go",
+            "src": "matcher-safety"
+          }
+        },
+        {
+          "id": "electricals",
+          "label": "Electricals & Renovation",
+          "headline": "Wires, switchgear and electrical essentials",
+          "bullets": [
+            "Verify ratings, certifications and suitability (load/amp/pole) on listings",
+            "Match cable/wire specs and lengths to your requirement",
+            "Prefer authorized brands and check warranty/return eligibility"
+          ],
+          "cta": {
+            "label": "Explore electricals →",
+            "href": "/go/moglix?src=matcher-electricals",
+            "via": "go",
+            "src": "matcher-electricals"
+          }
+        },
+        {
+          "id": "facility",
+          "label": "Office & Facility",
+          "headline": "Supplies for offices, warehouses and operations",
+          "bullets": [
+            "Compare specs and pack sizes for packaging or facility needs",
+            "Use GST invoicing and bulk options where applicable",
+            "Check delivery timelines and serviceability for your PIN code"
+          ],
+          "cta": {
+            "label": "Explore facility supplies →",
+            "href": "/go/moglix?src=matcher-facility",
+            "via": "go",
+            "src": "matcher-facility"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "eyebrow": "Official catalogue",
+      "heading": "Shop Moglix by category",
+      "intro": "Browse high-intent categories and confirm specs, GST details and live pricing on the official Moglix store.",
+      "items": [
+        {
+          "title": "Power & Hand Tools",
+          "badge": "Tools",
+          "copy": "Drills, grinders and tool kits — compare power, size and included accessories.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/moglix?src=lineup-power-tools",
+            "via": "go",
+            "src": "lineup-power-tools"
+          }
+        },
+        {
+          "title": "Safety & PPE",
+          "badge": "Safety",
+          "copy": "Safety shoes, helmets and protective gear — check standards and ratings.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/moglix?src=lineup-safety",
+            "via": "go",
+            "src": "lineup-safety"
+          }
+        },
+        {
+          "title": "Electricals & Switchgear",
+          "badge": "Electricals",
+          "copy": "Wires, MCBs and electrical components — verify ratings and certifications.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/moglix?src=lineup-electricals",
+            "via": "go",
+            "src": "lineup-electricals"
+          }
+        },
+        {
+          "title": "Pumps & Motors",
+          "badge": "Utilities",
+          "copy": "Pumps and motors for home or work — match capacity, head and power.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/moglix?src=lineup-pumps",
+            "via": "go",
+            "src": "lineup-pumps"
+          }
+        },
+        {
+          "title": "Packaging & Warehouse",
+          "badge": "Operations",
+          "copy": "Boxes, tapes and supplies for dispatch and storage — compare sizes and packs.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/moglix?src=lineup-packaging",
+            "via": "go",
+            "src": "lineup-packaging"
+          }
+        },
+        {
+          "title": "Office & Facility Supplies",
+          "badge": "Facility",
+          "copy": "Equipment and supplies for workplaces — review specs and availability.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/moglix?src=lineup-office",
+            "via": "go",
+            "src": "lineup-office"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I get a GST invoice on Moglix?",
+      "answer": "GST-compliant invoices are available for eligible orders when you provide valid GST details at checkout. Confirm invoice/GST applicability for your specific purchase on the order and product pages."
+    },
+    {
+      "question": "Does Moglix support bulk or business purchases?",
+      "answer": "Many products offer quantity-based pricing and bulk quote/RFQ options. Availability and terms depend on the product and order size — check the listing and bulk options on Moglix."
+    },
+    {
+      "question": "How do I choose the right power tool or electrical component?",
+      "answer": "Match specifications (power, size, ratings, certifications and compatibility) to your task. Review the detailed specs, warranty and return eligibility on the official product page before ordering."
+    },
+    {
+      "question": "What about delivery and returns on Moglix?",
+      "answer": "Delivery timelines depend on PIN-code serviceability and the seller/product. Return eligibility varies by category (some industrial/consumable items may be non-returnable) — check the product page and Moglix policies."
+    },
+    {
+      "question": "Where can I see live prices and availability?",
+      "answer": "Live prices, stock, GST details and checkout options are shown on moglix.com. Use this page to find the right category and confirm current details on the official store."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "guide-kit",
+    "sourceFiles": [
+      "app/stores/moglix/client.tsx",
+      "app/stores/moglix/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs"
+    ],
+    "chrome": []
+  },
+  "faqNote": "GST, bulk pricing, delivery and return eligibility vary by product and order — confirm on the official Moglix listing and checkout.",
+  "mobileCta": {
+    "label": "Check live range & offers on Moglix",
+    "href": "/go/moglix?src=mobile-sticky",
+    "via": "go",
+    "src": "mobile-sticky"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "slug": "fuelone",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Fuel One",
+    "apiSlug": "fuelone",
+    "goSlug": "fuelone",
+    "domain": "fuelone.in",
+    "websiteUrl": "https://fuelone.in/"
+  },
+  "seo": {
+    "title": "Fuel One Official Store Guide — Whey Max & Creatine | Durza",
+    "description": "Compare Fuel One Whey Max, Iso-Max, and Creatine Monohydrate from the makers of MuscleBlaze. Check lab-test authenticity and pack sizes on Durza.",
+    "canonical": "/stores/fuelone"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Fuel One — High-Protein Whey Max & Creatine Backed by MuscleBlaze Labs",
+    "lead": "No-frills, lab-tested whey protein and micronized creatine engineered by MuscleBlaze for serious daily lifters who care about protein-per-scoop value.",
+    "context": [
+      "Each Fuel One tub carries a unique scratch-code authenticity seal and batch lab report—so you can verify exact protein percentage before opening the inner foil."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/fuelone?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Stack Matcher",
+      "heading": "Choose your Fuel One goal",
+      "intro": "Select a tab to find the right supplement format. Every CTA opens the official Fuel One store via a tracked link.",
+      "chip": "MuscleBlaze Lab-Tested · Scratch-Code Seal",
+      "options": [
+        {
+          "id": "whey",
+          "label": "Daily Post-Workout Protein",
+          "name": "Fuel One Whey Max (24g+ Protein Per Scoop)",
+          "detail": "Balanced whey concentrate-isolate blend for daily muscle recovery.",
+          "cta": {
+            "label": "Shop Whey Max",
+            "href": "/go/fuelone?src=matcher-whey-max",
+            "via": "go",
+            "src": "matcher-whey-max"
+          }
+        },
+        {
+          "id": "lean",
+          "label": "Lean Cut & Low-Carb Macros",
+          "name": "Fuel One Iso-Max Whey Isolate",
+          "detail": "Higher protein-to-calorie ratio with minimal lactose and fats.",
+          "cta": {
+            "label": "Shop Iso-Max",
+            "href": "/go/fuelone?src=matcher-iso-max",
+            "via": "go",
+            "src": "matcher-iso-max"
+          }
+        },
+        {
+          "id": "creatine",
+          "label": "Strength & Rep Power",
+          "name": "Fuel One Micronized Creatine Monohydrate",
+          "detail": "Unflavored, fast-dissolving creatine to stack into your post-workout shake.",
+          "cta": {
+            "label": "Shop Creatine",
+            "href": "/go/fuelone?src=matcher-creatine",
+            "via": "go",
+            "src": "matcher-creatine"
+          }
+        },
+        {
+          "id": "mass",
+          "label": "High-Calorie Hardgainer",
+          "name": "Fuel One Mass Gainer & 2 kg Value Buckets",
+          "detail": "Clean complex-carb and protein ratios for calorie-surplus phases.",
+          "cta": {
+            "label": "Shop Mass Gainer",
+            "href": "/go/fuelone?src=matcher-mass-gainer",
+            "via": "go",
+            "src": "matcher-mass-gainer"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is Fuel One different from MuscleBlaze Biozyme?",
+      "answer": "Both come from the same parent company (Bright Lifecare) with the same lab-testing standards; Fuel One strips away fancy packaging and specialty enzyme blends to focus on clean, high-protein-per-scoop value."
+    },
+    {
+      "question": "How do I verify my Fuel One tub is genuine?",
+      "answer": "Scratch the unique code on the neck seal and verify it on the official Fuel One / MuscleBlaze authentication portal before breaking the inner seal."
+    }
+  ],
+  "links": [
+    {
+      "label": "Indian home gym & running starter kit",
+      "href": "/collections/indian-home-gym-and-running-starter-kit"
+    },
+    {
+      "label": "HealthKart store guide",
+      "href": "/stores/healthkart"
+    },
+    {
+      "label": "BeastLife store guide",
+      "href": "/stores/beast-life"
+    },
+    {
+      "label": "Supplements category",
+      "href": "/categories/supplements"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "LabScoopIcon",
+    "iconShapes": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M22 18h20l-4 10H26l-4-10Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M26 28v18a6 6 0 0 0 12 0V28"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M18 46h28"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M42 14l8 8"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M46 12l6 6"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M20 36l-4 4 4 4 4-4-4-4Z"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Fuel One FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/fuelone/client.tsx",
+      "app/stores/fuelone/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and stores",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Fuel One range and check live availability, authenticity details, and terms directly on the official store.",
+    "cta": {
+      "label": "Explore Fuel One",
+      "href": "/go/fuelone?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

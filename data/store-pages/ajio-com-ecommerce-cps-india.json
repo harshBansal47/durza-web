@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "slug": "ajio-com-ecommerce-cps-india",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "AJIO",
+    "apiSlug": "ajio-com-ecommerce-cps-india",
+    "goSlug": "ajio-com-ecommerce-cps-india",
+    "domain": "ajio.com",
+    "websiteUrl": "https://www.ajio.com"
+  },
+  "seo": {
+    "title": "AJIO Offers & Best Deals (2026) — 180+ Live AJIO Coupons Listed Cleanly",
+    "description": "Live AJIO offers and best deals, organised by category — men, women, ethnic, denim, footwear, accessories, beauty, home, kids, sports, gadgets and more. Every live AJIO code and checkout-deal, daily-refreshed, no fakes.",
+    "canonical": "/stores/ajio-com-ecommerce-cps-india"
+  },
+  "hero": {
+    "title": "AJIO — every deal, in one place.",
+    "lead": "AJIO aggregates inventory from AJIO Luxe, AJIO Supr, AJIO.com, select partners and the official AJIO for Him/Her boutiques. The catalogue is large; so is the noise. This page surfaces the live, indexed AJIO offers — grouped so you can actually find what matters.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop all AJIO offers",
+      "href": "/go/ajio-com-ecommerce-cps-india?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Deals live",
+      "body": "${offers.length} today"
+    },
+    {
+      "title": "Source",
+      "body": "ajio.com campaigns (Durza feeds them, daily)"
+    },
+    {
+      "title": "Affiliate",
+      "body": "Durza earns a referral from each"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tips",
+      "items": [
+        "AJIO · Everything",
+        "live AJIO offers"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "( )",
+          "href": "#${s.id}"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does Durza sort AJIO offers by category instead of date?",
+      "answer": "AJIO refreshes aggressively — sale windows change every day. A flat chronological list disappears in a week. Grouping by category keeps the page useful even after the top promo of the day has sold through."
+    },
+    {
+      "question": "Are these affiliate links?",
+      "answer": "Yes. Every link routes through AJIO's vCommission partner network for Durza. Durza earns a referral fee on qualifying AJIO orders at no cost to you; prices and delivery are AJIO's own."
+    },
+    {
+      "question": "Can I combine AJIO offers with bank card discounts?",
+      "answer": "Yes — AJIO typically runs instant discounts for ICICI, SBI, HDFC and other card partners alongside its own promo codes and Coupon-Code-of-the-Day campaigns. Check your bank side, not ours, for exact rules."
+    },
+    {
+      "question": "Does Durza know the actual price of AJIO products?",
+      "answer": "No. Durza knows merchants' promotional campaign messaging; the prices on the AJIO checkout are AJIO's canonical numbers. Durza displays offer titles unchanged, and does not rewrite, re-quote or re-verify discount percentages."
+    },
+    {
+      "question": "How are AJIO deals listed?",
+      "answer": "Durza syncs from the AJIO campaigns feed nightly, parses what the feed actually returned and lists it live. We do not hand-test merchant campaigns."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "AJIO FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/ajio-com-ecommerce-cps-india/client.tsx",
+      "app/stores/ajio-com-ecommerce-cps-india/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "AJIO · Everything Browse all live AJIO offers Shop"
+    ]
+  }
+}

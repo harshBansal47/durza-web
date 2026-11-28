@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "slug": "sirona",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Sirona",
+    "apiSlug": "sirona",
+    "goSlug": "sirona",
+    "domain": "thesirona.com",
+    "websiteUrl": "https://www.thesirona.com/"
+  },
+  "seo": {
+    "title": "Sirona Official Store Guide — Menstrual Cups & Period Care",
+    "description": "Compare Sirona FDA-approved silicone menstrual cups, period stain removers, and intimate hygiene essentials. Check sizing and care tips on Durza.",
+    "canonical": "/stores/sirona"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Sirona — Medical-Grade Menstrual Cups, Period Care & Travel Hygiene",
+    "lead": "100% medical-grade silicone menstrual cups, rash-free organic cotton pads, and PeeBuddy travel essentials engineered for leak-free comfort.",
+    "context": [
+      "Menstrual cup sizing depends on pelvic floor tone and childbirth history—not flow volume—so matching Small, Medium, or Large prevents rim pressure and leaks."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/sirona?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Care Matcher",
+      "heading": "Find the right Sirona essentials",
+      "intro": "Select a tab to match your period care or travel hygiene need. Every CTA opens the official Sirona store via a tracked link.",
+      "chip": "Medical-Grade Silicone · S / M / L Fit Guide",
+      "options": [
+        {
+          "id": "cups",
+          "label": "First-Time Cup Users",
+          "name": "Sirona Medical-Grade Silicone Menstrual Cups (S / M / L)",
+          "detail": "Flexible rim with easy-grip stem for up to 8 hours of leak-free wear.",
+          "cta": {
+            "label": "Shop Menstrual Cups",
+            "href": "/go/sirona?src=matcher-cups",
+            "via": "go",
+            "src": "matcher-cups"
+          }
+        },
+        {
+          "id": "care",
+          "label": "Cup Sterilization & Wash",
+          "name": "Menstrual Cup Sterilizer Containers & Mild Cup Washes",
+          "detail": "pH-balanced cleansers that preserve medical-grade silicone integrity.",
+          "cta": {
+            "label": "Shop Cup Care",
+            "href": "/go/sirona?src=matcher-cup-care",
+            "via": "go",
+            "src": "matcher-cup-care"
+          }
+        },
+        {
+          "id": "pads",
+          "label": "Rash-Free Pads & Period Panties",
+          "name": "Organic Cotton Pads & Reusable Leak-Proof Period Panties",
+          "detail": "Breathable top sheets free from chlorine bleaching and synthetic fragrance.",
+          "cta": {
+            "label": "Shop Pads & Period Panties",
+            "href": "/go/sirona?src=matcher-pads-panties",
+            "via": "go",
+            "src": "matcher-pads-panties"
+          }
+        },
+        {
+          "id": "travel",
+          "label": "Public Washroom & Travel Hygiene",
+          "name": "PeeBuddy Stand-and-Pee Funnels & Intimate Wipes",
+          "detail": "Compact hygiene essentials for highway trips, flights, and treks.",
+          "cta": {
+            "label": "Shop Travel Hygiene",
+            "href": "/go/sirona?src=matcher-travel-hygiene",
+            "via": "go",
+            "src": "matcher-travel-hygiene"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I choose between Sirona Small, Medium, and Large menstrual cups?",
+      "answer": "Small is generally recommended for teenagers and first-time users, Medium for adults who have not given birth vaginally, and Large for those who have experienced vaginal childbirth or have a higher cervix."
+    },
+    {
+      "question": "How should a silicone menstrual cup be sanitized between cycles?",
+      "answer": "Boil the cup in clean water (or use a microwave sterilizer cup) for 3–5 minutes before your cycle starts and after it ends, then store it in its breathable cotton pouch."
+    }
+  ],
+  "links": [
+    {
+      "label": "Beauty category",
+      "href": "/categories/beauty"
+    },
+    {
+      "label": "Nua store guide",
+      "href": "/stores/nuawoman-com-ecommerce-cps-india"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "CupSizeIcon",
+    "iconShapes": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M22 14h20l-4 22a10 10 0 0 1-12 0l-4-22Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M32 36v10"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M28 50h8"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M44 18h6M44 24h4M44 30h6"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M14 18h4M14 24h6M14 30h4"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Sirona FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/sirona/client.tsx",
+      "app/stores/sirona/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and stores",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Sirona range and check live availability, sizing guidance, and terms directly on the official store.",
+    "cta": {
+      "label": "Explore Sirona",
+      "href": "/go/sirona?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

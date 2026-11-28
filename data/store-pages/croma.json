@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "slug": "croma",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Croma",
+    "apiSlug": "croma",
+    "goSlug": "croma",
+    "domain": "croma.com",
+    "websiteUrl": "https://www.croma.com/"
+  },
+  "seo": {
+    "title": "Croma Official Store Guide — Electronics, ACs & ZipCare",
+    "description": "Shop Croma online for split ACs, OLED TVs, laptops, smartphones, and Tata ZipCare extended warranty plans with store-pickup options on Durza.",
+    "canonical": "/stores/croma"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Croma — Tata Electronics, Home Appliances & ZipCare Protection",
+    "lead": "Compare inverter split ACs, 4K OLED TVs, MacBooks, and kitchen appliances on Croma.com—with same-day express delivery or local Croma store pickup.",
+    "context": [
+      "A 5-star inverter AC's ISEER rating measures seasonal cooling efficiency across varying outdoor temperatures—paying off most in bedrooms running 8+ hours every night from March to October."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/croma?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Electronics Matcher",
+      "heading": "Choose your Croma category",
+      "intro": "Select a tab to find the right device or appliance. Every CTA opens the official store via a tracked link.",
+      "chip": "Inverter Cooling · Exchange + Bank Offers · ZipCare",
+      "options": [
+        {
+          "id": "cooling",
+          "label": "Summer Cooling & Split ACs",
+          "name": "3-Star & 5-Star Inverter Split ACs (1 Ton – 2 Ton)",
+          "detail": "Compare ISEER ratings, copper condensers, and standard installation terms.",
+          "cta": {
+            "label": "Shop Split ACs",
+            "href": "/go/croma?src=matcher-ac-cooling",
+            "via": "go",
+            "src": "matcher-ac-cooling"
+          }
+        },
+        {
+          "id": "mobile",
+          "label": "Smartphones, Laptops & Tablets",
+          "name": "iPhones, Galaxy Flagships, MacBooks & Windows Laptops",
+          "detail": "Pair instant bank card offers with old-device exchange valuation.",
+          "cta": {
+            "label": "Shop Mobiles & Laptops",
+            "href": "/go/croma?src=matcher-mobiles-laptops",
+            "via": "go",
+            "src": "matcher-mobiles-laptops"
+          }
+        },
+        {
+          "id": "tv",
+          "label": "4K OLED / QLED TVs & Soundbars",
+          "name": "Large-Screen Smart TVs & Dolby Atmos Audio",
+          "detail": "Wall-mount installation and ZipCare extended protection options.",
+          "cta": {
+            "label": "Shop TVs & Audio",
+            "href": "/go/croma?src=matcher-tvs-audio",
+            "via": "go",
+            "src": "matcher-tvs-audio"
+          }
+        },
+        {
+          "id": "appliances",
+          "label": "Refrigerators, Washers & Kitchen",
+          "name": "Frost-Free Fridges, Front-Load Washers & Microwaves",
+          "detail": "Check PIN-code doorstep delivery and old-appliance exchange.",
+          "cta": {
+            "label": "Shop Large Appliances",
+            "href": "/go/croma?src=matcher-appliances",
+            "via": "go",
+            "src": "matcher-appliances"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is Croma ZipCare?",
+      "answer": "ZipCare is Croma's official extended warranty and accidental/liquid damage protection plan that extends coverage beyond the manufacturer's standard 1-year warranty."
+    },
+    {
+      "question": "Can I pick up an online Croma.com order from a nearby store?",
+      "answer": "On eligible SKUs and PIN codes, Croma offers Express Store Pickup so you can inspect and collect your device at a local Croma showroom."
+    }
+  ],
+  "links": [
+    {
+      "label": "Best laptop deals: Amazon vs Flipkart",
+      "href": "/compare/best-laptop-deals-india-amazon-vs-flipkart"
+    },
+    {
+      "label": "Best smartphone deals: Amazon vs Flipkart",
+      "href": "/compare/best-smartphone-deals-india-amazon-vs-flipkart"
+    },
+    {
+      "label": "Reliance Digital store guide",
+      "href": "/stores/reliance-digital"
+    },
+    {
+      "label": "Electronics category",
+      "href": "/categories/electronics"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "CromaIcon",
+    "iconShapes": [
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "10",
+          "y": "14",
+          "width": "20",
+          "height": "28",
+          "rx": "3"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M14 20h12M14 26h8"
+        }
+      },
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "34",
+          "y": "18",
+          "width": "20",
+          "height": "14",
+          "rx": "2"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M38 38h12M44 32v6"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M20 48h24"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M32 42v6"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M40 48l6 6M48 48l-6 6"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Croma FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/croma/client.tsx",
+      "app/stores/croma/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and stores",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Croma range and check live availability, exchange values, and terms directly on the official store.",
+    "cta": {
+      "label": "Explore Croma",
+      "href": "/go/croma?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

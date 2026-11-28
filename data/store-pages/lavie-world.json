@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "slug": "lavie-world",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Lavie World",
+    "apiSlug": "lavie-world",
+    "goSlug": "lavie-world"
+  },
+  "seo": {
+    "title": "Lavie World Coupons, Handbags, Totes & Sling Deals",
+    "description": "Explore Lavie World handbags, totes, slings, and clutches with current offers, buying guidance, and direct links to the official store.",
+    "canonical": "/stores/lavie-world"
+  },
+  "hero": {
+    "title": "Lavie World",
+    "lead": "Fickle Is Fun • Designer Handbags, Work Totes & Festive Clutches",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Lavie World",
+      "href": "/go/lavie-world?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find your match",
+      "options": [
+        {
+          "id": "0",
+          "label": "0",
+          "name": "Office & Laptop Totes",
+          "note": "Office & Laptop Totes · Structured tote space for a 14\" laptop, charger and work essentials. · https://www.lavieworld.com/collections/tote-bags · matcher_office_laptop_totes"
+        },
+        {
+          "id": "1",
+          "label": "1",
+          "name": "Everyday Satchels",
+          "note": "Everyday Satchels · Medium satchels for phone, wallet, makeup and daily carry. · https://www.lavieworld.com/collections/satchel-bags · matcher_everyday_satchels"
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "name": "Crossbody Slings",
+          "note": "Crossbody Slings · Hands-free slings for phone, keys and cards. · https://www.lavieworld.com/collections/sling-bags · matcher_crossbody_slings"
+        },
+        {
+          "id": "3",
+          "label": "3",
+          "name": "RFID Wallets",
+          "note": "RFID Wallets · Compact wallets and card holders with RFID-friendly designs on Lavie World. · https://www.lavieworld.com/collections/wallets · matcher_rfid_wallets"
+        },
+        {
+          "id": "4",
+          "label": "4",
+          "name": "Festive Clutches",
+          "note": "Festive Clutches · Clutches and occasion bags for weddings and festive events. · https://www.lavieworld.com/collections/clutch-bags · matcher_festive_clutches"
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "What Fits Inside? — Capacity Guide",
+      "intro": "Select your daily carry and we will surface the right Lavie World bag category for it.",
+      "items": [
+        {
+          "title": "14\" Laptop & Charger",
+          "copy": "Pick a structured work tote that fits a 14\" laptop, charger and documents for office commutes on Lavie World.",
+          "cta": {
+            "label": "Shop Office & Laptop Totes on Lavie ↗",
+            "href": "https://www.lavieworld.com/collections/tote-bags",
+            "via": "vcommission",
+            "brand": "lavie-world",
+            "sub": "capacity_laptop"
+          },
+          "meta": {
+            "id": "laptop",
+            "result": "Office & Laptop Totes",
+            "math": "Check the live Lavie World cart for current markdowns, eligible codes, and payment offers before checkout."
+          }
+        },
+        {
+          "title": "Everyday Essentials",
+          "copy": "A medium satchel fits phone, makeup pouch, keys and a cardholder for daily errands on Lavie World.",
+          "cta": {
+            "label": "Shop Everyday Satchels on Lavie ↗",
+            "href": "https://www.lavieworld.com/collections/satchel-bags",
+            "via": "vcommission",
+            "brand": "lavie-world",
+            "sub": "capacity_everyday"
+          },
+          "meta": {
+            "id": "everyday",
+            "result": "Everyday Satchels",
+            "math": "Check the live Lavie World cart for current markdowns, eligible codes, and payment offers before checkout."
+          }
+        },
+        {
+          "title": "Phone & Keys Only",
+          "copy": "A compact sling keeps phone, keys and cards hands-free for quick outings on Lavie World.",
+          "cta": {
+            "label": "Shop Crossbody Slings on Lavie ↗",
+            "href": "https://www.lavieworld.com/collections/sling-bags",
+            "via": "vcommission",
+            "brand": "lavie-world",
+            "sub": "capacity_minimal"
+          },
+          "meta": {
+            "id": "minimal",
+            "result": "Crossbody Slings",
+            "math": "Check the live Lavie World cart for current markdowns, eligible codes, and payment offers before checkout."
+          }
+        },
+        {
+          "title": "Wedding / Festive Clutch",
+          "copy": "A compact clutch or potli-style pick suits wedding and festive occasions while carrying essentials on Lavie World.",
+          "cta": {
+            "label": "Shop Festive Clutches on Lavie ↗",
+            "href": "https://www.lavieworld.com/collections/clutch-bags",
+            "via": "vcommission",
+            "brand": "lavie-world",
+            "sub": "capacity_festive"
+          },
+          "meta": {
+            "id": "festive",
+            "result": "Festive Clutches",
+            "math": "Check the live Lavie World cart for current markdowns, eligible codes, and payment offers before checkout."
+          }
+        }
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Code Official store Shop",
+          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How people stack savings on Lavie World",
+      "lead": "A handbag and sling duo for everyday work on Lavie World:",
+      "lines": [
+        {
+          "label": "Handbag + sling duo",
+          "value": "Check live Lavie World cart"
+        },
+        {
+          "label": "Eligible promo code (if applicable)",
+          "value": "Applied at checkout"
+        },
+        {
+          "label": "Payment/bank offer (if available)",
+          "value": "Shown at checkout"
+        },
+        {
+          "label": "Shipping/returns",
+          "value": "Per Lavie World policy"
+        }
+      ],
+      "saving": "Use eligible codes and payment offers on Lavie World when available",
+      "note": "Live pricing and eligibility on Lavie World apply at checkout."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does the manufacturer warranty cover?",
+      "answer": "Warranty coverage depends on the product and Lavie's current policy. Check the product page and invoice details for coverage on defects, repairs, and claim steps."
+    },
+    {
+      "question": "How do I clean a faux leather handbag?",
+      "answer": "Wipe with a soft, dry or slightly damp microfibre cloth. Avoid harsh detergents and prolonged direct sunlight; use a mild soap solution for stubborn spots and air-dry naturally."
+    },
+    {
+      "question": "Can I use a promo code with payment offers?",
+      "answer": "If a promo code is eligible, apply it in the cart first and then review any payment offers shown at checkout. Final eligibility and savings depend on Lavie's checkout terms."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger",
+    "heading": "Capacity & Occasion Handbag Matcher"
+  },
+  "design": {},
+  "faqEyebrow": "Lavie World FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/lavie-world/client.tsx",
+      "app/stores/lavie-world/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "Shop RFID Wallets on Lavie ↗",
+      "Final amount shown at checkout"
+    ]
+  }
+}

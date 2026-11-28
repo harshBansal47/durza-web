@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "slug": "iba-cosmetics",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Iba Cosmetics",
+    "apiSlug": "iba-cosmetics",
+    "goSlug": "iba-cosmetics"
+  },
+  "seo": {
+    "title": "Iba Cosmetics Coupons, Vegan & Halal Beauty Deals",
+    "description": "Iba Cosmetics coupons and offers on PETA-certified vegan, cruelty-free and Halal-certified beauty, including liquid lipsticks, alcohol-free attars/perfumes, and everyday skin tints.",
+    "canonical": "/stores/iba-cosmetics"
+  },
+  "hero": {
+    "title": "Iba Cosmetics",
+    "lead": "PETA-certified vegan, cruelty-free & Halal-certified beauty — breathable liquid lipsticks, alcohol-free attars/perfumes, and everyday skin tints",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Iba Cosmetics",
+      "href": "/go/iba-cosmetics?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "prose",
+      "heading": "Clean, Halal-Certified Beauty Guide",
+      "paragraphs": [
+        "Iba Cosmetics highlights PETA-certified vegan, cruelty-free and Halal-certified formulations. Explore breathable transfer-proof liquid lipsticks, alcohol-free attars/perfumes, and everyday skin tints designed for comfortable wear. Always check the live product page for current ingredients, certifications, and offer terms."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Related clean beauty guides & stores",
+      "paragraphs": [
+        "Keep exploring vegan, skincare, and Ayurvedic beauty picks on Durza.",
+        "Dot & Key",
+        "Sunscreens and skincare actives for Indian routines",
+        "Classical Ayurvedic skincare and haircare essentials",
+        "Indian skincare actives & haircare guide",
+        "Educational picks for actives, routines, and tracked shopping"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Dot & Key Sunscreens and skincare actives for Indian routines",
+          "href": "/stores/dot-and-key"
+        },
+        {
+          "label": "Kama Ayurveda Classical Ayurvedic skincare and haircare essentials",
+          "href": "/stores/kama-ayurveda"
+        },
+        {
+          "label": "Indian skincare actives & haircare guide Educational picks for actives, routines, and tracked shopping",
+          "href": "/guides/indian-skincare-actives-haircare-guide"
+        },
+        {
+          "label": "Code Official store Shop",
+          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How people stack savings on IBA Cosmetics",
+      "lead": "A clean-beauty face trio (cleanser + serum + sunscreen):",
+      "lines": [
+        {
+          "label": "Add eligible items to cart",
+          "value": "Build cart"
+        },
+        {
+          "label": "Apply any eligible promo code",
+          "value": "If available"
+        },
+        {
+          "label": "Review shipping and payment offers at checkout",
+          "value": "As shown"
+        }
+      ],
+      "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
+      "note": "Prices, promo eligibility, shipping thresholds, and payment offers vary by product and time. Always verify details at checkout."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does Halal Certified mean in Iba Cosmetics?",
+      "answer": "Halal certification ensures all ingredients are free from animal fat, alcohol, and prohibited byproducts like carmine, with strict hygiene standards."
+    },
+    {
+      "question": "How do I activate the Buy 2 Get 1 Free deal on Breathable Nail Colors?",
+      "answer": "Add any 3 shades of Iba Breathable Nail Enamel to your basket and apply code B2G1 at checkout; the third bottle is deducted automatically."
+    },
+    {
+      "question": "What is the minimum order threshold for free delivery?",
+      "answer": "Check the current free-delivery threshold and eligibility on Iba Cosmetics at checkout."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger",
+    "heading": "Clean Certification & Makeup Matcher"
+  },
+  "design": {},
+  "faqEyebrow": "Iba Cosmetics FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/iba-cosmetics/client.tsx",
+      "app/stores/iba-cosmetics/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "Shown at checkout"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "slug": "acer",
+  "template": "guide",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Acer",
+    "apiSlug": "acer",
+    "goSlug": "acer"
+  },
+  "seo": {
+    "title": "Unlock Elite Performance: Acer Deals & Exclusive Coupon Codes",
+    "description": "Explore Acer Predator, Nitro and Swift Go laptops, current codes and tracked store links on Durza.",
+    "canonical": "/stores/acer"
+  },
+  "hero": {
+    "eyebrow": "Acer Exclusive Partner Deals",
+    "title": "Unlock Elite Performance: Acer's Latest Lineup with Exclusive Discounts",
+    "lead": "From the world's fastest 360Hz gaming displays to AI-powered ultrabooks. Use our Admitad coupon codes where available — check the store page for current terms.",
+    "context": [],
+    "chips": [
+      "Official Acer programme",
+      "100% Secure Checkout",
+      "Exclusive Coupon Codes",
+      "Latest 2026 Models"
+    ],
+    "cta": {
+      "label": "See Current Deals & Codes",
+      "href": "#deals"
+    },
+    "secondaryCta": {
+      "label": "Visit Official Store",
+      "href": "/go/acer?src=official-store",
+      "via": "go",
+      "src": "official-store"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "dealCards",
+      "eyebrow": "Curated Offers",
+      "heading": "Curated Acer picks and current codes",
+      "intro": "Handpicked laptops for gamers, creators, and professionals — unlock an exclusive coupon at checkout to maximize your savings.",
+      "items": [
+        {
+          "name": "Dominate the Competition: Predator Helios 300",
+          "image": {
+            "src": "/images/acer/predator.webp",
+            "alt": "Acer Predator Helios 300 gaming laptop with high-refresh display"
+          },
+          "code": "AD233KGL",
+          "offer": "₹3,000 off gaming laptops",
+          "points": [
+            "15.6-inch FHD IPS display with a staggering 360Hz refresh rate.",
+            "Up to 3ms response time for ultra-smooth, tear-free gameplay.",
+            "100% sRGB coverage for vibrant, accurate visuals.",
+            "Powered by high-performance processors and PCIe Gen 4 SSDs for instant load times."
+          ],
+          "accent": "blue",
+          "cta": {
+            "label": "Buy at Best Price",
+            "href": "/go/acer?src=coupon-predator",
+            "via": "go",
+            "src": "coupon-predator"
+          }
+        },
+        {
+          "name": "Power-Packed Deals on Nitro Gaming Laptops",
+          "image": {
+            "src": "/images/acer/nitro.webp",
+            "alt": "Acer Nitro gaming laptop powered by NVIDIA GeForce RTX graphics"
+          },
+          "code": "AD233KGL",
+          "offer": "₹3,000 off gaming laptops",
+          "points": [
+            "Features 100% sRGB displays with refresh rates up to 165Hz.",
+            "Equipped with the latest NVIDIA GeForce RTX 50 Series GPUs.",
+            "Dual-fan cooling technology for stable performance during intense sessions.",
+            "Powerful Intel Core H-series processors."
+          ],
+          "accent": "orange",
+          "cta": {
+            "label": "Claim Deal Now",
+            "href": "/go/acer?src=coupon-nitro",
+            "via": "go",
+            "src": "coupon-nitro"
+          }
+        },
+        {
+          "name": "Sleek. Stylish. Powered by AI.",
+          "image": {
+            "src": "/images/acer/swift.webp",
+            "alt": "Acer Swift Go 14 AI ultrabook with OLED display"
+          },
+          "code": "AD232KL",
+          "offer": "₹2,000 off non-gaming laptops",
+          "points": [
+            "Powered by Intel Core Ultra processors with dedicated AI acceleration.",
+            "Go from morning to night with up to 26 hours of battery life.",
+            "Lightweight design (1.3kg) with a stunning OLED display for vibrant visuals on the go."
+          ],
+          "accent": "cyan",
+          "cta": {
+            "label": "Upgrade Your Workflow",
+            "href": "/go/acer?src=coupon-swift",
+            "via": "go",
+            "src": "coupon-swift"
+          }
+        },
+        {
+          "name": "Tablets",
+          "code": "TABLET500",
+          "offer": "₹500 off tablets",
+          "verdict": "Save on Acer tablets with this exclusive coupon.",
+          "cta": {
+            "label": "Check Acer Store",
+            "href": "/go/acer?src=coupon-tablet",
+            "via": "go",
+            "src": "coupon-tablet"
+          }
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Ready to shop at Acer?",
+      "text": "Browse the latest laptops, desktops, monitors, and tablets directly on Acer's official store.",
+      "cta": {
+        "label": "Visit Official Acer Store",
+        "href": "/go/acer?src=official-store",
+        "via": "go",
+        "src": "official-store"
+      }
+    }
+  ],
+  "faqs": [],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "bespoke-acer",
+    "sourceFiles": [
+      "app/stores/acer/client.tsx",
+      "app/stores/acer/page.tsx"
+    ],
+    "unmapped": [
+      "⚡ Limited-Time Offer: These exclusive coupon codes are valid for a short period. Don't miss out!"
+    ],
+    "notes": [
+      "Not migrated on purpose: sticky 'Limited-Time Offer… Don't miss out!' banner (no real end date = fake urgency).",
+      "Original page also rendered <VerifiedResearchPanel kind=store> and <VerifiedListingsTable store=acer>: live/verified data, not static content.",
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+    ],
+    "chrome": [
+      "Copied! Redirecting... Copy Code",
+      "mt-1 h-4 w-4 shrink-0 ${styles.check}"
+    ]
+  },
+  "disclosure": "Disclaimer: The coupon codes and offers listed can not guarantee availability or pricing. All offers are subject to change and may be limited in quantity. Please verify the details on the official Acer store before making a purchase."
+}

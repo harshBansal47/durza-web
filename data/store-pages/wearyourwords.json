@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "slug": "wearyourwords",
+  "template": "guide",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Wear Your Words",
+    "apiSlug": "wearyourwords",
+    "goSlug": "wearyourwords",
+    "domain": "wearyourwords.in",
+    "websiteUrl": "https://wearyourwords.in/"
+  },
+  "seo": {
+    "title": "Wear Your Words Store Guide — Embellished & Wide-Leg Jeans",
+    "description": "Explore Wear Your Words' rhinestone-embellished wide-leg jeans, pearl denim, and Flèur Bloom floral collections. Check sizing and wash care on Durza.",
+    "canonical": "https://durza.in/stores/wearyourwords"
+  },
+  "hero": {
+    "title": "Wear Your Words — Rhinestone-Embellished, Pearl & Wide-Leg Statement Jeans",
+    "lead": "Hand-finished Indian statement denim—from crystal-scattered wide-leg silhouettes to sequin-lace cutouts designed to turn a basic white tee into a full outfit.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Official Store",
+      "href": "/go/wearyourwords?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find your match",
+      "options": [
+        {
+          "id": "rhinestone",
+          "label": "Rhinestone Party Denim",
+          "name": "Rhinestone & Diamante Wide-Leg Jeans (Ice Blue & Midnight Black)",
+          "detail": "High-rise relaxed-leg denim scattered with light-catching crystals.",
+          "cta": {
+            "label": "Shop Rhinestone Denim",
+            "href": "/go/wearyourwords?src=matcher-rhinestone",
+            "via": "go",
+            "src": "matcher-rhinestone"
+          }
+        },
+        {
+          "id": "fleur",
+          "label": "Flèur Bloom & Lace",
+          "name": "Flèur Bloom & Sequinned Lace Cutout Jeans",
+          "detail": "Embroidered floral appliqués and delicate lace side-slit paneling.",
+          "cta": {
+            "label": "Shop Flèur Bloom & Lace",
+            "href": "/go/wearyourwords?src=matcher-fleur",
+            "via": "go",
+            "src": "matcher-fleur"
+          }
+        },
+        {
+          "id": "pearl",
+          "label": "Pearl-Trimmed Denim",
+          "name": "Pearl-Embellished Wide-Leg & Bootcut Fits",
+          "detail": "Structured high-waist denim accented with matte pearl rivets along seams and pockets.",
+          "cta": {
+            "label": "Shop Pearl-Trimmed Denim",
+            "href": "/go/wearyourwords?src=matcher-pearl",
+            "via": "go",
+            "src": "matcher-pearl"
+          }
+        },
+        {
+          "id": "fresh",
+          "label": "Fresh Edit & Bestsellers",
+          "name": "The Fresh Edit & Limited-Edition Capsule Denim",
+          "detail": "Small-batch seasonal washes and trending wide-leg silhouettes on wearyourwords.in.",
+          "cta": {
+            "label": "Shop Fresh Edit",
+            "href": "/go/wearyourwords?src=matcher-fresh",
+            "via": "go",
+            "src": "matcher-fresh"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "items": [
+        {
+          "title": "Rhinestone & Diamante Wide-Leg Jeans",
+          "meta": {
+            "path": "/stores/wearyourwords#lineup-rhinestone"
+          }
+        },
+        {
+          "title": "Flèur Bloom & Sequinned Lace Jeans",
+          "meta": {
+            "path": "/stores/wearyourwords#lineup-fleur"
+          }
+        },
+        {
+          "title": "Pearl-Trimmed Wide-Leg & Bootcut Fits",
+          "meta": {
+            "path": "/stores/wearyourwords#lineup-pearl"
+          }
+        },
+        {
+          "title": "The Fresh Edit & Limited-Edition Capsule Denim",
+          "meta": {
+            "path": "/stores/wearyourwords#lineup-fresh"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Official Store Guide",
+        "Hand-finished Indian statement denim—from crystal-scattered wide-leg silhouettes to sequin-lace cutouts designed to turn a basic white tee into a full outfit.",
+        "Heat-set rhinestones and pearl rivets hold up best when jeans are turned inside out in a mesh laundry bag and washed cold—skipping high-heat machine dryers that weaken adhesive backing."
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "Why buy direct from Wear Your Words",
+      "items": [
+        {
+          "title": "Independent Indian Label",
+          "copy": "Dehradun-founded statement denim label (est. 2023) focused on rhinestone, pearl, and lace-embellished jeans."
+        },
+        {
+          "title": "Inclusive Sizing & Checkout",
+          "copy": "Inclusive waist sizes with domestic Indian shipping, prepaid checkout perks, and BNPL options (SnapMint) on the official store."
+        },
+        {
+          "title": "Small-Batch Statement Drops",
+          "copy": "Explore The Fresh Edit and limited-edition capsule denim for trending wide-leg washes and embellished silhouettes. Visual Category Lineup"
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "Explore Wear Your Words denim",
+      "items": [
+        {
+          "title": "Rhinestone & Diamante Wide-Leg Jeans",
+          "image": {
+            "src": "/stores/wearyourwords/rhinestone-wideleg.webp",
+            "alt": "High-rise ice-blue wide-leg denim jeans with rhinestone and pearl embellishments on Wear Your Words"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/wearyourwords?src=lineup-rhinestone",
+            "via": "go",
+            "src": "lineup-rhinestone"
+          },
+          "meta": {
+            "id": "lineup-rhinestone",
+            "benefit": "Crystal-scattered high-rise wide-leg denim for night-out looks."
+          }
+        },
+        {
+          "title": "Flèur Bloom & Sequinned Lace",
+          "image": {
+            "src": "/stores/wearyourwords/fleur-bloom.webp",
+            "alt": "Flèur Bloom floral appliqué and sequinned lace statement jeans styled on Wear Your Words"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/wearyourwords?src=lineup-fleur",
+            "via": "go",
+            "src": "lineup-fleur"
+          },
+          "meta": {
+            "id": "lineup-fleur",
+            "benefit": "Embroidered florals and delicate lace side-slit paneling."
+          }
+        },
+        {
+          "title": "Pearl-Trimmed Wide-Leg & Bootcut",
+          "image": {
+            "src": "/stores/wearyourwords/pearl-denim.webp",
+            "alt": "Pearl-trimmed wide-leg denim with matte pearl rivets along seams and pockets on Wear Your Words"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/wearyourwords?src=lineup-pearl",
+            "via": "go",
+            "src": "lineup-pearl"
+          },
+          "meta": {
+            "id": "lineup-pearl",
+            "benefit": "Structured high-waist denim with matte pearl rivet accents."
+          }
+        },
+        {
+          "title": "The Fresh Edit & Capsule Denim",
+          "image": {
+            "src": "/stores/wearyourwords/hero-denim.webp",
+            "alt": "Editorial studio look of embellished wide-leg statement denim from The Fresh Edit on Wear Your Words"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/wearyourwords?src=lineup-fresh",
+            "via": "go",
+            "src": "lineup-fresh"
+          },
+          "meta": {
+            "id": "lineup-fresh",
+            "benefit": "Small-batch seasonal washes and trending wide-leg silhouettes."
+          }
+        }
+      ]
+    },
+    {
+      "type": "tips",
+      "items": [
+        "Shop on Wear Your Words",
+        "Statement Wide-Leg Denim · Indian Label · Wash-Care Guide"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Shop on Wear Your Words",
+          "href": "href(card.src)"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Find your Wear Your Words fit",
+      "paragraphs": [
+        "Select a tab to explore statement denim styles and shop via tracked links to the official store.",
+        "Statement Wide-Leg Denim · Indian Label · Wash-Care Guide"
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Buyer FAQs & related links",
+      "paragraphs": [
+        "Curated internal links"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Levi's store guide",
+          "href": "/stores/levis"
+        },
+        {
+          "label": "Vero Moda store guide",
+          "href": "/stores/vero-moda"
+        },
+        {
+          "label": "Boardroom-to-dinner capsule wardrobe (India)",
+          "href": "/collections/boardroom-to-dinner-capsule-wardrobe-india"
+        },
+        {
+          "label": "Fashion category",
+          "href": "/categories/fashion"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I pick the right waist and length size on Wear Your Words?",
+      "answer": "Measure your natural high waist and hip circumference in inches and match them against the garment measurement chart on each product page—wide-leg styles are cut relaxed through the thigh and hem."
+    },
+    {
+      "question": "How should I wash rhinestone and pearl-embellished jeans?",
+      "answer": "Turn the jeans inside out, fasten the zip/button, hand-wash or machine-wash on a cold delicate cycle, and air-dry flat or on a hanger in the shade."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Wear Your Words FAQs",
+  "legacy": {
+    "family": "matcher+generic",
+    "sourceFiles": [
+      "app/stores/wearyourwords/client.tsx",
+      "app/stores/wearyourwords/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Explore Wear Your Words denim",
+  "linksEyebrow": "Visual Category Lineup",
+  "exploreCta": {
+    "text": "Browse statement denim, check sizing guidance, and confirm wash-care and checkout terms directly on Wear Your Words."
+  }
+}

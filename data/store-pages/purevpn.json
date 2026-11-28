@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "slug": "purevpn",
+  "template": "guide",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "PureVPN",
+    "apiSlug": "purevpn-com-utility-cpa-worldwide",
+    "goSlug": "purevpn-com-utility-cpa-worldwide",
+    "domain": "purevpn.com",
+    "websiteUrl": "https://www.purevpn.com/order-now.php"
+  },
+  "seo": {
+    "title": "PureVPN India — VPN Plans, Pricing & Buying Guide (2026)",
+    "description": "PureVPN India: long-term VPN plans and pricing advice for streaming, torrenting and public Wi-Fi. Honest comparison; LP (affiliate CPS) link to buy — no fake codes.",
+    "canonical": "/stores/purevpn"
+  },
+  "hero": {
+    "title": "PureVPN — privacy you can actually feel.",
+    "lead": "Honest VPN advice: which plan genuinely fits streaming, public Wi-Fi and P2P — with live Deep Link CPA pricing. No exaggeration, no fake coupons.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "See PureVPN's plans",
+      "href": "/go/purevpn-com-utility-cpa-worldwide?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Jurisdiction",
+      "body": "British Virgin Islands"
+    },
+    {
+      "title": "Simultaneous",
+      "body": "10 devices per plan"
+    },
+    {
+      "title": "Privacy",
+      "body": "Audited no-logs policy"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find your match",
+      "options": [
+        {
+          "id": "streaming",
+          "label": "Streaming",
+          "headline": "Streaming & international content",
+          "note": "Tv · 10 simultaneous devices · 65+ countries · access to Netflix US/UK libraries · JioHotstar-compatible · 2-year plan is the value sweet spot · PureVPN's Striveto IP rotation is built for streaming; the company maintains the India streaming catalogue without juggling regions; go straight to Delhi or Mumbai servers for JioHotstar."
+        },
+        {
+          "id": "travel",
+          "label": "Travel",
+          "headline": "International travel & region hopping",
+          "note": "Plane · 65+ countries · Mobile-first apps · Kill switch · Split tunnelling · 5-year plan is the most economical for frequent city hops · Use international servers from India, or Indian from abroad Court of Appeals for Jake One — Delhi/Bengaluru servers support Indian regional content everywhere."
+        },
+        {
+          "id": "wifi",
+          "label": "Public Wi-Fi",
+          "headline": "Public Wi-Fi — cafés, airports, trains",
+          "note": "Wifi · Kill switch · AES-256 encryption · Auto-connect on trusted/untrusted networks · 1-month plan is most flexible for occasional use · The risk window is the first 5 minutes connecting to a rogue café Wi-Fi. Auto-connect mode is the set-and-forget answer for the entire family."
+        },
+        {
+          "id": "download",
+          "label": "P2P / Torrent",
+          "headline": "Torrenting & P2P",
+          "note": "Wifi · No-logs policy, BVI jurisdiction · P2P-friendly servers marked in-app · Kill switch mandatory · 2-year plan for consistent bandwidth · PureVPN's P2P servers are clearly marked; bandwidth is throttled on free tiers — if you're going to torrent, the paid plan is the only sensible legal option."
+        }
+      ]
+    },
+    {
+      "type": "tips",
+      "heading": "The VPN plan that matches your reality — honest match",
+      "items": [
+        "streaming",
+        "travel",
+        "wifi",
+        "download"
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "What to expect:",
+        "Plan honesty disclaimer",
+        "PureVPN's pricing and the Rs. saving per plan changes frequently — sometimes weekly. The promotions you see on Durza were accurate at the time of writing; Durza never inflates numbers. Check purevpn.com/order-now for the actual live price in INR before purchase."
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Go to PureVPN plans",
+        "href": "/go/purevpn-com-utility-cpa-worldwide?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which PureVPN plan is right for casual browsing vs streaming?",
+      "answer": "For occasional browsing on public Wi-Fi, the 1-month plan is the most flexible. For daily streaming and international content, the 2-year plan is financially sensible. For tech enthusiasts and permanent home servers, the 5-year plan is the most economical."
+    },
+    {
+      "question": "Can I use one PureVPN account on multiple devices in India?",
+      "answer": "Yes — PureVPN allows up to 10 simultaneous device connections on most consumer plans: phones, laptops, routers (for whole-home coverage) and smart TVs."
+    },
+    {
+      "question": "Does PureVPN work with Indian streaming platforms like JioHotstar and Netflix India?",
+      "answer": "Yes, PureVPN's Delhi and Mumbai servers support streaming Indian content, and its international servers can access Netflix US/UK libraries. Server availability can change as platforms update blocking — try a different server if one doesn't work."
+    },
+    {
+      "question": "What is PureVPN's privacy stance and where is it based?",
+      "answer": "PureVPN is headquartered in the British Virgin Islands, an independent privacy jurisdiction without EU/US mass-surveillance data retention mandates. The no-logs policy has been audited and published."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "PureVPN FAQs",
+  "legacy": {
+    "family": "hero-only",
+    "sourceFiles": [
+      "app/stores/purevpn/client.tsx",
+      "app/stores/purevpn/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+    ],
+    "chrome": []
+  }
+}

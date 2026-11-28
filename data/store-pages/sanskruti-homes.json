@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "slug": "sanskruti-homes",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Sanskruti Homes",
+    "apiSlug": "sanskrutihomes-in-ecommerce-cps-india",
+    "goSlug": "sanskrutihomes-in-ecommerce-cps-india",
+    "domain": "sanskrutihomes.in",
+    "websiteUrl": "https://www.sanskrutihomes.in/"
+  },
+  "seo": {
+    "title": "Sanskruti Homes — Handcrafted Cotton Bedsheets & Home Linen (India)",
+    "description": "Sanskruti Homes: handcrafted cotton bedsheets, dohars and home linen. Use-case matcher, honest care notes; shop official store directly.",
+    "canonical": "/stores/sanskruti-homes"
+  },
+  "hero": {
+    "title": "Sanskruti Homes — India's handcrafted home linen.",
+    "lead": "Handspun cotton, block-printed dohars, handwoven bedsheets — supporting Rajasthan's artisan economy while giving your home the softest, most breathable linen India produces.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Sanskruti Homes",
+      "href": "/go/sanskrutihomes-in-ecommerce-cps-india?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Craft",
+      "body": "Handspun cotton, hand block-print"
+    },
+    {
+      "title": "Origin",
+      "body": "Rajasthan, India"
+    },
+    {
+      "title": "Care",
+      "body": "Cold wash, shade dry, no bleach"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lineup",
+      "eyebrow": "Collections at Sanskruti",
+      "heading": "The Sanskruti edit — what to pick",
+      "items": [
+        {
+          "title": "Handwoven Cotton Bedsheets",
+          "copy": "100% cotton, no synthetic blend. Two fitted and one flat sheet fits most Indian king bedsheets."
+        },
+        {
+          "title": "Block-Printed Dohars",
+          "copy": "Rajasthani block printing on handspun cotton — the perfect light-weight monsoon and summer cover."
+        },
+        {
+          "title": "Kitchen Linen & Napkins",
+          "copy": "Handwoven cotton kitchen towels — absorbent, fast-drying, machine washable."
+        },
+        {
+          "title": "Sofa Covers & Cushions",
+          "copy": "Custom-fit covers for Indian sofa sets. 100% cotton with handblock trims."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Browse Sanskruti Homes",
+        "href": "/go/sanskrutihomes-in-ecommerce-cps-india?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What makes Sanskruti Homes' fabric different?",
+      "answer": "Handspun, handwoven and block-printed by artisans in Rajasthan. Fabrics are 100% natural cotton and linen — free from synthetic blends, and engineered for India's sub-tropical climate."
+    },
+    {
+      "question": "How do I care for handcrafted cotton bedsheets?",
+      "answer": "Wash cold on a gentle cycle, avoid bleach, line-dry in shade. First-time shrinkage is typically 3–5% — order a size up if your bed is at the upper measurement limit."
+    },
+    {
+      "question": "Does Durza earn anything from Sanskruti Homes?",
+      "answer": "Yes — Durza is an affiliate partner (~5–10% CPA on qualifying orders). You pay nothing extra, and the price on the Sanskruti Homes checkout is unchanged."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Sanskruti Homes FAQs",
+  "legacy": {
+    "family": "hero-only",
+    "sourceFiles": [
+      "app/stores/sanskruti-homes/client.tsx",
+      "app/stores/sanskruti-homes/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + short lineup/CTA: CTA and content only"
+    ],
+    "chrome": []
+  }
+}

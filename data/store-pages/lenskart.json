@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "slug": "lenskart",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Lenskart",
+    "apiSlug": "lenskart",
+    "goSlug": "lenskart",
+    "domain": "lenskart.com",
+    "websiteUrl": "https://www.lenskart.com"
+  },
+  "seo": {
+    "title": "Lenskart Coupons, Offers & Eyewear Guide",
+    "description": "Browse live Lenskart coupon codes and offers for frames, lenses, and sunglasses, plus practical tips on coatings, home eye tests, and checkout terms.",
+    "canonical": "/stores/lenskart"
+  },
+  "hero": {
+    "title": "Lenskart Coupons & Offers",
+    "lead": "Eyewear, lenses, and sunglasses with live Lenskart offers, practical buying tips, and direct links to the official store.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Lenskart →",
+      "href": "/go/lenskart?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "tips",
+      "heading": "How to buy Lenskart eyewear without overpaying",
+      "items": [
+        "For long screen hours, consider lens coatings such as anti-reflective or blue-light options if they suit your prescription and comfort needs.",
+        "Photochromic lenses are brilliant in Indian sun — they'll darken at UV triggers; pricier than AR but worth it for outdoor commuters.",
+        "Home eye-test = free in many cities with a frame purchase — book it when you enter your pin-code at checkout.",
+        "Do the Home Try-on (5 frames → choose 1) — Lenskart sends frames to pick your fit from the couch.",
+        "Promotional offers can change frequently — review the current offer details on the product and checkout pages before placing your order.",
+        "Sunglasses with powered lenses: ask the store for fused-edge finish — the line where lens meets frame should be smooth, no bubbles.",
+        "Shopping guidance only — prices, eligibility and exclusions change; the checkout always wins."
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "Related Smart Store Guides",
+      "intro": "Explore more lifestyle and accessories store guides on Durza.",
+      "items": [
+        {
+          "title": "Palmonas",
+          "copy": "Demi-fine jewellery and everyday accessories",
+          "cta": {
+            "label": "View on official store",
+            "href": "/stores/palmonas"
+          }
+        },
+        {
+          "title": "Charles & Keith",
+          "copy": "Bags, footwear and polished accessories",
+          "cta": {
+            "label": "View on official store",
+            "href": "/stores/charles-and-keith"
+          }
+        },
+        {
+          "title": "ALDO",
+          "copy": "Footwear and fashion accessories",
+          "cta": {
+            "label": "View on official store",
+            "href": "/stores/aldo-shoes"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Open guide →"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Open guide →",
+          "href": "s.href"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How to check Lenskart savings at checkout",
+      "lead": "A simple way to compare the final payable amount before placing an order:",
+      "lines": [
+        {
+          "label": "Choose eligible frame/lens combination",
+          "value": "Base cart"
+        },
+        {
+          "label": "Apply any eligible promo code first",
+          "value": "If available"
+        },
+        {
+          "label": "Review lens upgrades and add-ons",
+          "value": "Optional"
+        },
+        {
+          "label": "Check payment offers shown at checkout",
+          "value": "If eligible"
+        }
+      ],
+      "saving": "Confirm the final payable amount and offer terms on the Lenskart checkout page",
+      "note": "Offer eligibility, pricing, and add-on costs vary by product, prescription, and location. Always verify details on the product and checkout pages."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do Lenskart coupon codes and offers work?",
+      "answer": "Check the offer details on the card and the final price on Lenskart at checkout. Some promotions apply only to selected frames, lenses, or categories, and terms can vary by product."
+    },
+    {
+      "question": "Does Lenskart offer home eye tests?",
+      "answer": "In many cities, Lenskart offers home eye tests or in-store eye exams. Availability, fees, and eligibility can vary by pin code, so confirm the option shown during booking or checkout."
+    },
+    {
+      "question": "Can I return or exchange Lenskart eyewear?",
+      "answer": "Lenskart provides return and exchange options on many eyewear orders, but the window and conditions depend on the product type and order details. Check the product page and your order terms before buying."
+    },
+    {
+      "question": "What does coupon code SINGLE cover?",
+      "answer": "Coupon eligibility can change over time. If a code like SINGLE is listed, use it only on eligible products shown in the offer details and confirm the discount in your cart before payment."
+    },
+    {
+      "question": "Which lens upgrades are worth considering?",
+      "answer": "Lens add-ons such as anti-reflective, blue-light, photochromic, or thinner lens options can improve comfort and usability, but suitability depends on your prescription and usage. Review the options on the product page."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Lenskart.com FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/lenskart/client.tsx",
+      "app/stores/lenskart/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "Offers refresh weekly. Tap",
+      "to see the latest deals directly on checkout — commissions disclosed on all outbound links.",
+      "mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+    ]
+  }
+}

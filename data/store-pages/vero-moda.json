@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "slug": "vero-moda",
+  "template": "luxury",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Vero Moda",
+    "apiSlug": "veromoda",
+    "goSlug": "veromoda",
+    "domain": "veromoda.in",
+    "websiteUrl": "https://www.veromoda.in/"
+  },
+  "seo": {
+    "title": "Vero Moda India — European Tailoring & Editorial Fashion Showcase",
+    "description": "Vero Moda India — European tailoring, silk dresses, work-capsules and off-duty denim. Editorial showcase, no coupons, only the official collection.",
+    "canonical": "/stores/vero-moda"
+  },
+  "hero": {
+    "eyebrow": "Vero Moda · The Copenhagen Edit for India",
+    "title": "Vero Moda",
+    "lead": "European tailoring with Indian ease — silk, crepe and the kind of fit that lets a Monday meeting feel like a choice.",
+    "context": [
+      "The Monday-to-Monday edit — silk for dinner, crepe for boardroom, linen-cotton for the seaside getaway. All offical collections, no discount language."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Vero Moda",
+      "href": "/go/veromoda?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "lineup",
+      "eyebrow": "Vero Moda · The Copenhagen Edit for India",
+      "heading": "The edit",
+      "items": [
+        {
+          "title": "The Work Capsule",
+          "copy": "Crepe blazers, satinette blouses and wide-leg trousers in Belgian charcoal, bone and mulberry — Monday-to-Monday settle, India-air-conditioned-friendly.",
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/veromoda?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Evening Wear & Silk Dresses",
+          "copy": "Liquid satin and crepe dresses with architectural draping — the occasion edit that survives the Diwali sangeet and the afterparty.",
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/veromoda?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Summer & Resort",
+          "copy": "Linen-cotton separates in marigold, sand and forest green — breezy, breathable, and hotel-pool-worthy without trying.",
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/veromoda?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Everyday Denim",
+          "copy": "Straight-leg and mom-fit denim in classic mid-wash and deep indigo — the weekend essential that pairs with everything Indian day-markets stock.",
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/veromoda?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Tailoring & Oversized Suiting",
+          "copy": "Oversized single- and double-breasted suiting with peak lapels — the Copenhagen-to-Kolkata silhouette that edits itself to Indian boardrooms.",
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/veromoda?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Fragrance & Beauty Accessories",
+          "copy": "Tinted balms, silk scrunchies and cosmetic pouches — the finishing touches Eurobrand women buy on the way to the checkout.",
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/veromoda?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does Vero Moda India sizing compare to European brands?",
+      "answer": "Vero Moda India sizes follow EU standards; Indian shoppers moving from Lifestyle or Shopper's Stop size columns should consider ordering one size up. Refer to the size chart on each product page."
+    },
+    {
+      "question": "Does Vero Moda India participate in the Durza affiliate program?",
+      "answer": "Durza carries an affiliate relationship; purchasing via the outbound link earns Durza a commission. Prices, returns and exchanges are Vero Moda's — Durza does not discount the catalogue."
+    },
+    {
+      "question": "Are Vero Moda prices inclusive of GST and delivery?",
+      "answer": "Displayed prices are MRP-inclusive of GST. Delivery fees and return charges vary by service area; check the product page for the final cart amount before payment."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "lux-component",
+    "sourceFiles": [
+      "app/stores/vero-moda/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: luxury (high) — Already uses LuxuryStoreClient (editorial fashion)"
+    ],
+    "chrome": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "slug": "myntra",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Myntra",
+    "apiSlug": "myntra",
+    "goSlug": "myntra",
+    "domain": "myntra.com",
+    "websiteUrl": "https://www.myntra.com"
+  },
+  "seo": {
+    "title": "Myntra Coupons & Offers – BFF500 New User Deals",
+    "description": "Live Myntra coupons and sale offers on fashion, footwear and beauty. Save on your first order with BFF500.",
+    "canonical": "/stores/myntra"
+  },
+  "hero": {
+    "title": "Myntra Coupons & Offers",
+    "lead": "Fashion, beauty and home deals — BFF500 new-user code and style finds, refreshed regularly.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Myntra",
+      "href": "/go/myntra?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "tips",
+      "heading": "How to get the most from Myntra",
+      "items": [
+        "New customers: always lead with BFF500 on your first cart — the single biggest saving on the app.",
+        "Myntra Insider tiers reward repeat spend; the ‘style week’-style promos stack with member pricing.",
+        "Myntra is your friend on big brand top-up buys (Levis, US Polo, Roadster) — discounts on MRP are usually 30–50%.",
+        "Beauty and grooming (Mitera/beauty edit) is a legit savings play with Nykaa backing — keep tabs on the Beauty deals feed.",
+        "Use COD only if you must test fit — prepaid usually bags small extra savings or no fees.",
+        "Returns on kidswear are limited — buy kidswear only from sellers you're sure of, and check the return eligibility.",
+        "Shopping guidance only — prices, eligibility and exclusions change; the checkout always wins."
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How people stack savings on Myntra",
+      "lead": "A new user's first Indian fashion haul — with the classic new-user stack:",
+      "lines": [
+        {
+          "label": "Add eligible items to cart",
+          "value": "Build cart"
+        },
+        {
+          "label": "Apply any eligible promo code",
+          "value": "If available"
+        },
+        {
+          "label": "Review shipping and payment offers at checkout",
+          "value": "As shown"
+        }
+      ],
+      "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
+      "note": "Prices, promo eligibility, shipping thresholds, and payment offers vary by product and time. Always verify details at checkout."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is BFF500?",
+      "answer": "Myntra may offer new-customer promo codes from time to time. Check the current code, eligibility, and cart conditions at checkout."
+    },
+    {
+      "question": "Does Myntra offer free delivery?",
+      "answer": "Yes — free delivery on most pin-codes for orders above the app's threshold (it varies). Frequent free-shipping days around festivals too."
+    },
+    {
+      "question": "What's Myntra's return/exchange policy?",
+      "answer": "Generous compared with most — most fashion carries an extended return/exchange window. Eligibility and window length are listed on the PDP — final say stays with the product page."
+    },
+    {
+      "question": "Myntra bank offers — do they stack?",
+      "answer": "Bank 10%-style offers usually replace coupon codes rather than stack with them. Either code or bank deal — the cart shows the best applicable saving."
+    },
+    {
+      "question": "Are cosmetics on Myntra authentic?",
+      "answer": "Beauty sold by Myntra (Nykaa-owned) is sourced directly from brands. ‘Sold by’ shows Myntra Fashion as seller for beauty — a consistent authenticity marker."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Myntra.com FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/myntra/client.tsx",
+      "app/stores/myntra/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "Offers refresh weekly. Tap",
+      "to see the latest deals directly on checkout — commissions disclosed on all outbound links.",
+      "Shown at checkout",
+      "mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+    ]
+  }
+}

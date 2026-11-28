@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "slug": "shop-tupperware",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Tupperware",
+    "apiSlug": "shoptupperware-in-ecommerce-cps-india",
+    "goSlug": "shoptupperware-in-ecommerce-cps-india",
+    "domain": "shoptupperware.in",
+    "websiteUrl": "https://www.shoptupperware.in/"
+  },
+  "seo": {
+    "title": "Shop Tupperware India — Airtight Storage & Kitchen Containers",
+    "description": "Shop Tupperware India — airtight dry storage, lunch boxes, modular kitchen containers. Use-case matcher; buy direct from the official Tupperware India storefront.",
+    "canonical": "/stores/shop-tupperware"
+  },
+  "hero": {
+    "title": "Shop Tupperware — dry storage that actually seals.",
+    "lead": "Airtight containers, stackable lunch systems and modular kitchen storage — food-safe polyethylene that India has borderline-impossible to keep out of kitchens.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Tupperware India",
+      "href": "/go/shoptupperware-in-ecommerce-cps-india?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Warranty",
+      "body": "Lifetime, most dry-storage items"
+    },
+    {
+      "title": "Safety",
+      "body": "BPA-free, food-grade PE"
+    },
+    {
+      "title": "Care",
+      "body": "Hand-wash or top-rack dishwasher safe"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lineup",
+      "eyebrow": "Tupperware range — what to pick",
+      "heading": "The four families at Tupperware India",
+      "items": [
+        {
+          "title": "Airtight Dry Storage",
+          "copy": "Modular stackable containers in 400ml–5L. Best for rice, dal, atta, sugar and every state your Indian pantry needs."
+        },
+        {
+          "title": "Lunch Box & Crates",
+          "copy": "Insulated lunch systems and stackable snacks crates — meal prep approved."
+        },
+        {
+          "title": "Fresh & Green",
+          "copy": "Containers with water reservoirs for herbs — keeps coriander and mint fresh for a week."
+        },
+        {
+          "title": "Spice & Small Jars",
+          "copy": "Spice click-top series with measure marks — the South Indian pantry upgrade."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Shop Tupperware India",
+        "href": "/go/shoptupperware-in-ecommerce-cps-india?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the advantage of Tupperware over generic plastic containers?",
+      "answer": "Tupperware uses food-safe, BPA-free polyethylene — machined seals that stay airtight for years. Generic containers leak and cloud; Tupperware holds up through thousands of wash cycles."
+    },
+    {
+      "question": "Does Tupperware India offer a lifetime warranty like the US one?",
+      "answer": "Yes — Tupperware India offers a lifetime warranty on most storage products, covering material and workmanship defects. Damage from misuse (microwave overheating, dishwasher heat) is not covered."
+    },
+    {
+      "question": "Are Tupperware India products modular for stacking?",
+      "answer": "Yes — Tupperware was designed to nest and stack. Their dry-storage range, lunch box range and modular kitchen range are all engineered to occupy minimum shelf volume."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Shop Tupperware FAQs",
+  "legacy": {
+    "family": "hero-only",
+    "sourceFiles": [
+      "app/stores/shop-tupperware/client.tsx",
+      "app/stores/shop-tupperware/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + short lineup/CTA: CTA and content only"
+    ],
+    "chrome": []
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "slug": "r-for-rabbit",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "R for Rabbit",
+    "apiSlug": "rforrabbit-com-ecommerce-cps-india",
+    "goSlug": "rforrabbit-com-ecommerce-cps-india",
+    "domain": "rforrabbit.com",
+    "websiteUrl": "https://rforrabbit.com/"
+  },
+  "seo": {
+    "title": "R for Rabbit — Baby Strollers, Car Seats & High Back Chairs (India)",
+    "description": "R for Rabbit India: baby strollers, ISOFIX car seats, high chairs and cribs. Safety-matcher; buy direct from the official R for Rabbit storefront.",
+    "canonical": "/stores/r-for-rabbit"
+  },
+  "hero": {
+    "title": "R for Rabbit — baby gear, safety-certified.",
+    "lead": "Strollers, ISOFIX car seats, high chairs and cribs — engineered and weight-tested for Indian roads, backed by R for Rabbit service across 27 000+ PIN codes.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop R for Rabbit",
+      "href": "/go/rforrabbit-com-ecommerce-cps-india?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Safety",
+      "body": "ECE R44 / i-Size certified"
+    },
+    {
+      "title": "Delivery",
+      "body": "Pan-India, free shipping"
+    },
+    {
+      "title": "Support",
+      "body": "Hindi + English chat"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lineup",
+      "eyebrow": "R for Rabbit matcher",
+      "heading": "Which R for Rabbit product fits your life stage?",
+      "items": [
+        {
+          "title": "Car Seats",
+          "copy": "0-13 kg carriers, 9-18 kg toddler seats, 15-36 kg booster seats — ISOFIX standard"
+        },
+        {
+          "title": "Strollers",
+          "copy": "Lightweight travel strollers to all-terrain parent-facing travel systems"
+        },
+        {
+          "title": "Cribs & High Chairs",
+          "copy": "Convertible cribs that grow with your child — crib → toddler bed — all in one frame"
+        },
+        {
+          "title": "Feeding",
+          "copy": "High chairs with tray adjusters, bibs, and mealtime kits approved by Indian parents"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Shop R for Rabbit",
+        "href": "/go/rforrabbit-com-ecommerce-cps-india?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is R for Rabbit safe and tested for Indian roads?",
+      "answer": "Yes — R for Rabbit products undergo Indian road-safety and load testing at certified labs. Their car seats meet European ECE R44/04 and i-Size standards; strollers pass drop and weight tests for Indian use."
+    },
+    {
+      "question": "How do I pick the right booster seat age range?",
+      "answer": "R for Rabbit categorises by weight (not age only): infant carriers 0-13 kg, toddler seats 9-18 kg, booster+ seats 15-36 kg. Once your child outgrows the booster harness, they can use the car's own seatbelt with a booster cushion."
+    },
+    {
+      "question": "Does R for Rabbit ship pan-India including tier-II and tier-III?",
+      "answer": "Yes — free shipping across 27 000+ PIN codes. Assembly help, installation videos and online customer support are available in Hindi, English and select state languages."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "R for Rabbit FAQs",
+  "legacy": {
+    "family": "hero-only",
+    "sourceFiles": [
+      "app/stores/r-for-rabbit/client.tsx",
+      "app/stores/r-for-rabbit/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + short lineup/CTA: CTA and content only"
+    ],
+    "chrome": []
+  }
+}

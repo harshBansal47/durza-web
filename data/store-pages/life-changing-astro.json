@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "slug": "life-changing-astro",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Life Changing Astro",
+    "apiSlug": "life-changing-astro",
+    "goSlug": "life-changing-astro",
+    "domain": "lifechangingastro.com",
+    "websiteUrl": "https://lifechangingastro.com/"
+  },
+  "seo": {
+    "title": "Life Changing Astro Guide — Vedic Kundli & Consultations",
+    "description": "Explore Life Changing Astro's personalized Vedic Kundli reports, vastu guidance, and lab-certified rudraksha & gemstones. Check booking FAQs on Durza.",
+    "canonical": "/stores/life-changing-astro"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Life Changing Astro — Personalized Vedic Kundli, Vastu & Gem Guidance",
+    "lead": "Book one-on-one Vedic astrology consultations, detailed birth-chart reports, and lab-certified rudraksha or gemstones with transparent service details.",
+    "context": [
+      "Accurate Vedic Kundli calculations depend on exact birth date, time (to the minute), and birthplace coordinates—confirming your birth time first ensures accurate Lagna and Dasha charts."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/life-changing-astro?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Consultation Matcher",
+      "heading": "Choose your guidance focus",
+      "intro": "Select a tab to find the right consultation or certified item. Every CTA opens the official store via a tracked link.",
+      "chip": "Exact Birth-Time Kundli · Lab-Certified Gems",
+      "options": [
+        {
+          "id": "career",
+          "label": "Career, Business & Finance",
+          "name": "1-on-1 Career & Dasha Period Consultation",
+          "detail": "Focused birth-chart session for job transitions, partnerships, and timing decisions.",
+          "cta": {
+            "label": "Book Career Consultation",
+            "href": "/go/life-changing-astro?src=matcher-career",
+            "via": "go",
+            "src": "matcher-career"
+          }
+        },
+        {
+          "id": "marriage",
+          "label": "Marriage & Kundli Matching",
+          "name": "Ashtakoota Compatibility & Relationship Analysis",
+          "detail": "Detailed partner chart comparison with clear remedies and guidance.",
+          "cta": {
+            "label": "Book Kundli Matching",
+            "href": "/go/life-changing-astro?src=matcher-marriage",
+            "via": "go",
+            "src": "matcher-marriage"
+          }
+        },
+        {
+          "id": "vastu",
+          "label": "Home & Office Vastu",
+          "name": "Floor-Plan Vastu Review & Practical Adjustments",
+          "detail": "Non-demolition directional guidance for workspaces and residences.",
+          "cta": {
+            "label": "Book Vastu Review",
+            "href": "/go/life-changing-astro?src=matcher-vastu",
+            "via": "go",
+            "src": "matcher-vastu"
+          }
+        },
+        {
+          "id": "gems",
+          "label": "Lab-Certified Rudraksha & Gems",
+          "name": "Authenticated Rudraksha Beads & Natural Gemstones",
+          "detail": "Accompanied by gemological lab certificates on eligible items.",
+          "cta": {
+            "label": "Shop Certified Gems",
+            "href": "/go/life-changing-astro?src=matcher-gems",
+            "via": "go",
+            "src": "matcher-gems"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What details do I need before booking a Kundli consultation?",
+      "answer": "Keep your exact date of birth, accurate time of birth, and city/town of birth ready so your Lagna (ascendant) and planetary Dasha periods are calculated accurately."
+    },
+    {
+      "question": "Do gemstones and rudraksha items include certification?",
+      "answer": "Check individual product listings on the official store for gemological lab certification details and return/exchange policies before ordering."
+    }
+  ],
+  "links": [
+    {
+      "label": "Other category",
+      "href": "/categories/other"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "KundliIcon",
+    "iconShapes": [
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "14",
+          "y": "14",
+          "width": "36",
+          "height": "36",
+          "transform": "rotate(45 32 32)"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M32 14v36M14 32h36M20 20l24 24M44 20L20 44"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "32",
+          "cy": "32",
+          "r": "5"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Life Changing Astro FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/life-changing-astro/client.tsx",
+      "app/stores/life-changing-astro/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related categories",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse consultations and certified items and check live booking, certification, and terms directly on the official store.",
+    "cta": {
+      "label": "Explore Life Changing Astro",
+      "href": "/go/life-changing-astro?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

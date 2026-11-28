@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "slug": "firstcry",
+  "template": "guide",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "FirstCry",
+    "apiSlug": "firstcry",
+    "goSlug": "firstcry",
+    "domain": "firstcry.com",
+    "websiteUrl": "https://www.firstcry.com/"
+  },
+  "seo": {
+    "title": "FirstCry Official Store Guide — Diapers, Baby Gear, Fashion & Nursery Essentials",
+    "description": "Shop FirstCry for diapers, wipes, strollers, car seats, feeding essentials, and kids' fashion. Use Durza's tools and tracked links to check live offers on the official store.",
+    "canonical": "/stores/firstcry"
+  },
+  "hero": {
+    "title": "Diapers, Baby Gear & Nursery Essentials",
+    "lead": "Shop taped and pant-style diapers, 99% water wipes, strollers, ISOFIX car seats, cotton kidswear, feeding essentials, and developmental toys — then use Durza’s tools to plan smarter monthly restocks.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop FirstCry",
+      "href": "/go/firstcry?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "lineup",
+      "items": [
+        {
+          "title": "Pant-Style & Taped Diapers, Water Wipes & Rash Creams",
+          "copy": "Avoid bulk-buying newborn/small sizes too early. Start with smaller packs, then switch to jumbo monthly boxes once your baby settles into a size.",
+          "image": {
+            "src": "/stores/firstcry/hero-nursery.webp",
+            "alt": "Soft nursery essentials for baby diapering and care"
+          },
+          "cta": {
+            "label": "Shop Diapers & Wipes",
+            "href": "/go/firstcry?src=matcher-diapers-wipes",
+            "via": "go",
+            "src": "matcher-diapers-wipes"
+          },
+          "meta": {
+            "id": "diapers",
+            "label": "Diapers & Wipes",
+            "points": "Taped diapers for early weeks and easy changes around the umbilical stump · Pant-style diapers for active babies who roll and kick · 99% pure water wipes and zinc-oxide rash care essentials"
+          }
+        },
+        {
+          "title": "Cabin-Fold Strollers, ISOFIX Car Seats & Nursery Gear",
+          "copy": "Compare safety harnesses, fold style, and travel convenience for your routine — from quick errands to longer family trips.",
+          "image": {
+            "src": "/stores/firstcry/strollers-gear.webp",
+            "alt": "Modern foldable baby stroller for travel and everyday outings"
+          },
+          "cta": {
+            "label": "Shop Baby Gear",
+            "href": "/go/firstcry?src=matcher-baby-gear",
+            "via": "go",
+            "src": "matcher-baby-gear"
+          },
+          "meta": {
+            "id": "gear",
+            "label": "Strollers & Car Seats",
+            "points": "Reversible and cabin-fold stroller options · ISOFIX-compatible car seat choices (check model specs) · PIN-code delivery and availability shown on FirstCry"
+          }
+        },
+        {
+          "title": "Tagless Cotton Onesies, Jabas, Sets & Everyday Kidswear",
+          "copy": "Soft, breathable everyday outfits for newborns to growing kids — easy-on styles for quick changes and all-day comfort.",
+          "image": {
+            "src": "/stores/firstcry/kids-fashion.webp",
+            "alt": "Soft cotton baby and toddler clothing"
+          },
+          "cta": {
+            "label": "Shop Kids' Fashion",
+            "href": "/go/firstcry?src=matcher-kids-apparel",
+            "via": "go",
+            "src": "matcher-kids-apparel"
+          },
+          "meta": {
+            "id": "apparel",
+            "label": "Kids' Cotton Fashion",
+            "points": "Tagless 100% combed-cotton onesies and front-open jablas · Everyday sets for newborns through toddler/kids sizes · Compare size charts and fabric details on product pages"
+          }
+        },
+        {
+          "title": "BPA-Free Bottles, Steam Sterilizers & Maternity Essentials",
+          "copy": "Build a practical feeding and care setup with bottles, sterilizing gear, and parent essentials in one place.",
+          "image": {
+            "src": "/stores/firstcry/feeding-maternity.webp",
+            "alt": "Baby feeding bottles and nursery care essentials"
+          },
+          "cta": {
+            "label": "Shop Feeding & Maternity",
+            "href": "/go/firstcry?src=matcher-feeding-maternity",
+            "via": "go",
+            "src": "matcher-feeding-maternity"
+          },
+          "meta": {
+            "id": "feeding",
+            "label": "Feeding & Sterilizers",
+            "points": "BPA-free anti-colic feeding bottle options · Electric steam sterilizers and nursing essentials · Useful for hospital-bag prep and monthly restocks"
+          }
+        },
+        {
+          "title": "Wooden Montessori Toys, Stacking Sets & Early Learning Play",
+          "copy": "Pick age-appropriate play essentials that support motor skills, curiosity, and screen-free time as your child grows.",
+          "image": {
+            "src": "/stores/firstcry/developmental-toys.webp",
+            "alt": "Wooden developmental toys and stacking blocks for toddlers"
+          },
+          "cta": {
+            "label": "Shop Toys & Learning",
+            "href": "/go/firstcry?src=matcher-developmental-toys",
+            "via": "go",
+            "src": "matcher-developmental-toys"
+          },
+          "meta": {
+            "id": "toys",
+            "label": "Developmental Toys",
+            "points": "Wooden stacking, sorting, and early learning toys · Age-wise options for infants, toddlers, and kids · Check material/safety details on each product listing"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "items": [
+        {
+          "title": "Nursery restocks"
+        },
+        {
+          "title": "Trusted baby gear picks"
+        },
+        {
+          "title": "Club & diaper tools"
+        },
+        {
+          "title": "Live feed offers"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "FirstCry Official Store Guide",
+        "for Every Stage",
+        "Smart shopping tip",
+        "Buy smaller diaper packs in the first weeks, then switch to jumbo monthly boxes once size stabilizes."
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Explore Categories",
+          "href": "#categories"
+        }
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Practical Buying Guide",
+      "heading": "Shop by stage, not just by cart size",
+      "items": [
+        "Compare per-piece diaper costs before bulk restocks",
+        "Check size charts, materials, and safety specs on product pages",
+        "Apply eligible promo/payment offers at checkout on FirstCry"
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Shopping for a baby or growing toddler usually starts with a simple mistake: buying massive bulk packs of newborn or small diapers before realizing how fast babies outgrow them in the first weeks. Start with smaller packs early on, then move to jumbo monthly boxes once your baby settles into Medium or Large.",
+        "On FirstCry, you can compare taped diapers (easy for early weeks and gentle around a healing umbilical stump) with pant-style diapers that slip on quickly once babies become more active. Beyond diapers, you’ll find wipes, rash care, cotton clothing, feeding bottles, sterilizers, strollers, ISOFIX car seats, and more in one place."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Essentials for babies, toddlers & parents",
+      "paragraphs": [
+        "Explore key FirstCry categories with practical buying context. Every CTA opens the official FirstCry store via a tracked link."
+      ]
+    },
+    {
+      "type": "lineup",
+      "eyebrow": "Durza Tools for Parents",
+      "heading": "Plan restocks before you check out",
+      "items": [
+        {
+          "title": "FirstCry Club Calculator",
+          "copy": "Estimate whether FirstCry Club pricing and perks make sense for your monthly baby essentials spend."
+        },
+        {
+          "title": "Diaper Cost Tracker",
+          "copy": "Compare per-piece diaper costs across pack sizes and plan smarter bulk restocks as your baby grows."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Before locking in a monthly restock or FirstCry Club membership, run your numbers with Durza’s tools and then check live pricing, availability, and cart offers on the official store."
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Interactive Tool FirstCry Club Calculator Estimate whether FirstCry Club pricing and perks make sense for your monthly baby essentials spend. Open calculator",
+          "href": "/stores/firstcry/club-calculator"
+        },
+        {
+          "label": "Interactive Tool Diaper Cost Tracker Compare per-piece diaper costs across pack sizes and plan smarter bulk restocks as your baby grows. Open tracker",
+          "href": "/stores/firstcry/diaper-cost-tracker"
+        }
+      ]
+    },
+    {
+      "type": "linkList",
+      "heading": "Related guides & categories",
+      "items": [
+        {
+          "label": "Gritzo store guide",
+          "href": "/stores/gritzo"
+        },
+        {
+          "label": "Baby & Kids category",
+          "href": "/categories/baby-kids"
+        },
+        {
+          "label": "FirstCry parenting deals guide",
+          "href": "/guides/firstcry-parenting-deals-and-firstcry-club-guide"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Live offers from our feed",
+      "paragraphs": [
+        "Offers below are synced from our affiliate/feed sources when available. Always confirm final pricing, eligibility, PIN-code availability, and terms on firstcry.com before checkout."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Ready to stock up for your little one?",
+      "paragraphs": [
+        "Browse diapers, gear, fashion, feeding essentials, and toys on FirstCry’s official store. Check live prices, delivery, and checkout offers before placing your order."
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Visit Official FirstCry Store",
+          "href": "storeGoHref(\"firstcry\", \"store-page-bottom\")"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is FirstCry Club membership worth it for parents?",
+      "answer": "If you order diapers, wipes, bath essentials, and growing kids' clothes every month, FirstCry Club can unlock member pricing and perks. Use Durza's FirstCry Club Calculator with your actual monthly spend to see if it pays back for your household."
+    },
+    {
+      "question": "How do I avoid buying the wrong diaper size in bulk?",
+      "answer": "Babies often outgrow newborn and small sizes quickly in the first weeks. Start with smaller packs early on, then switch to larger monthly boxes once your baby settles into a size. Durza's Diaper Cost Tracker can help compare per-piece costs."
+    },
+    {
+      "question": "What should I check before placing a FirstCry order?",
+      "answer": "Confirm the product variant/size, delivery timeline for your PIN code, return/exchange terms, and any promo or payment offers at checkout on firstcry.com. Prices and eligibility can change by cart and time."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "FirstCry FAQs",
+  "legacy": {
+    "family": "bespoke-firstcry",
+    "sourceFiles": [
+      "app/stores/firstcry/client.tsx",
+      "app/stores/firstcry/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+    ],
+    "chrome": [
+      "Shop FirstCry Official Store",
+      "Shop official FirstCry store",
+      "mt-0.5 h-4 w-4 shrink-0 text-pink-700",
+      "group rounded-2xl border border-pink-100 bg-pink-50/40 p-5 transition hover:-translate-y-0.5 hover:border-pink-200 hover:shadow-[var(--shadow-raised)]"
+    ]
+  }
+}

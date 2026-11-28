@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "slug": "palmonas",
+  "template": "luxury",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Palmonas",
+    "apiSlug": "palmonas",
+    "goSlug": "palmonas",
+    "domain": "palmonas.com",
+    "websiteUrl": "https://www.palmonas.com/"
+  },
+  "seo": {
+    "title": "Palmonas — The 18K Demi-Fine & Waterproof Gold Edit | Durza",
+    "description": "Anti-tarnish 18k gold-vermeil chains, lab-grown diamond solitaires, and stackable cuffs crafted for Indian humidity—luxury that stays on from gym to dinner.",
+    "canonical": "/stores/palmonas"
+  },
+  "hero": {
+    "eyebrow": "Palmonas · 18K Demi-Fine Jewellery",
+    "title": "Palmonas — The 18K Demi-Fine & Waterproof Gold Edit",
+    "lead": "Anti-tarnish 18k gold-vermeil chains, lab-grown diamond solitaires, and stackable cuffs crafted for Indian humidity—luxury that stays on from gym to dinner.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Explore Official Palmonas Boutique",
+      "href": "/go/palmonas?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Waterproof & Sweat-Proof",
+      "body": "18k gold PVD/vermeil finish engineered for Indian monsoon & daily showers"
+    },
+    {
+      "title": "Layering & Stack Combos",
+      "body": "Official site multi-piece tiers & curated gift boxes save up to 25% on sets"
+    },
+    {
+      "title": "Lifetime Plating Warranty",
+      "body": "Direct authenticity & official warranty coverage only via palmonas.com"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lineup",
+      "eyebrow": "Palmonas · 18K Demi-Fine Jewellery",
+      "heading": "The edit",
+      "items": [
+        {
+          "title": "Everyday 18k Gold-Plated Chains",
+          "badge": "Waterproof PVD",
+          "copy": "Anti-tarnish 18k gold-vermeil Singapore, paperclip and snake chains — waterproof, sweat-proof layers that stay luminous from gym sessions to dinner plans.",
+          "image": {
+            "src": "/guides/bath-body-works-foaming-hand-soaps-and-pocketbac-sanitisers.webp",
+            "alt": "Everyday 18k gold-plated chain necklaces"
+          },
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Lab-Grown Diamond Accents",
+          "badge": "925 Silver + Lab Diamond",
+          "copy": "Brilliant lab-grown diamond solitaires set in 925 silver and gold vermeil — refined sparkle and everyday elegance without the heirloom markup.",
+          "image": {
+            "src": "/guides/bath-body-works-gentle-foaming-body-wash.webp",
+            "alt": "Lab-grown diamond ring and fine jewelry accent"
+          },
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Stackable Bracelets & Bangles",
+          "badge": "Stacking Staple",
+          "copy": "Sculptural cuffs, paperclip and herringbone bracelets in anti-tarnish gold finishes — designed to stack effortlessly for a polished wrist story.",
+          "image": {
+            "src": "/guides/bath-body-works-home-and-dorm-gift-set.webp",
+            "alt": "Stackable gold bracelets and bangles"
+          },
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Daily-Wear Studs & Hoops",
+          "badge": "Boardroom Minimal",
+          "copy": "Understated studs and huggie hoops with a clean, modern profile — lightweight, waterproof demi-fine essentials for all-day Indian wear.",
+          "image": {
+            "src": "/guides/everyday-18k-gold-plated-chain-necklaces.webp",
+            "alt": "Minimal daily-wear gold stud earrings and hoops"
+          },
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Charm & Pendant Edits",
+          "badge": "Signature Charm",
+          "copy": "Meaningful charms and pendant drops in warm gold tones — layer over chains for a personal, modern neck-mess that moves from desk to dinner.",
+          "image": {
+            "src": "/guides/lab-grown-diamond-ring-and-fine-jewelry-accent.webp",
+            "alt": "Gold charm and pendant necklace edit"
+          },
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "title": "Couples & Gift Sets",
+          "badge": "Luxury Gift Box",
+          "copy": "Curated gift-ready sets and couple edits with premium presentation — thoughtful, demi-fine keepsakes for anniversaries, milestones and celebrations.",
+          "image": {
+            "src": "/guides/stackable-gold-bracelets-and-bangles.webp",
+            "alt": "Curated jewelry gift box set"
+          },
+          "cta": {
+            "label": "Explore on official store",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        }
+      ]
+    },
+    {
+      "type": "matcher",
+      "eyebrow": "Curate Your Gold Stack",
+      "heading": "Choose a mood, build your stack",
+      "options": [
+        {
+          "id": "office",
+          "label": "Everyday Office Minimal",
+          "detail": "Keep it refined: pair boardroom-minimal studs with a slim 18k chain and a single stacking cuff for polished, all-day ease.",
+          "bullets": [
+            "Daily-Wear Studs & Hoops",
+            "Everyday 18k Gold-Plated Chains",
+            "Stackable Bracelets & Bangles"
+          ],
+          "cta": {
+            "label": "Shop this stack on Palmonas",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "id": "gym",
+          "label": "Waterproof Gym-to-Dinner",
+          "detail": "Choose sweat-proof staples: a waterproof PVD chain with lightweight studs that stay luminous from workouts to evening plans.",
+          "bullets": [
+            "Everyday 18k Gold-Plated Chains",
+            "Daily-Wear Studs & Hoops",
+            "Stackable Bracelets & Bangles"
+          ],
+          "cta": {
+            "label": "Shop this stack on Palmonas",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "id": "layered",
+          "label": "Layered Neck-Mess Stack",
+          "detail": "Pair a 16-inch Singapore chain with an 18-inch signature pendant for effortless collarbone framing and a modern layered stack.",
+          "bullets": [
+            "Everyday 18k Gold-Plated Chains",
+            "Charm & Pendant Edits",
+            "Stackable Bracelets & Bangles"
+          ],
+          "cta": {
+            "label": "Shop this stack on Palmonas",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        },
+        {
+          "id": "gift",
+          "label": "Anniversary & Gift Box",
+          "detail": "Make it memorable: choose a curated gift box or couple set and add a lab-grown diamond accent for a timeless, celebration-ready surprise.",
+          "bullets": [
+            "Couples & Gift Sets",
+            "Lab-Grown Diamond Accents",
+            "Charm & Pendant Edits"
+          ],
+          "cta": {
+            "label": "Shop this stack on Palmonas",
+            "href": "/go/palmonas?src=luxury",
+            "via": "go",
+            "src": "luxury"
+          }
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "eyebrow": "The 18K Demi-Fine Edit",
+      "heading": "Waterproof gold, designed to stack",
+      "cta": {
+        "label": "Acquire on Official Store",
+        "href": "/go/palmonas?src=stack-curator",
+        "via": "go",
+        "src": "stack-curator"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does demi-fine jewellery compare with fine gold pieces?",
+      "answer": "Palmonas collections use 18k gold plating on brass or sterling silver with lab-grown diamonds — engineered for everyday wear at a fraction of fine gold prices. Not an heirloom (lifetime warranty), but far beyond costume level."
+    },
+    {
+      "question": "Will Palmonas jewellery tarnish in India's climate?",
+      "answer": "18k gold plating resists tarnish better than 9k or fashion plating. Avoid contact with perfume, chlorinated water (pools) and harsh detergents; Palmonas themselves recommend wiping with a dry microfibre after wear."
+    },
+    {
+      "question": "Is the lab-grown diamond documentation included?",
+      "answer": "Lab-grown diamonds ship with their grading report; check product pages for the specific certificate format on each listing. Skilfully set, the stones are visually indistinguishable from mined stones."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Palmonas FAQs",
+  "legacy": {
+    "family": "lux-bespoke",
+    "sourceFiles": [
+      "app/stores/palmonas/PalmonasLuxuryPage.tsx",
+      "app/stores/palmonas/page.tsx"
+    ],
+    "unmapped": [
+      "Explore Official Palmonas Boutique →",
+      "Acquire on Official Store →",
+      "Palmonas Official India Store"
+    ],
+    "notes": [
+      "Mood `matches` indexes were resolved to collection names (shown as bullets).",
+      "template: luxury (high) — Named by you; 18K demi-fine jewellery; already has a bespoke luxury page"
+    ],
+    "chrome": [
+      "Shop 18K Edit →",
+      "nofollow sponsored noopener noreferrer",
+      "mt-0.5 h-5 w-5 shrink-0 text-[#C8A252]"
+    ]
+  },
+  "mobileCta": {
+    "label": "Shop 18K Edit",
+    "href": "/go/palmonas?src=mobile-sticky",
+    "via": "go",
+    "src": "mobile-sticky"
+  }
+}

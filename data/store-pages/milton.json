@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "slug": "milton",
+  "template": "guide",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Milton",
+    "apiSlug": "milton",
+    "goSlug": "milton",
+    "domain": "milton.in",
+    "websiteUrl": "https://www.milton.in/"
+  },
+  "seo": {
+    "title": "Milton Official Store Guide — Thermosteel Flasks, Electric Tiffins & Copper Bottles",
+    "description": "Explore Milton Thermosteel flasks, electric lunch boxes, copper bottles, and casseroles. Get practical buying tips and shop via tracked links on the official Milton store.",
+    "canonical": "/stores/milton"
+  },
+  "hero": {
+    "title": "Thermosteel, Electric Tiffins & Everyday Kitchenware",
+    "lead": "From 24-hour vacuum flasks and desk-friendly electric lunch boxes to pure copper bottles and casseroles — explore Milton essentials with practical usage tips and tracked links to the official store.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Milton",
+      "href": "/go/milton?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "lineup",
+      "items": [
+        {
+          "title": "Heat-retention tips"
+        },
+        {
+          "title": "Tiffins & casseroles"
+        },
+        {
+          "title": "Copper care guidance"
+        },
+        {
+          "title": "Official store links"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Milton Official Store Guide",
+        "Built for Daily India",
+        "Pre-condition a Thermosteel flask with hot (or cold) water for a few minutes before filling to reduce initial temperature drop."
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Explore Collections",
+          "href": "#featured"
+        }
+      ]
+    },
+    {
+      "type": "tips",
+      "eyebrow": "Practical Buying Guide",
+      "heading": "Buy for the routine, not just the product name",
+      "items": [
+        "Pre-condition flasks before filling for better retention",
+        "Use copper bottles only for plain room-temperature/cool water",
+        "Verify warranty, capacity, and live checkout offers on milton.in"
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Most people blame an insulated bottle when a drink turns lukewarm early, but pre-conditioning often makes the difference. Milton’s range covers daily routines across India — from 24-hour Thermosteel flasks for commuters and families to Futuron electric lunch boxes for desk-side warming, copper bottles for plain water routines, and casseroles/glassware for meal prep and serving."
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "Milton essentials by use case",
+      "intro": "Curated categories with practical guidance. Every CTA opens Milton via a tracked affiliate link.",
+      "items": [
+        {
+          "title": "24H Vacuum Thermosteel Flasks",
+          "copy": "Double-wall 304-grade stainless steel flasks in practical capacities for daily commutes, office desks, and family use. Pre-condition before filling for better temperature retention.",
+          "image": {
+            "src": "/stores/milton/thermosteel-flasks.webp",
+            "alt": "Brushed steel Milton Thermosteel vacuum flask"
+          },
+          "cta": {
+            "label": "Shop Thermosteel Flasks",
+            "href": "https://www.milton.in/collections/thermosteel-flasks",
+            "via": "vcommission",
+            "brand": "milton",
+            "sub": "featured-thermosteel"
+          },
+          "meta": {
+            "id": "thermosteel",
+            "points": "Pre-heat or pre-cool for a few minutes before filling · Available in multiple capacities (commuter to family sizes) · Check lid/gasket and replacement part availability on product pages"
+          }
+        },
+        {
+          "title": "Electric & Insulated Lunch Boxes",
+          "copy": "Electric tiffins can warm meals at your desk without waiting for a microwave (model-dependent). Insulated options help keep home-cooked food ready to eat on the go.",
+          "image": {
+            "src": "/stores/milton/electric-tiffins.webp",
+            "alt": "Home-cooked meal in a lunch box setup"
+          },
+          "cta": {
+            "label": "Shop Electric Tiffins",
+            "href": "https://www.milton.in/collections/electric-lunch-boxes",
+            "via": "vcommission",
+            "brand": "milton",
+            "sub": "featured-tiffin"
+          },
+          "meta": {
+            "id": "tiffin",
+            "points": "Electric models designed for desk-side warming (check wattage/time) · Leak-resistant container setups vary by model · Review safety, capacity, and warranty details before buying"
+          }
+        },
+        {
+          "title": "99.9% Pure Copper Bottles",
+          "copy": "Copper bottles are intended for plain, room-temperature or cool water as per product guidance. Avoid hot or acidic liquids unless explicitly allowed by the product instructions.",
+          "image": {
+            "src": "/stores/milton/copper-bottles.webp",
+            "alt": "Copper water bottle for room-temperature hydration"
+          },
+          "cta": {
+            "label": "Shop Copper Bottles",
+            "href": "https://www.milton.in/collections/copper-bottles",
+            "via": "vcommission",
+            "brand": "milton",
+            "sub": "featured-copper"
+          },
+          "meta": {
+            "id": "copper",
+            "points": "Use for plain water only (room-temperature/cool) · Avoid hot tea, lemon water, or buttermilk in copper · Follow Milton’s cleaning and care instructions"
+          }
+        },
+        {
+          "title": "Casseroles & Borosilicate Glassware",
+          "copy": "Insulated casseroles and glass storage options help with family dining, meal prep, and organized storage. Check microwave/fridge compatibility per product listing.",
+          "image": {
+            "src": "/stores/milton/casseroles-glassware.webp",
+            "alt": "Glass food storage containers and casseroles on kitchen counter"
+          },
+          "cta": {
+            "label": "Shop Casseroles & Storage",
+            "href": "https://www.milton.in/collections/casseroles",
+            "via": "vcommission",
+            "brand": "milton",
+            "sub": "featured-casseroles"
+          },
+          "meta": {
+            "id": "casserole",
+            "points": "Double-wall insulated casseroles for serving and storage · Borosilicate glass containers for organized meal prep (model-dependent) · Confirm usage compatibility and care instructions on Milton"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "Find the right Milton pick",
+      "intro": "Check live price, capacity, and offers on the official Milton page.",
+      "items": [
+        {
+          "title": "Need hot tea/coffee for hours?",
+          "copy": "A double-walled vacuum flask can help keep beverages hot for longer. Pre-heating the flask may improve performance.",
+          "cta": {
+            "label": "View on official store",
+            "href": "https://www.milton.in/collections/thermosteel-flasks",
+            "via": "vcommission",
+            "brand": "milton",
+            "sub": "need_hot"
+          },
+          "meta": {
+            "id": "hot",
+            "result": "Vacuum Thermosteel flask"
+          }
+        },
+        {
+          "title": "Need a hot office lunch?",
+          "copy": "Electric tiffins can warm meals at your desk. Review heating time, capacity, and safety features on the product page.",
+          "cta": {
+            "label": "View on official store",
+            "href": "https://www.milton.in/collections/electric-lunch-boxes",
+            "via": "vcommission",
+            "brand": "milton",
+            "sub": "need_lunch"
+          },
+          "meta": {
+            "id": "lunch",
+            "result": "Electric lunch box"
+          }
+        },
+        {
+          "title": "Looking for a copper bottle?",
+          "copy": "Store room-temperature or cool water as per product guidance. Avoid hot or acidic liquids unless explicitly allowed.",
+          "cta": {
+            "label": "View on official store",
+            "href": "https://www.milton.in/collections/copper-bottles",
+            "via": "vcommission",
+            "brand": "milton",
+            "sub": "need_copper"
+          },
+          "meta": {
+            "id": "copper",
+            "result": "Copper bottle"
+          }
+        }
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Shop on Milton",
+          "href": "link(need.url, need.sub)"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Live offers & deals",
+      "paragraphs": [
+        "Offers below come from our feed when available. Promo eligibility, shipping thresholds, and payment discounts vary — always verify the final amount at checkout on milton.in."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Explore the official Milton range",
+      "paragraphs": [
+        "No feed offers are listed right now. Browse live collections, pricing, and checkout offers directly on Milton."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "How savings usually stack on Milton",
+      "paragraphs": [
+        "Build your cart, apply any eligible promo code (if available), then review shipping/payment offers shown at checkout. Final payable amount, eligibility, and offer terms vary by product and time — confirm on the official checkout page."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Ready to upgrade your daily essentials?",
+      "paragraphs": [
+        "Browse Thermosteel flasks, electric tiffins, copper bottles, casseroles, and more on Milton’s official store."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I get better heat retention from a Milton Thermosteel flask?",
+      "answer": "Pre-condition the flask before use: fill it with hot water for a few minutes before pouring in hot beverages (or cold water for cold drinks). This reduces initial thermal loss and helps maintain temperature longer."
+    },
+    {
+      "question": "Can I store hot liquids in a pure copper bottle?",
+      "answer": "No. Use pure copper bottles for plain, room-temperature or cool water as per product guidance. Avoid hot liquids, lemon water, or acidic drinks unless the product instructions explicitly allow them."
+    },
+    {
+      "question": "What does Milton's manufacturer warranty typically cover?",
+      "answer": "Milton products commonly include warranty coverage for specific issues such as vacuum insulation performance or heating elements (for applicable products like electric tiffins), subject to product terms. Check the product page/invoice and Milton's warranty terms for exact coverage and registration steps."
+    },
+    {
+      "question": "Are promo codes and offers always available on Milton?",
+      "answer": "Offers, promo eligibility, shipping thresholds, and payment discounts can vary by product and time. Always verify the final payable amount and applicable offers on milton.in at checkout."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger",
+    "heading": "Daily Carry & Insulation Matcher"
+  },
+  "design": {},
+  "faqEyebrow": "Milton FAQs",
+  "legacy": {
+    "family": "bespoke-milton",
+    "sourceFiles": [
+      "app/stores/milton/client.tsx",
+      "app/stores/milton/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+    ],
+    "chrome": [
+      "Shop Milton Official Store",
+      "Visit Official Milton Store",
+      "mt-0.5 h-4 w-4 shrink-0 text-orange-600"
+    ]
+  }
+}

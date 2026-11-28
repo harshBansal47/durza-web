@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "slug": "tatacliq-com-ecommerce-cps-india",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Tata CLiQ",
+    "apiSlug": "tatacliq-com-ecommerce-cps-india",
+    "goSlug": "tatacliq-com-ecommerce-cps-india",
+    "domain": "tatacliq.com",
+    "websiteUrl": "https://www.tatacliq.com"
+  },
+  "seo": {
+    "title": "Tata CLiQ Coupons & Offers – Bank & Neu App Deals",
+    "description": "Live Tata CLiQ codes and bank/UPI partner offers on electronics, fashion and luxury — refreshed regularly.",
+    "canonical": "/stores/tatacliq-com-ecommerce-cps-india"
+  },
+  "hero": {
+    "title": "Tata CLiQ Coupons & Offers",
+    "lead": "Marketplace from the House of Tata — bank-partner codes, Neu-app drops and electronics deals.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Tata CLiQ",
+      "href": "/go/tatacliq-com-ecommerce-cps-india?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "tips",
+      "heading": "How to maximise savings on Tata CLiQ",
+      "items": [
+        "Bank codes are the headline here — AMEX/BOB/DBS/RBL/Kotak cardholders should check the code for their bank before buying.",
+        "Tata-owned brands drop NeuCoins on PDP-marked items — redeem them in the Tata Neu app for your next order.",
+        "PayZapp/UPI partners sometimes drop instant offers with no minimum — cross-check the payment-partner row at cart.",
+        "Tata CLiQ Pass (membership) may be worth considering for regular shoppers — compare the current membership fee with your expected yearly spend.",
+        "CLIQDEAL/NEW400-style codes are most useful on mid-ticket fashion — not on single low-value orders.",
+        "For electronics, confirm seller = ‘Tata CLiQ Retail Limited’ vs marketplace seller — warranty and returns differ by seller.",
+        "Shopping guidance only — prices, eligibility and exclusions change; the checkout always wins."
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How to check savings on Tata CLiQ",
+      "lead": "Review eligible offers and checkout terms before placing an order:",
+      "lines": [
+        {
+          "label": "Add eligible products to cart",
+          "value": "Build cart"
+        },
+        {
+          "label": "Apply any eligible promo or bank offer",
+          "value": "If available"
+        },
+        {
+          "label": "Review NeuCoins, shipping, and seller terms",
+          "value": "As shown"
+        }
+      ],
+      "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
+      "note": "Promo codes, bank offers, NeuCoins, and shipping terms vary by product, seller, and payment method. Always verify details at checkout."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What's the difference between Tata CLiQ, Tata Neu and Tata CLiQ Luxury?",
+      "answer": "Tata CLiQ is the multi-category marketplace; it's the store inside the Tata Neu app experience; Tata CLiQ Luxury is the designers-and-premium arm. All three share the same catalogue account."
+    },
+    {
+      "question": "Which banks do the Tata CLiQ codes belong to?",
+      "answer": "Most Tata CLiQ codes are tied to card partnerships — American Express, BOBCARD, DBS, RBL, Kotak and PayZapp customers get the headline offers. Check the code's card requirement before you add to cart."
+    },
+    {
+      "question": "Can I combine a bank-code with another offer?",
+      "answer": "Almost never — bank-partner codes are usually mutually exclusive with other coupons. The cart will tell you which single best code applies; use one bank code per order."
+    },
+    {
+      "question": "Do I get NeuCoins on Tata CLiQ?",
+      "answer": "Yes — Tata-owned brands on Tata CLiQ can earn NeuCoins, redeemable in the Tata Neu app. The PDP shows the coin badge when an item qualifies."
+    },
+    {
+      "question": "Are these codes usable on sale items?",
+      "answer": "Some bank codes work on sale collections, some don't. The code page at checkout says what applies; when in doubt, look at the final ‘after-code’ price before you pay."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Tatacliq.com FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/tatacliq-com-ecommerce-cps-india/client.tsx",
+      "app/stores/tatacliq-com-ecommerce-cps-india/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "Offers refresh weekly. Tap",
+      "to see the latest deals directly on checkout — commissions disclosed on all outbound links.",
+      "Shown at checkout",
+      "mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+    ]
+  }
+}

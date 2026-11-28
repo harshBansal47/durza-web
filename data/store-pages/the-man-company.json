@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "slug": "the-man-company",
+  "template": "guide",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "The Man Company",
+    "apiSlug": "the-man-company",
+    "goSlug": "the-man-company",
+    "domain": "themancompany.com",
+    "websiteUrl": "https://www.themancompany.com"
+  },
+  "seo": {
+    "title": "The Man Company Official Store — Grooming, Fragrance & Gifts | Durza",
+    "description": "Explore The Man Company grooming, fragrances and gift sets by routine. Check live ranges and availability on the official store.",
+    "canonical": "/stores/the-man-company"
+  },
+  "hero": {
+    "eyebrow": "Official store guide",
+    "title": "The Man Company Official Store — Grooming, Fragrances & Gift Sets",
+    "lead": "Build your grooming routine or find a gift set, compare ranges, and check live availability on the official The Man Company store.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop The Man Company",
+      "href": "/go/the-man-company?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Full range & combos",
+      "body": "Browse complete grooming ranges, combos and curated sets directly on the official store."
+    },
+    {
+      "title": "Fragrances & discovery sets",
+      "body": "Explore signature fragrances and discovery/gift formats as available on themancompany.com."
+    },
+    {
+      "title": "Gifting-ready options",
+      "body": "Find curated gift boxes and sets suited for occasions — check contents and availability on the listing."
+    },
+    {
+      "title": "Checkout benefits as available",
+      "body": "Prepaid/cart benefits or bundles may be offered from time to time — see live terms at checkout."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find your routine or gift",
+      "intro": "Choose your need for a quick checklist, then explore the matching range on the official store.",
+      "options": [
+        {
+          "id": "fragrance",
+          "label": "Fragrances",
+          "headline": "Signature scents for day and evening",
+          "bullets": [
+            "Choose fragrance notes/profiles that fit your preference and occasion",
+            "Consider discovery sets if trying a new scent",
+            "Check size, concentration and ingredients on the listing"
+          ],
+          "cta": {
+            "label": "Explore fragrances →",
+            "href": "/go/the-man-company?src=matcher-fragrance",
+            "via": "go",
+            "src": "matcher-fragrance"
+          }
+        },
+        {
+          "id": "beard",
+          "label": "Beard Care",
+          "headline": "Clean, soften and style your beard",
+          "bullets": [
+            "Use a gentle beard wash and follow with oil/balm as needed",
+            "Patch-test new products if you have sensitive skin",
+            "Check ingredients and usage directions on the product page"
+          ],
+          "cta": {
+            "label": "Explore beard care →",
+            "href": "/go/the-man-company?src=matcher-beard",
+            "via": "go",
+            "src": "matcher-beard"
+          }
+        },
+        {
+          "id": "skincare",
+          "label": "Face & Body Care",
+          "headline": "Everyday cleansing and grooming essentials",
+          "bullets": [
+            "Pick cleansers/moisturizers suited to your skin type",
+            "Use sunscreen as part of daytime routines where appropriate",
+            "Review ingredients and instructions before use"
+          ],
+          "cta": {
+            "label": "Explore face & body care →",
+            "href": "/go/the-man-company?src=matcher-skincare",
+            "via": "go",
+            "src": "matcher-skincare"
+          }
+        },
+        {
+          "id": "gifting",
+          "label": "Gifting",
+          "headline": "Ready-to-gift grooming sets",
+          "bullets": [
+            "Choose curated hampers or discovery sets for easy gifting",
+            "Check what’s included and packaging details on the listing",
+            "Confirm delivery timelines and availability on the store"
+          ],
+          "cta": {
+            "label": "Explore gift sets →",
+            "href": "/go/the-man-company?src=matcher-gifting",
+            "via": "go",
+            "src": "matcher-gifting"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "eyebrow": "Grooming ranges",
+      "heading": "Shop by category",
+      "intro": "Browse grooming, fragrance and gifting categories and confirm live availability on the official store.",
+      "items": [
+        {
+          "title": "Eau de Parfums",
+          "badge": "Fragrance",
+          "copy": "Signature scents and sizes — compare notes and formats.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/the-man-company?src=lineup-perfumes",
+            "via": "go",
+            "src": "lineup-perfumes"
+          }
+        },
+        {
+          "title": "Beard Care",
+          "badge": "Beard",
+          "copy": "Oils, washes and balms — check ingredients and routine fit.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/the-man-company?src=lineup-beard",
+            "via": "go",
+            "src": "lineup-beard"
+          }
+        },
+        {
+          "title": "Face Care",
+          "badge": "Skin",
+          "copy": "Cleansers, scrubs and daily care — review suitability for your skin.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/the-man-company?src=lineup-face",
+            "via": "go",
+            "src": "lineup-face"
+          }
+        },
+        {
+          "title": "Gift Sets & Combos",
+          "badge": "Gifting",
+          "copy": "Curated boxes and combos — see contents and presentation.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/the-man-company?src=lineup-gifting",
+            "via": "go",
+            "src": "lineup-gifting"
+          }
+        },
+        {
+          "title": "Hair & Body",
+          "badge": "Essentials",
+          "copy": "Styling and body care essentials — check usage and ingredients.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/the-man-company?src=lineup-hair-body",
+            "via": "go",
+            "src": "lineup-hair-body"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why buy The Man Company products from the official store?",
+      "answer": "The official store offers the full current range, combos and curated gift sets with product details provided by the brand. Check live availability and checkout terms on themancompany.com."
+    },
+    {
+      "question": "How do I choose a fragrance or grooming routine?",
+      "answer": "Pick products based on your scent preference, skin type and routine needs. Consider discovery sets for fragrances and patch-test new skincare/beard products if you have sensitive skin."
+    },
+    {
+      "question": "Are gift sets available?",
+      "answer": "Yes, curated gift sets and combos are offered on the official store, with contents varying by set. Check the listing for included items, packaging and availability."
+    },
+    {
+      "question": "What about returns and delivery?",
+      "answer": "Delivery timelines and return/replacement eligibility depend on The Man Company’s current policies and product condition. Review policy details on the official store before ordering."
+    },
+    {
+      "question": "Where can I check current prices and availability?",
+      "answer": "Live prices, variants and availability are shown on themancompany.com. Use this page to find the right category and confirm current details."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "guide-kit",
+    "sourceFiles": [
+      "app/stores/the-man-company/client.tsx",
+      "app/stores/the-man-company/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs"
+    ],
+    "chrome": []
+  },
+  "faqNote": "Patch-test new grooming products if you have sensitive skin. Check ingredients, usage directions and current store policies on the official site.",
+  "mobileCta": {
+    "label": "Check live range & offers on The Man Company",
+    "href": "/go/the-man-company?src=mobile-sticky",
+    "via": "go",
+    "src": "mobile-sticky"
+  }
+}

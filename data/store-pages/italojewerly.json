@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "slug": "italojewerly",
+  "template": "luxury",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Italo Jewelry",
+    "apiSlug": "italojewerly",
+    "goSlug": "italojewerly",
+    "domain": "italojewelry.com",
+    "websiteUrl": "https://www.italojewelry.com/"
+  },
+  "seo": {
+    "title": "Italo Jewelry Store Guide — Moissanite & 925 Silver Rings",
+    "description": "Explore Italo Jewelry's lab-created sapphire, moissanite, and 925 sterling silver engagement and wedding sets. Check international shipping on Durza.",
+    "canonical": "/stores/italojewerly"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Italo Jewelry — Lab-Created Gemstones & 925 Sterling Silver Ring Sets",
+    "lead": "Hand-set lab-created white sapphire, emerald, and moissanite bridal sets crafted in rhodium-plated 925 sterling silver with international delivery.",
+    "context": [
+      "Rhodium electroplating over 925 sterling silver gives rings the bright, mirror-white luster of platinum while slowing down natural silver tarnishing.",
+      "Global checkout: orders are typically billed in USD with international courier shipping. Review live totals, shipping timelines, and applicable customs duties before ordering—no local UPI assumptions apply."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/italojewerly?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Jewelry Matcher",
+      "heading": "Choose your Italo Jewelry style",
+      "intro": "Select a tab to explore styles and sets. Every CTA opens the official store via a tracked link.",
+      "chip": "925 Sterling Silver · Rhodium Finish · Global Shipping",
+      "options": [
+        {
+          "id": "bridal",
+          "label": "Bridal & Engagement Sets",
+          "name": "Two-Piece & Three-Piece Halo & Solitaire Ring Sets",
+          "detail": "Matching engagement rings and contoured wedding bands in 925 sterling silver.",
+          "cta": {
+            "label": "Shop Bridal Sets",
+            "href": "/go/italojewerly?src=matcher-bridal-sets",
+            "via": "go",
+            "src": "matcher-bridal-sets"
+          }
+        },
+        {
+          "id": "everyday",
+          "label": "Everyday Promise & Eternity Bands",
+          "name": "Stackable Eternity Bands & Minimalist Solitaires",
+          "detail": "Low-profile settings built for comfortable daily wear.",
+          "cta": {
+            "label": "Shop Everyday Bands",
+            "href": "/go/italojewerly?src=matcher-everyday-bands",
+            "via": "go",
+            "src": "matcher-everyday-bands"
+          }
+        },
+        {
+          "id": "gemstone",
+          "label": "Colored Gemstone Statements",
+          "name": "Lab-Created Sapphire, Emerald & Morganite Cuts",
+          "detail": "Oval, pear, and cushion-cut centerpieces with pavé side stones.",
+          "cta": {
+            "label": "Shop Gemstone Jewelry",
+            "href": "/go/italojewerly?src=matcher-gemstones",
+            "via": "go",
+            "src": "matcher-gemstones"
+          }
+        },
+        {
+          "id": "gifts",
+          "label": "Earrings, Necklaces & Gift Boxes",
+          "name": "Drop Earrings, Pendants & Velvet Presentation Packaging",
+          "detail": "Coordinated jewelry sets ready for milestone gifting.",
+          "cta": {
+            "label": "Shop Gifts & Sets",
+            "href": "/go/italojewerly?src=matcher-gifts",
+            "via": "go",
+            "src": "matcher-gifts"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How are orders from Italo Jewelry billed and shipped to India?",
+      "answer": "Italo Jewelry processes orders in USD with international courier shipping—check live transit times and standard Indian customs import duty rules before placing high-value orders."
+    },
+    {
+      "question": "How do I keep rhodium-plated 925 sterling silver sparkling?",
+      "answer": "Remove rings before swimming in chlorinated pools or applying harsh lotions, and wipe gently with a soft jewelry polishing cloth."
+    }
+  ],
+  "links": [
+    {
+      "label": "Palmonas store guide",
+      "href": "/stores/palmonas"
+    },
+    {
+      "label": "Wedding & festive luxury gifting edit (India)",
+      "href": "/collections/wedding-and-festive-luxury-gifting-edit-india"
+    },
+    {
+      "label": "Gifts category",
+      "href": "/categories/gifts"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "GemIcon",
+    "iconShapes": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M20 18h24l10 10-22 24L10 28l10-10Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M10 28h44M20 18l12 10 12-10M32 28v24M20 18l6 10M44 18l-6 10"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "18",
+          "cy": "50",
+          "r": "6"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "46",
+          "cy": "50",
+          "r": "6"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Italo Jewelry FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/italojewerly/client.tsx",
+      "app/stores/italojewerly/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: luxury (medium) — Moissanite & 925 silver jewellery"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and collections",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Italo Jewelry range and check live USD pricing, international shipping, and terms directly on the official store."
+  }
+}

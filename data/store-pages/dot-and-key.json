@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "slug": "dot-and-key",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Dot & Key",
+    "apiSlug": "dot-and-key",
+    "goSlug": "dot-and-key",
+    "domain": "dotandkey.com",
+    "websiteUrl": "https://www.dotandkey.com/"
+  },
+  "seo": {
+    "title": "Dot & Key Official Store Guide — Sunscreens & Serums | Durza",
+    "description": "Shop Dot & Key direct for Watermelon Cooling Sunscreen, Ceramide Barrier Repair, and Vitamin C serums. Check official combos and skincare tips on Durza.",
+    "canonical": "/stores/dot-and-key"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Dot & Key — Gel Sunscreens & Barrier Actives Built for Indian Weather",
+    "lead": "Lightweight SPF 50 PA++++ sunscreens and ceramide moisturizers that sink in fast without leaving a chalky white cast in 38°C humidity.",
+    "context": [
+      "PA++++ measures UVA protection—the rays that cause tanning and dark spots through window glass even on cloudy monsoon afternoons."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/dot-and-key?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Concern Matcher",
+      "heading": "Pick your skin concern",
+      "intro": "Choose a concern tab to see a best-fit Dot & Key routine. Every CTA opens the official store via a tracked link.",
+      "chip": "SPF 50 · PA++++ · Zero White Cast",
+      "options": [
+        {
+          "id": "oily",
+          "label": "Oily & Humid-Weather SPF",
+          "headline": "Lightweight daily UV protection for humid Indian weather",
+          "name": "Watermelon Cooling Hyaluronic Sunscreen (SPF 50 PA++++)",
+          "detail": "Water-light gel texture that cools skin on contact with zero white cast.",
+          "cta": {
+            "label": "Shop Watermelon Cooling Sunscreen",
+            "href": "/go/dot-and-key?src=matcher-sunscreen",
+            "via": "go",
+            "src": "matcher-sunscreen"
+          }
+        },
+        {
+          "id": "dry",
+          "label": "Dry & Over-Exfoliated Skin",
+          "headline": "Barrier-first cleanse and moisture support",
+          "name": "Barrier Repair + Hydrating Gentle Face Wash & Ceramide Cream",
+          "detail": "Five essential ceramides plus Japanese rice water to calm redness.",
+          "cta": {
+            "label": "Shop Barrier Repair Routine",
+            "href": "/go/dot-and-key?src=matcher-barrier",
+            "via": "go",
+            "src": "matcher-barrier"
+          }
+        },
+        {
+          "id": "dull",
+          "label": "Dullness & Dark Spots",
+          "headline": "Brightening serum for uneven tone",
+          "name": "10% Vitamin C + E Super Bright Serum",
+          "detail": "Triple-vitamin blend paired with Sicilian blood orange for uneven skin tone.",
+          "cta": {
+            "label": "Shop Vitamin C Serum",
+            "href": "/go/dot-and-key?src=matcher-vitc",
+            "via": "go",
+            "src": "matcher-vitc"
+          }
+        },
+        {
+          "id": "acne",
+          "label": "Acne & Clogged Pores",
+          "headline": "Clarifying care without stripping moisture",
+          "name": "Cica + 2% Salicylic Acid Gel Range",
+          "detail": "Centella asiatica calms active breakouts without stripping moisture.",
+          "cta": {
+            "label": "Shop Cica Salicylic Range",
+            "href": "/go/dot-and-key?src=matcher-acne",
+            "via": "go",
+            "src": "matcher-acne"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why order from dotandkey.com instead of marketplaces?",
+      "answer": "Official site carries the newest batch dates, full travel-size trial kits, and sitewide multi-product combo tiers."
+    },
+    {
+      "question": "How do I layer Dot & Key actives safely?",
+      "answer": "Apply watery serums (Vitamin C or Niacinamide) on clean skin first, lock in with Ceramide moisturizer, and finish with two fingers' worth of SPF 50 every morning."
+    }
+  ],
+  "links": [
+    {
+      "label": "Indian humidity & monsoon skincare kit",
+      "href": "/collections/indian-humidity-and-monsoon-skincare-kit"
+    },
+    {
+      "label": "Indian skincare actives & haircare guide",
+      "href": "/guides/indian-skincare-actives-haircare-guide"
+    },
+    {
+      "label": "Kama Ayurveda store guide",
+      "href": "/stores/kama-ayurveda"
+    },
+    {
+      "label": "Beauty category",
+      "href": "/categories/beauty"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "MatcherIcon",
+    "iconShapes": [
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "32",
+          "cy": "26",
+          "r": "10"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M32 8v6M32 38v6M14 26h6M44 26h6M19 13l4 4M41 35l4 4M45 13l-4 4M23 35l-4 4"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M32 42c6 4 10 8 10 12a10 10 0 1 1-20 0c0-4 4-8 10-12Z"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Dot & Key FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/dot-and-key/client.tsx",
+      "app/stores/dot-and-key/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Keep researching before you buy",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Dot & Key range and check live availability, current combos, and terms directly on the official store.",
+    "cta": {
+      "label": "Explore Dot & Key",
+      "href": "/go/dot-and-key?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

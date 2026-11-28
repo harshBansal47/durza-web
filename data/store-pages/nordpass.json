@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "slug": "nordpass",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "NordPass",
+    "apiSlug": "nordpass",
+    "goSlug": "nordpass"
+  },
+  "seo": {
+    "title": "NordPass Official Store Guide, Plans & Offers",
+    "description": "Compare NordPass password manager plans, features, and current offers on the official store. Pricing and billing terms vary by region and are shown at checkout.",
+    "canonical": "/stores/nordpass"
+  },
+  "hero": {
+    "title": "NordPass",
+    "lead": "Password manager plans, passkeys, and security features — compare options on the official NordPass site.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop NordPass",
+      "href": "/go/nordpass?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "tips",
+      "heading": "Compare NordPass plans before checkout",
+      "items": [
+        "NordPass pricing, billing periods, currencies, and promotions vary by region. Use the official pricing page to compare Individual, Family, and business plans and confirm the final checkout total in your currency.",
+        "Compare monthly vs multi-year billing on the official pricing page.",
+        "Check how many users/vaults are included in Family or team plans.",
+        "Review features such as passkeys, breach monitoring, and secure sharing.",
+        "Confirm taxes, currency conversion, and refund terms at checkout."
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Compare plans on NordPass",
+          "href": "link(\"https://nordpass.com/plans/\", \"plan_compare\")"
+        },
+        {
+          "label": "Code Official store Shop",
+          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How to choose a NordPass plan",
+      "lead": "Compare options on the official NordPass site before subscribing:",
+      "lines": [
+        {
+          "label": "Pick plan type (Individual, Family, or business)",
+          "value": "Start here"
+        },
+        {
+          "label": "Choose billing period (monthly or longer term)",
+          "value": "Compare total"
+        },
+        {
+          "label": "Apply any eligible promotion shown by NordPass",
+          "value": "If available"
+        },
+        {
+          "label": "Review currency, taxes, and renewal terms",
+          "value": "At checkout"
+        }
+      ],
+      "saving": "Select the plan and billing term that best fits your usage and budget",
+      "note": "NordPass pricing, promotions, and billing terms vary by region and currency. Always confirm the final amount and renewal terms on the official checkout page."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What happens if I forget my Master Password?",
+      "answer": "Nord cannot recover it — that is what zero-knowledge means. Save your Recovery Code offline at setup, or configure Emergency Access with a trusted contact. Without either, the vault cannot be decrypted."
+    },
+    {
+      "question": "How does XChaCha20 encryption work?",
+      "answer": "NordPass encrypts every vault item with XChaCha20, a fast, constant-time authenticated cipher with a 256-bit key. Combined with zero-knowledge architecture, even Nord Security cannot read your stored data."
+    },
+    {
+      "question": "How does the 30-day money-back guarantee operate?",
+      "answer": "Buy any premium plan, try it risk-free, and request a full refund within 30 days via live chat or email with no questions asked — the charge is reversed to your original payment method."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger",
+    "heading": "Security Tier &amp; Plan Decoder"
+  },
+  "design": {},
+  "faqEyebrow": "NordPass FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/nordpass/client.tsx",
+      "app/stores/nordpass/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": []
+  }
+}

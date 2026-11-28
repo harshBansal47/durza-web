@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "slug": "igp",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "IGP (Indian Gifts Portal)",
+    "apiSlug": "igp",
+    "goSlug": "igp"
+  },
+  "seo": {
+    "title": "IGP (Indian Gifts Portal) Coupons, Cakes & Gifting Deals",
+    "description": "IGP (Indian Gifts Portal) coupons and offers for same-day cakes and flowers in major Indian metros, personalized hampers, and international gift delivery for NRIs sending gifts to India.",
+    "canonical": "/stores/igp"
+  },
+  "hero": {
+    "title": "IGP (Indian Gifts Portal)",
+    "lead": "Same-day delivery in major Indian metros for cakes and flowers, personalized hampers, and international gift delivery for NRIs sending gifts to India.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop IGP (Indian Gifts Portal)",
+      "href": "/go/igp?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "prose",
+      "heading": "Delivery & Gifting Guide",
+      "paragraphs": [
+        "IGP (Indian Gifts Portal) offers same-day delivery in major Indian metros for cakes and flowers, plus personalized hampers and international gift delivery options for NRIs sending gifts to India. Check live slot availability and eligibility at checkout.",
+        "Tonight at 12:00 AM",
+        "Today in 2-3 Hours",
+        "In 2 to 4 Days"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Check Delivery Slots on IGP",
+          "href": "link(\"https://www.igp.com\", \"delivery_advisor\")"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Related gifting picks on Durza",
+      "paragraphs": [
+        "Explore curated festive gifting, fragrance, and wellness options.",
+        "Wedding & Festive Luxury Gifting Edit",
+        "Curated gifting ideas for celebrations in India",
+        "Bath & Body Works",
+        "Fragrance mists, candles, and gift-ready body care",
+        "Ayurvedic skincare and wellness gifting staples"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Wedding & Festive Luxury Gifting Edit Curated gifting ideas for celebrations in India",
+          "href": "/collections/wedding-and-festive-luxury-gifting-edit-india"
+        },
+        {
+          "label": "Bath & Body Works Fragrance mists, candles, and gift-ready body care",
+          "href": "/stores/bath-and-body-works"
+        },
+        {
+          "label": "Kama Ayurveda Ayurvedic skincare and wellness gifting staples",
+          "href": "/stores/kama-ayurveda"
+        },
+        {
+          "label": "Code Official store Shop",
+          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How people stack savings on IGP",
+      "lead": "A custom photo cake and candles for a birthday:",
+      "lines": [
+        {
+          "label": "Add eligible items to cart",
+          "value": "Build cart"
+        },
+        {
+          "label": "Apply any eligible promo code",
+          "value": "If available"
+        },
+        {
+          "label": "Review shipping and payment offers at checkout",
+          "value": "As shown"
+        }
+      ],
+      "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
+      "note": "Prices, promo eligibility, shipping thresholds, and payment offers vary by product and time. Always verify details at checkout."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does Midnight Delivery work on IGP.com?",
+      "answer": "Select the Midnight Delivery slot during checkout; the surprise arrives between 11:00 PM and 11:59 PM across 400+ cities."
+    },
+    {
+      "question": "Can coupon code IGP10 be applied to personalized gifts?",
+      "answer": "Yes, IGP10 provides an additional 10% discount on custom photo frames, LED lamps, and hampers with no minimum."
+    },
+    {
+      "question": "Are there any IGP codes for midnight or same-day delivery?",
+      "answer": "Midnight and same-day deliveries occasionally run occasion-specific codes — wedding season, anniversaries, Rakhi — which appear in the offers panel above this answer when they are source-checked. IGP10 remains the standing site code; checkout will show whether an occasion code applies to your slot."
+    },
+    {
+      "question": "What happens if the recipient is not available?",
+      "answer": "For perishables, delivery agents coordinate via phone; standard products ship with courier partners and SMS tracking."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger",
+    "heading": "Occasion & Gift Matcher"
+  },
+  "design": {},
+  "faqEyebrow": "IGP.com FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/igp/client.tsx",
+      "app/stores/igp/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "Shown at checkout"
+    ]
+  }
+}

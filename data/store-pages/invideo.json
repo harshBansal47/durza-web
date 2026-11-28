@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "slug": "invideo",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "InVideo",
+    "apiSlug": "invideo",
+    "goSlug": "invideo"
+  },
+  "seo": {
+    "title": "InVideo Coupons, Plans & AI Video Offers",
+    "description": "InVideo guide for creators: compare InVideo AI and InVideo Studio, explore current plans and offers on the official site, and review international (multi-currency/USD) checkout details before subscribing.",
+    "canonical": "/stores/invideo"
+  },
+  "hero": {
+    "title": "InVideo",
+    "lead": "AI video creation and template-based editing for creators — compare InVideo AI and InVideo Studio before you subscribe.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Visit InVideo →",
+      "href": "/go/invideo?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "lineup",
+      "items": [
+        {
+          "title": "Prompt-to-video for YouTube & Reels",
+          "meta": {
+            "id": "ai",
+            "label": "InVideo AI",
+            "bullets": "Generate scripts, voiceovers, and stock-footage sequences from a prompt. · Useful for faceless YouTube videos, Shorts, and Reels workflows. · Review export limits, voice options, and plan terms on the live InVideo page."
+          }
+        },
+        {
+          "title": "Manual timeline & template editing",
+          "meta": {
+            "id": "studio",
+            "label": "InVideo Studio",
+            "bullets": "Edit templates, scenes, captions, and media on a visual timeline. · Good for brand videos, ads, and precise creative control. · Check current template access and plan features on the live InVideo page."
+          }
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "eyebrow": "Creator workflow matcher",
+      "heading": "Choose the right InVideo workflow",
+      "paragraphs": [
+        "Switch between InVideo AI and InVideo Studio to see which tool fits your video creation flow."
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Explore on InVideo",
+          "href": "forcedStoreHref ?? active.cta"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "International checkout and billing",
+      "paragraphs": [
+        "InVideo subscriptions are sold internationally and plan pricing may be shown in USD or other currencies depending on region and checkout. Review the live plan total, billing currency, taxes, and renewal terms on the official checkout page before subscribing."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Related learning & software picks",
+      "paragraphs": [
+        "Tech upskilling and career-focused learning in India",
+        "Browse software tools, subscriptions, and digital services"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "GUVI Tech upskilling and career-focused learning in India",
+          "href": "/stores/guvi"
+        },
+        {
+          "label": "Software category Browse software tools, subscriptions, and digital services",
+          "href": "/categories/software"
+        },
+        {
+          "label": "Open",
+          "href": "forcedStoreHref ?? (topOffer ? (topOffer.targetUrl.startsWith(\"/go/\") ? topOffer.targetUrl : storeHref) : storeHref)"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between InVideo AI and InVideo Studio?",
+      "answer": "InVideo AI helps generate videos from prompts with script, voiceover, and stock-footage assembly for formats like YouTube and Reels. InVideo Studio is a manual timeline/template editor for hands-on control over scenes, text, and media."
+    },
+    {
+      "question": "Can Indian creators pay for InVideo in USD?",
+      "answer": "InVideo plans are typically billed in USD. Indian creators should check the live checkout total, applicable taxes, and prefer a credit card with zero forex markup when available to reduce conversion costs."
+    },
+    {
+      "question": "Where should I check current InVideo offers?",
+      "answer": "Use the tracked store links on this page to view current plan pricing, trials, and promotions directly on InVideo. Offer availability and billing terms are confirmed at checkout."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "InVideo FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/invideo/client.tsx",
+      "app/stores/invideo/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "nofollow sponsored noopener noreferrer",
+      "mt-0.5 h-4 w-4 shrink-0 text-verified"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+diff --git a/app/stores/[slug]/page.tsx b/app/stores/[slug]/page.tsx
+index 5f15932..dd9833c 100644
+--- a/app/stores/[slug]/page.tsx
++++ b/app/stores/[slug]/page.tsx
+@@ -20,6 +20,9 @@ import JsonLd from "@/components/JsonLd";
+ import StoreGuideLink from "@/components/stores/StoreGuideLink";
+ import StoreBannerAds from "@/components/store/StoreBannerAds";
+ import { hasCustomStorePage } from "@/lib/custom-store-pages";
++import { loadStorePage } from "@/lib/store-pages/load";
++import { storePageMetadata } from "@/lib/store-pages/metadata";
++import StoreTemplatePage from "@/components/store-templates/StoreTemplatePage";
+ 
+ // Pagination reads request-time searchParams, so the page itself cannot be ISR-cached.
+ // The API reads remain cached independently by apiFetch.
+@@ -52,6 +55,8 @@ async function loadStoreSafe(slug: string, skip: number) {
+ export async function generateMetadata({ params }: Props): Promise<Metadata> {
+   const { slug } = await params;
+   // Never serve the generic template for a brand that has a designed custom store page.
++  const doc = loadStorePage(slug);
++  if (doc) return storePageMetadata(doc);
+   if (hasCustomStorePage(slug)) {
+     notFound();
+   }
+@@ -125,6 +130,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
+ export default async function StorePage({ params, searchParams }: Props) {
+   const { slug } = await params;
+   // Never serve the generic template for a brand that has a designed custom store page.
++  // A store with a JSON document is rendered by one of the store templates (luxury / guide / showcase).
++  const doc = loadStorePage(slug);
++  if (doc) return <StoreTemplatePage page={doc} />;
+   if (hasCustomStorePage(slug)) {
+     notFound();
+   }

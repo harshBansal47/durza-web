@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "slug": "nykaa",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Nykaa",
+    "apiSlug": "nykaa",
+    "goSlug": "nykaa",
+    "domain": "nykaa.com",
+    "websiteUrl": "https://www.nykaa.com"
+  },
+  "seo": {
+    "title": "Nykaa Coupons & Offers – Beauty Sale Bank Deals",
+    "description": "Live Nykaa coupon codes for today — bank-card discounts on beauty, skincare and Nykaa Fashion, refreshed from official campaign pages.",
+    "canonical": "/stores/nykaa"
+  },
+  "hero": {
+    "title": "Nykaa Coupons & Offers",
+    "lead": "Beauty, skincare, Nykaa Fashion — bank offers and Pixie picks refreshed from official campaign pages.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Nykaa",
+      "href": "/go/nykaa?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "tips",
+      "heading": "Before you buy on Nykaa — what actually helps",
+      "items": [
+        "Bank-card partner offers are the backbone of Nykaa savings — pair your biggest bank card with the cart to find the instant discount.",
+        "Nykaa Fashion and Nykaa beauty are two catalogues on one app — both use the Nykaa account.",
+        "‘Sold by Nykaa’ is the safest route for authenticity; 3rd-party sellers on Nykaa Fashion undercut sometimes but vet the seller's ratings first.",
+        "Nykaa Prive membership pays for itself on every skincare restock — always buy while logged in, never as guest.",
+        "Birthday-month blocs and loyalty week perks often stack with bank offers — watch the app in both windows.",
+        "Always check the ‘Mfg’ date on skincare — Nykaa usually ships fresh, but the vanity of a gift box can hide older stock.",
+        "Shopping guidance only — prices, eligibility and exclusions change; the checkout always wins."
+      ]
+    },
+    {
+      "type": "stack",
+      "title": "How people save on a Nykaa beauty cart",
+      "lead": "A skincare trio, one cart, one card — typical maths on an ordinary Nykaa day:",
+      "lines": [
+        {
+          "label": "Add eligible items to cart",
+          "value": "Build cart"
+        },
+        {
+          "label": "Apply any eligible promo code",
+          "value": "If available"
+        },
+        {
+          "label": "Review shipping and payment offers at checkout",
+          "value": "As shown"
+        }
+      ],
+      "saving": "Confirm the final payable amount and offer eligibility on the official checkout page",
+      "note": "Prices, promo eligibility, shipping thresholds, and payment offers vary by product and time. Always verify details at checkout."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are Nykaa products authentic?",
+      "answer": "Nykaa sells through its own fulfilment — the brand-direct products you see on nykaa.com carry Nykaa's satisfaction guarantee. Marketplace listings (3rd-party sellers) exist on Nykaa Fashion — check the ‘Sold by’ line on the PDP before you order."
+    },
+    {
+      "question": "What is Nykaa Prive?",
+      "answer": "Nykaa's loyalty program — earn Nykaa Prive points on purchases; higher tiers offer better redemptions and birthday-month benefits. Joining is free."
+    },
+    {
+      "question": "Does Nykaa offer COD?",
+      "answer": "COD is available on most pin-codes and most carts — modest handling fees may apply. Prepaid/UPI usually gets a small instant saving instead."
+    },
+    {
+      "question": "Do Nykaa coupon codes exist?",
+      "answer": "Nykaa runs more auto-applied bank and sale deals than blanket public codes — most savings land through bank partners and Prive coins; any public code we can source is listed above."
+    },
+    {
+      "question": "Can I return beauty products?",
+      "answer": "Yes — unopened/sealed beauty products have a standard return window; skincare and makeup restrictions vary by brand. The PDP and shipping promise at checkout govern eligibility."
+    },
+    {
+      "question": "How do the bank offers work?",
+      "answer": "Nykaa runs instant-discount deals with bank partners (often 10% cards). The ‘offers’ tab at PDP/cart shows what applies to you; the discount lands after you choose the partner card at checkout."
+    },
+    {
+      "question": "Is there a Nykaa coupon code for today (2026)?",
+      "answer": "Nykaa leans on bank-card and Prive coins over blanket codes. When a public code is sourced and live, it appears in the offers panel above this answer and stays until its expiry date — some weeks have one, others none. There is no standing daily-code guarantee; the panel is always the current truth."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Nykaa.com FAQs",
+  "legacy": {
+    "family": "offer-card",
+    "sourceFiles": [
+      "app/stores/nykaa/client.tsx",
+      "app/stores/nykaa/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Offer cards + stacking maths + tips: commerce-first"
+    ],
+    "chrome": [
+      "Offers refresh weekly. Tap",
+      "to see the latest deals directly on checkout — commissions disclosed on all outbound links.",
+      "Shown at checkout",
+      "mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "slug": "fitspire",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Fitspire",
+    "apiSlug": "fitspire",
+    "goSlug": "fitspire",
+    "domain": "fitspire.online",
+    "websiteUrl": "https://fitspire.online/"
+  },
+  "seo": {
+    "title": "Fitspire Official Store Guide — Plant Protein & Gummies | Durza",
+    "description": "Explore Fitspire's vegan plant protein powders, pectin hair & sleep gummies, and daily wellness combos. Check ingredient profiles and FAQs on Durza.",
+    "canonical": "/stores/fitspire"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Fitspire — Vegan Plant Proteins, Pectin Gummies & Everyday Nutrition",
+    "lead": "Dairy-free pea-and-brown-rice proteins, gelatin-free pectin gummies, and herbal wellness blends crafted for vegetarian Indian households.",
+    "context": [
+      "Combining pea protein (high in lysine) with brown rice protein (rich in methionine) creates a complete amino-acid profile comparable to dairy whey—without bloating or lactose."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/fitspire?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Wellness Matcher",
+      "heading": "Pick your Fitspire routine",
+      "intro": "Select a tab to find the right plant-based nutrition option. Every CTA opens the official Fitspire store via a tracked link.",
+      "chip": "100% Vegan · Gelatin-Free · Lactose-Free",
+      "options": [
+        {
+          "id": "protein",
+          "label": "Dairy-Free Muscle & Recovery",
+          "name": "Fitspire Vegan Plant Protein (Pea + Brown Rice)",
+          "detail": "Smooth-mixing, lactose-free daily protein in chocolate and coffee flavors.",
+          "cta": {
+            "label": "Shop Plant Protein",
+            "href": "/go/fitspire?src=matcher-plant-protein",
+            "via": "go",
+            "src": "matcher-plant-protein"
+          }
+        },
+        {
+          "id": "beauty",
+          "label": "Hair, Skin & Nail Support",
+          "name": "Plant-Based Biotin & Multivitamin Pectin Gummies",
+          "detail": "Fruit-pectin chewables made without animal gelatin.",
+          "cta": {
+            "label": "Shop Biotin Gummies",
+            "href": "/go/fitspire?src=matcher-biotin-gummies",
+            "via": "go",
+            "src": "matcher-biotin-gummies"
+          }
+        },
+        {
+          "id": "wellness",
+          "label": "Sleep, Focus & Stress Balance",
+          "name": "Melatonin, Ashwagandha & Apple Cider Vinegar Gummies",
+          "detail": "Convenient single-serving formats for busy schedules.",
+          "cta": {
+            "label": "Shop Wellness Gummies",
+            "href": "/go/fitspire?src=matcher-wellness-gummies",
+            "via": "go",
+            "src": "matcher-wellness-gummies"
+          }
+        },
+        {
+          "id": "packs",
+          "label": "Family & Value Routine Packs",
+          "name": "Multi-Jar & Gummy + Protein Starter Combos",
+          "detail": "Bundled stacks available directly on fitspire.online.",
+          "cta": {
+            "label": "Shop Routine Packs",
+            "href": "/go/fitspire?src=matcher-routine-packs",
+            "via": "go",
+            "src": "matcher-routine-packs"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are Fitspire gummies vegetarian?",
+      "answer": "Yes—Fitspire uses fruit-derived pectin rather than animal gelatin, making its gummy range 100% vegetarian."
+    },
+    {
+      "question": "How should I mix plant protein for the smoothest texture?",
+      "answer": "Use 250–300 ml of chilled water or almond milk in a shaker bottle—plant proteins absorb slightly more liquid than whey isolate."
+    }
+  ],
+  "links": [
+    {
+      "label": "Daily longevity & desk-worker wellness stack",
+      "href": "/collections/daily-longevity-and-desk-worker-wellness-stack"
+    },
+    {
+      "label": "Alpino store guide",
+      "href": "/stores/alpino"
+    },
+    {
+      "label": "HealthKart store guide",
+      "href": "/stores/healthkart"
+    },
+    {
+      "label": "Supplements category",
+      "href": "/categories/supplements"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "VeganIcon",
+    "iconShapes": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M16 46c4-10 10-16 18-18 0 10-4 18-18 18Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M34 28c4-10 10-14 16-14-2 10-8 14-16 14Z"
+        }
+      },
+      {
+        "tag": "ellipse",
+        "attrs": {
+          "cx": "26",
+          "cy": "20",
+          "rx": "6",
+          "ry": "10"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M40 36c8 0 12 4 12 8s-4 8-12 8-10-4-10-8 2-8 10-8Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M36 44h8M40 40v8"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Fitspire FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/fitspire/client.tsx",
+      "app/stores/fitspire/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and stores",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Fitspire range and check live availability, ingredient details, and terms directly on the official store.",
+    "cta": {
+      "label": "Explore Fitspire",
+      "href": "/go/fitspire?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

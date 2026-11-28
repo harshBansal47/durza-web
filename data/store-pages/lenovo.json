@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "slug": "lenovo",
+  "template": "guide",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "Lenovo",
+    "apiSlug": "lenovo-india",
+    "goSlug": "lenovo-india",
+    "domain": "lenovo.com",
+    "websiteUrl": "https://www.lenovo.com/in/en/"
+  },
+  "seo": {
+    "title": "Lenovo India Official Store — Legion, ThinkPad & Yoga Lineup | Durza",
+    "description": "Configure custom-to-order ThinkPads, RTX Legion gaming rigs, and OLED Yoga ultrabooks on Lenovo.com India — stack student/corporate privileges, card cashback, and warranty bundles.",
+    "canonical": "/stores/lenovo"
+  },
+  "hero": {
+    "title": "Lenovo India Official Store — Legion, ThinkPad & Yoga Lineup",
+    "lead": "Configure custom-to-order ThinkPads, RTX Legion gaming rigs, and OLED Yoga ultrabooks—and stack official Lenovo.com student/corporate privileges, eligible card offers, and warranty/protection options shown at checkout.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Lenovo",
+      "href": "/go/lenovo-india?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "lineup",
+      "items": [
+        {
+          "title": "College & Coding (IdeaPad Slim 5)",
+          "copy": "A balanced everyday build for lectures, development, multitasking and long study sessions with efficient performance.",
+          "meta": {
+            "id": "college",
+            "headline": "IdeaPad Slim 5 — dependable for college and coding",
+            "spec": "16GB RAM / 512GB SSD / Ryzen 7 or Core Ultra 5",
+            "price": "Check live price on Lenovo India"
+          }
+        },
+        {
+          "title": "Heavy Gaming (Legion / LOQ)",
+          "copy": "Dial in GPU, memory and storage with Custom-To-Order options for competitive play and demanding AAA titles.",
+          "meta": {
+            "id": "gaming",
+            "headline": "Legion & LOQ — high-FPS power, your way",
+            "spec": "RTX 4060/4070 / 165Hz+ Display / Custom CTO",
+            "price": "Check live price on Lenovo India"
+          }
+        },
+        {
+          "title": "Founders & Linux Devs (ThinkPad)",
+          "copy": "Legendary keyboards, dependable build quality, and enterprise-ready support for engineering and leadership workflows.",
+          "meta": {
+            "id": "founders",
+            "headline": "ThinkPad — built for founders and Linux developers",
+            "spec": "X1 Carbon / T14 / Ubuntu-certified / 3-Yr Premier Support",
+            "price": "Check live price on Lenovo India"
+          }
+        },
+        {
+          "title": "Design & Touch (Yoga OLED)",
+          "copy": "Color-accurate OLED touch with pen support and flexible 360° modes for design, illustration and presentations.",
+          "meta": {
+            "id": "design",
+            "headline": "Yoga OLED — vivid 2-in-1 creativity",
+            "spec": "2.8K OLED / 100% DCI-P3 / 2-in-1 Pen",
+            "price": "Check live price on Lenovo India"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Lenovo India · Official eStore",
+        "Why Buy Direct on Lenovo.com India",
+        "Upgrade RAM, OLED panels & RTX GPUs directly from the factory (not sold on Amazon/Flipkart)",
+        "Combine eligible MyLenovo Rewards, student/corporate verification, and card offers shown at checkout",
+        "Warranty & ADP options",
+        "Unlock 3-Year Premium Care + Accidental Damage Protection at checkout"
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Configure & Check Live Price on Lenovo.com →",
+        "href": "/go/lenovo-india?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
+    },
+    {
+      "type": "lineup",
+      "heading": "Explore the 2026 Lenovo India Lineup",
+      "intro": "Legion power, ThinkPad reliability, Yoga flexibility and IdeaPad value — configure the right build on the official Lenovo India eStore.",
+      "items": [
+        {
+          "title": "Legion Pro & Slim Gaming",
+          "badge": "Flagship RTX",
+          "copy": "ColdFront vapor-chamber cooling, NVIDIA RTX 40/50-series high-TGP GPUs, and 240Hz PureSight gaming displays built for competitive FPS.",
+          "image": {
+            "src": "/stores/lenovo/legion-pro-slim.webp",
+            "alt": "Lenovo Legion flagship gaming laptop"
+          },
+          "meta": {
+            "slug": "legion-pro-slim"
+          }
+        },
+        {
+          "title": "ThinkPad X1 Carbon & T-Series",
+          "badge": "Executive & Dev",
+          "copy": "MIL-STD-810H carbon-fiber chassis, legendary tactile keyboards, Linux-ready firmware, and Intel vPro reliability for founders & engineers.",
+          "image": {
+            "src": "/stores/lenovo/thinkpad-x1.webp",
+            "alt": "Lenovo ThinkPad business laptop on a desk"
+          },
+          "meta": {
+            "slug": "thinkpad-x1-t-series"
+          }
+        },
+        {
+          "title": "LOQ Gaming Series",
+          "badge": "High-FPS Value",
+          "copy": "Lenovo's highest-value RTX gaming lineup with AI Engine+ thermal tuning, MUX switches, and custom CTO RAM/SSD upgrades on Lenovo.com.",
+          "image": {
+            "src": "/stores/lenovo/loq-gaming.webp",
+            "alt": "Lenovo LOQ gaming laptop"
+          },
+          "meta": {
+            "slug": "loq-gaming"
+          }
+        },
+        {
+          "title": "Yoga Pro & 2-in-1 OLED",
+          "badge": "Creators & Touch",
+          "copy": "360-degree convertible touchscreens with Lenovo Digital Pen support, Dolby Vision OLED panels, and ultra-slim aluminum unibodies.",
+          "image": {
+            "src": "/stores/lenovo/yoga-oled.webp",
+            "alt": "Lenovo Yoga OLED convertible laptop"
+          },
+          "meta": {
+            "slug": "yoga-pro-oled"
+          }
+        },
+        {
+          "title": "IdeaPad Slim 5 & Pro",
+          "badge": "Students & Daily",
+          "copy": "All-day battery life, 16GB LPDDR5X memory options, and lightweight metal builds engineered for college lectures, coding, and hybrid work.",
+          "image": {
+            "src": "/stores/lenovo/ideapad-slim.webp",
+            "alt": "Lenovo IdeaPad Slim laptop for students and daily work"
+          },
+          "meta": {
+            "slug": "ideapad-slim"
+          }
+        },
+        {
+          "title": "Legion Go Handheld & ThinkVision Monitors",
+          "badge": "Console & Desk",
+          "copy": "Detachable TrueStrike controllers with 8.8-inch QHD+ 144Hz gaming display, alongside color-accurate USB-C monitors for dual-screen setups.",
+          "image": {
+            "src": "/stores/lenovo/legion-go-thinkvision.webp",
+            "alt": "Lenovo Legion Go handheld and ThinkVision monitor setup"
+          },
+          "meta": {
+            "slug": "legion-go-thinkvision"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Configure on Lenovo.com"
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Configure on Lenovo.com",
+        "href": "/go/lenovo-india?src=lineup-${item.slug}",
+        "via": "go",
+        "src": "lineup-${item.slug}"
+      }
+    },
+    {
+      "type": "tips",
+      "heading": "Which Lenovo should you build in 2026?",
+      "items": [
+        "college",
+        "gaming",
+        "founders",
+        "design"
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Choose a use case to see recommended specs, an indicative rupee range, and build the right configuration on Lenovo.com India."
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Build & Price This Model on Lenovo.com →",
+        "href": "/go/lenovo-india?src=matcher",
+        "via": "go",
+        "src": "matcher"
+      }
+    },
+    {
+      "type": "prose",
+      "heading": "Official Lenovo.com Checkout Stacking Checklist",
+      "paragraphs": [
+        "Stack official privileges directly on lenovo.com/in to get the best-configured price and protection.",
+        "Build Your PC",
+        "Select exact RAM, SSD, display and GPU specs with Custom-To-Order (CTO).",
+        "See current offers",
+        "Add SheerID Student/Corporate verification or redeem MyLenovo Rewards at checkout.",
+        "Protect & pay smart",
+        "Review warranty/protection options and apply eligible card offers at checkout.",
+        "Lenovo India Official eStore"
+      ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Start stacking on Lenovo.com →",
+        "href": "/go/lenovo-india?src=stacking-box",
+        "via": "go",
+        "src": "stacking-box"
+      }
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Check Live Deals →",
+        "href": "/go/lenovo-india?src=mobile-sticky",
+        "via": "go",
+        "src": "mobile-sticky"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which Lenovo laptop is the best for students and professionals in India?",
+      "answer": "For most Indian students, IdeaPad Slim and ThinkPad E-series hit the price / performance sweet spot. For developers, ThinkPad X1 Carbon or X1 Yoga with 16GB+ RAM. For gaming, Legion 5 Pro and Legion Slim are the most consistently well-reviewed Lenovo gaming lines in India."
+    },
+    {
+      "question": "Does Lenovo India ship directly to tier-II cities?",
+      "answer": "Yes — Lenovo India ships pan-India including tier-II and tier-III towns, as well as B2B deliveries to 500+ corporate campuses. Shipping, warranty pickup and service-centre locations are addressed per PIN code at checkout."
+    },
+    {
+      "question": "Can I buy Lenovo laptops on Amazon too?",
+      "answer": "Yes, Lenovo laptops appear on Amazon India and Flipkart — but ordering on lenovo.com/in often delivers more value: custom-to-order configurations, official warranty/protection options, and eligible student/corporate, rewards, or bank offers shown at checkout. Compare final value and terms before purchasing."
+    },
+    {
+      "question": "What is Lenovo's warranty and service network in India?",
+      "answer": "Lenovo India offers 1-year standard warranty with upgrade to 3-year PremiumCare at purchase or post-registration. Lenovo offers on-site service for select PremiumCare plans and carry-in/service-centre repair nationwide via authorised partners."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "Lenovo India FAQs",
+  "legacy": {
+    "family": "bespoke-lenovo",
+    "sourceFiles": [
+      "app/stores/lenovo/client.tsx",
+      "app/stores/lenovo/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+    ],
+    "chrome": [
+      "nofollow sponsored noopener noreferrer"
+    ]
+  }
+}

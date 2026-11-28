@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "slug": "guvi",
+  "template": "guide",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "GUVI",
+    "apiSlug": "guvi",
+    "goSlug": "guvi",
+    "domain": "guvi.in",
+    "websiteUrl": "https://www.guvi.in"
+  },
+  "seo": {
+    "title": "GUVI Official Courses — Tech Bootcamps & Coding Programs | Durza",
+    "description": "Explore GUVI’s coding courses and career programs by goal — from career-switch bootcamps to vernacular learning. Check live curriculum, schedules and pricing on GUVI.",
+    "canonical": "/stores/guvi"
+  },
+  "hero": {
+    "eyebrow": "Official store guide",
+    "title": "GUVI Official Learning — Career Tracks & Coding Courses",
+    "lead": "Choose a GUVI program by your learning goal, compare tracks and formats, then check live curriculum, schedules and enrollment options on the official site.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop GUVI",
+      "href": "/go/guvi?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Recognized ed-tech backing",
+      "body": "GUVI highlights its incubation and industry partnerships (including IIT-M incubation and HCL Group association) — see official credentials on guvi.in."
+    },
+    {
+      "title": "Vernacular learning options",
+      "body": "Many courses and resources are offered in Indian languages alongside English, helping learners build tech skills with greater clarity."
+    },
+    {
+      "title": "Hands-on practice ecosystem",
+      "body": "GUVI provides practice platforms and project-based learning across its programs, as described on official course pages."
+    },
+    {
+      "title": "Career-focused programs",
+      "body": "Select mentor-led programs include projects, interview preparation and placement assistance as per program terms — review details on the specific track."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Choose the right GUVI path",
+      "intro": "Pick your goal to get a checklist, then view the matching GUVI track and live details on the official site.",
+      "options": [
+        {
+          "id": "career-switch",
+          "label": "Career Switch",
+          "headline": "Structured bootcamps for job-ready skills",
+          "bullets": [
+            "Review syllabus, projects and mentorship format for the track",
+            "Check eligibility, schedule (weekday/weekend) and time commitment",
+            "Understand placement assistance scope and terms on the program page"
+          ],
+          "cta": {
+            "label": "Explore career programs →",
+            "href": "/go/guvi?src=matcher-career-switch",
+            "via": "go",
+            "src": "matcher-career-switch"
+          }
+        },
+        {
+          "id": "upskill",
+          "label": "Domain Upskilling",
+          "headline": "Advance in AI, cloud, testing, design and more",
+          "bullets": [
+            "Pick a specialization aligned to your current role and goals",
+            "Check prerequisites, tools covered and hands-on components",
+            "Compare live vs self-paced formats and support options"
+          ],
+          "cta": {
+            "label": "Explore upskilling tracks →",
+            "href": "/go/guvi?src=matcher-upskill",
+            "via": "go",
+            "src": "matcher-upskill"
+          }
+        },
+        {
+          "id": "single-skill",
+          "label": "Learn a Skill/Tool",
+          "headline": "Focused courses to build one capability at a time",
+          "bullets": [
+            "Start with fundamentals and practice through exercises/projects",
+            "Choose language/stack and difficulty level that fits you",
+            "Verify certificate details and access duration on the course page"
+          ],
+          "cta": {
+            "label": "Explore courses →",
+            "href": "/go/guvi?src=matcher-single-skill",
+            "via": "go",
+            "src": "matcher-single-skill"
+          }
+        },
+        {
+          "id": "vernacular",
+          "label": "Learn in Your Language",
+          "headline": "Tech learning in vernacular-friendly formats",
+          "bullets": [
+            "Preview modules available in your preferred language where offered",
+            "Combine lessons with practice to reinforce concepts",
+            "Check course language, format and outcomes on guvi.in"
+          ],
+          "cta": {
+            "label": "Explore vernacular learning →",
+            "href": "/go/guvi?src=matcher-vernacular",
+            "via": "go",
+            "src": "matcher-vernacular"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "eyebrow": "Programs & courses",
+      "heading": "Explore GUVI by track",
+      "intro": "Browse popular GUVI learning tracks and confirm live curriculum, schedules and pricing on the official site.",
+      "items": [
+        {
+          "title": "Full-Stack Development",
+          "badge": "Career track",
+          "copy": "End-to-end web development programs with projects — review curriculum and format.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/guvi?src=lineup-fullstack",
+            "via": "go",
+            "src": "lineup-fullstack"
+          }
+        },
+        {
+          "title": "Data Science & AI/ML",
+          "badge": "Career track",
+          "copy": "Data and AI-focused learning paths — check tools, projects and prerequisites.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/guvi?src=lineup-datascience",
+            "via": "go",
+            "src": "lineup-datascience"
+          }
+        },
+        {
+          "title": "Automation Testing & QA",
+          "badge": "Career track",
+          "copy": "Testing and QA skill tracks — compare tools covered and program structure.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/guvi?src=lineup-testing",
+            "via": "go",
+            "src": "lineup-testing"
+          }
+        },
+        {
+          "title": "UI/UX Design",
+          "badge": "Design",
+          "copy": "Design-focused programs with portfolio work — review tools and outcomes.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/guvi?src=lineup-uiux",
+            "via": "go",
+            "src": "lineup-uiux"
+          }
+        },
+        {
+          "title": "DevOps & Cloud",
+          "badge": "Upskilling",
+          "copy": "Cloud and DevOps learning paths — check modules and hands-on components.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/guvi?src=lineup-devops",
+            "via": "go",
+            "src": "lineup-devops"
+          }
+        },
+        {
+          "title": "Self-Paced Courses",
+          "badge": "Flexible",
+          "copy": "Learn specific languages or tools at your pace — verify access and details.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/guvi?src=lineup-selfpaced",
+            "via": "go",
+            "src": "lineup-selfpaced"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What kinds of programs does GUVI offer?",
+      "answer": "GUVI offers self-paced courses and mentor-led career programs across areas like development, data/AI, testing, design and more. Check the specific track on guvi.in for the latest curriculum, format and schedule."
+    },
+    {
+      "question": "Can I learn in my preferred Indian language on GUVI?",
+      "answer": "GUVI provides learning options in multiple Indian languages for selected courses and resources, alongside English. Verify language availability for the specific course on the official page."
+    },
+    {
+      "question": "Does GUVI provide placement assistance?",
+      "answer": "Some career programs include placement assistance, interview preparation or hiring support as per program terms. Review the exact scope, eligibility and conditions on the relevant GUVI program page — outcomes are not guaranteed."
+    },
+    {
+      "question": "Are EMI or scholarships available?",
+      "answer": "EMI options, scholarships or discounts may be offered on select programs and can change over time. Check live pricing, eligibility and payment options on the official GUVI enrollment/checkout flow."
+    },
+    {
+      "question": "Where can I see current curriculum and pricing?",
+      "answer": "Live curriculum, schedules, prerequisites and pricing are shown on guvi.in. Use this page to find the right track and confirm details directly on the official site."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "guide-kit",
+    "sourceFiles": [
+      "app/stores/guvi/client.tsx",
+      "app/stores/guvi/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs"
+    ],
+    "chrome": []
+  },
+  "faqNote": "Program inclusions, placement assistance, schedules and pricing vary by track — always confirm current details and terms on guvi.in.",
+  "mobileCta": {
+    "label": "Check live range & offers on GUVI",
+    "href": "/go/guvi?src=mobile-sticky",
+    "via": "go",
+    "src": "mobile-sticky"
+  }
+}

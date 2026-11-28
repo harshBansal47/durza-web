@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "slug": "havells",
+  "template": "guide",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Havells",
+    "apiSlug": "havells",
+    "goSlug": "havells",
+    "domain": "havells.com",
+    "websiteUrl": "https://havells.com"
+  },
+  "seo": {
+    "title": "Havells Official Store — Fans, Geysers & Home Appliances | Durza",
+    "description": "Explore Havells fans, water heaters, kitchen appliances and more by use case. Check live models, prices and availability on the official Havells store.",
+    "canonical": "/stores/havells"
+  },
+  "hero": {
+    "eyebrow": "Official store guide",
+    "title": "Havells Official Store — Fans, Water Heaters & Home Appliances",
+    "lead": "Compare Havells appliances by room and need, then check live price, availability and eligible service options on the official store.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Havells",
+      "href": "/go/havells?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Genuine warranty & brand support",
+      "body": "Manufacturer-backed warranty and authorized service support on eligible products, as specified on Havells listings."
+    },
+    {
+      "title": "Installation on eligible appliances",
+      "body": "Installation/demo support may be available for eligible products (such as water heaters and select appliances) — confirm by PIN code on the product page."
+    },
+    {
+      "title": "Energy ratings & current models",
+      "body": "View BEE star ratings, specifications and current model details directly on official Havells listings."
+    },
+    {
+      "title": "EMI & payment options at checkout",
+      "body": "EMI and bank/card payment options may be available on eligible orders — check live terms at checkout."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find the right Havells appliance",
+      "intro": "Pick your need to see what to look for, then browse the matching range on the official Havells store.",
+      "options": [
+        {
+          "id": "cooling",
+          "label": "Cooling & Fans",
+          "headline": "Efficient airflow for bedrooms and living spaces",
+          "bullets": [
+            "Match fan sweep size to your room and ceiling height",
+            "Consider BLDC motors for lower power use and quieter operation",
+            "Check controls, finish and warranty details on the listing"
+          ],
+          "cta": {
+            "label": "Explore cooling & fans →",
+            "href": "/go/havells?src=matcher-cooling",
+            "via": "go",
+            "src": "matcher-cooling"
+          }
+        },
+        {
+          "id": "water-heating",
+          "label": "Water Heating",
+          "headline": "Storage and instant geysers for your home",
+          "bullets": [
+            "Choose capacity based on household size and usage",
+            "Verify pressure rating and safety features for your building type",
+            "Confirm installation availability and warranty on the product page"
+          ],
+          "cta": {
+            "label": "Explore water heaters →",
+            "href": "/go/havells?src=matcher-water-heating",
+            "via": "go",
+            "src": "matcher-water-heating"
+          }
+        },
+        {
+          "id": "kitchen",
+          "label": "Kitchen Appliances",
+          "headline": "Appliances tuned for everyday Indian cooking",
+          "bullets": [
+            "Pick motor power, capacity and build suited to your cooking needs",
+            "Compare presets, attachments and ease of cleaning",
+            "Review energy use, safety features and service coverage"
+          ],
+          "cta": {
+            "label": "Explore kitchen appliances →",
+            "href": "/go/havells?src=matcher-kitchen",
+            "via": "go",
+            "src": "matcher-kitchen"
+          }
+        },
+        {
+          "id": "air-light",
+          "label": "Air, Lighting & Grooming",
+          "headline": "Comfort, lighting and personal care essentials",
+          "bullets": [
+            "Match air-care coverage/filtration and lighting output to each space",
+            "Compare grooming runtime, attachments and washability",
+            "Check specifications and availability on the official store"
+          ],
+          "cta": {
+            "label": "Browse Havells range →",
+            "href": "/go/havells?src=matcher-air-light",
+            "via": "go",
+            "src": "matcher-air-light"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "eyebrow": "Official range",
+      "heading": "Shop Havells by category",
+      "intro": "Browse key Havells categories and check live configurations, pricing and availability on the official store.",
+      "items": [
+        {
+          "title": "BLDC & Ceiling Fans",
+          "badge": "Cooling",
+          "copy": "Energy-efficient fans in multiple designs — compare sweep, motor type and ratings.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/havells?src=lineup-fans",
+            "via": "go",
+            "src": "lineup-fans"
+          }
+        },
+        {
+          "title": "Water Heaters (Geysers)",
+          "badge": "Hot water",
+          "copy": "Storage and instant options — check capacity, pressure rating and safety features.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/havells?src=lineup-water-heaters",
+            "via": "go",
+            "src": "lineup-water-heaters"
+          }
+        },
+        {
+          "title": "Kitchen Appliances",
+          "badge": "Kitchen",
+          "copy": "Mixer grinders, air fryers and more — review power, capacity and warranty.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/havells?src=lineup-kitchen",
+            "via": "go",
+            "src": "lineup-kitchen"
+          }
+        },
+        {
+          "title": "Air Purifiers & Heaters",
+          "badge": "Air care",
+          "copy": "Comfort solutions for your room — match coverage, filtration and noise levels.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/havells?src=lineup-air-care",
+            "via": "go",
+            "src": "lineup-air-care"
+          }
+        },
+        {
+          "title": "Personal Grooming",
+          "badge": "Grooming",
+          "copy": "Trimmers and grooming tools — compare blades, runtime and attachments.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/havells?src=lineup-grooming",
+            "via": "go",
+            "src": "lineup-grooming"
+          }
+        },
+        {
+          "title": "LED & Home Lighting",
+          "badge": "Lighting",
+          "copy": "Lighting for every space — check wattage, lumens and colour temperature.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/havells?src=lineup-lighting",
+            "via": "go",
+            "src": "lineup-lighting"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why buy Havells appliances from the official store?",
+      "answer": "The official store lets you view current models, specifications and ratings, with manufacturer-backed warranty and access to authorized service/installation support on eligible products as specified on the listing. Always confirm live price, availability and terms at checkout."
+    },
+    {
+      "question": "Does Havells provide installation for products like geysers?",
+      "answer": "Installation or demo support may be available for eligible appliances depending on your PIN code and the product. Check installation availability and terms on the specific product page before ordering."
+    },
+    {
+      "question": "How do I choose the right fan or water heater?",
+      "answer": "Match fan sweep and motor type to your room and efficiency needs. For water heaters, choose capacity for your household and verify pressure/safety ratings for your building. Confirm exact specs on the official listing."
+    },
+    {
+      "question": "Are EMI or bank offers available on Havells?",
+      "answer": "EMI and bank/card payment options may be available on eligible orders, but they vary by product and payment method. Review live options and terms shown at checkout on the official store."
+    },
+    {
+      "question": "Where can I check current Havells prices and stock?",
+      "answer": "Live prices, configurations, stock and checkout offers are shown on havells.com. Use the links on this page to browse the relevant range and confirm details before you buy."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "guide-kit",
+    "sourceFiles": [
+      "app/stores/havells/client.tsx",
+      "app/stores/havells/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs"
+    ],
+    "chrome": []
+  },
+  "faqNote": "Shopping and service details can vary by product and PIN code. Check the official Havells listing and checkout for the latest information.",
+  "mobileCta": {
+    "label": "Check live range & offers on Havells",
+    "href": "/go/havells?src=mobile-sticky",
+    "via": "go",
+    "src": "mobile-sticky"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "slug": "reliance-digital",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Reliance Digital",
+    "apiSlug": "reliance-digital",
+    "goSlug": "reliance-digital",
+    "domain": "reliancedigital.in",
+    "websiteUrl": "https://www.reliancedigital.in/"
+  },
+  "seo": {
+    "title": "Reliance Digital Store Guide — Appliances, Phones & resQ",
+    "description": "Explore Reliance Digital online for smartphones, laptops, inverter ACs, and 4K TVs backed by nationwide resQ installation and service support on Durza.",
+    "canonical": "/stores/reliance-digital"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Reliance Digital — Electronics, Large Appliances & resQ Installation",
+    "lead": "Order smartphones, laptops, refrigerators, and washing machines on reliancedigital.in with multi-bank instant discounts and resQ technician setup.",
+    "context": [
+      "Buying a split AC or front-load washing machine from a retailer with its own service network (resQ) means delivery and wall-mount/plumbing installation stay coordinated under one order."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/reliance-digital?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Electronics Matcher",
+      "heading": "Choose your Reliance Digital category",
+      "intro": "Select a tab to find the right device or appliance. Every CTA opens the official store via a tracked link.",
+      "chip": "resQ Service Network · Multi-Bank Offers · Official Warranty",
+      "options": [
+        {
+          "id": "phones",
+          "label": "Smartphones & Wearables",
+          "name": "5G Flagships, iPhones & Smartwatches",
+          "detail": "Check eligible bank card instant discounts and exchange bonuses at checkout.",
+          "cta": {
+            "label": "Shop Smartphones",
+            "href": "/go/reliance-digital?src=matcher-smartphones",
+            "via": "go",
+            "src": "matcher-smartphones"
+          }
+        },
+        {
+          "id": "laptops",
+          "label": "Work & Gaming Laptops",
+          "name": "Thin-and-Light Ultrabooks, MacBooks & RTX Gaming Rigs",
+          "detail": "Compare core specs and student/bank payment slabs.",
+          "cta": {
+            "label": "Shop Laptops",
+            "href": "/go/reliance-digital?src=matcher-laptops",
+            "via": "go",
+            "src": "matcher-laptops"
+          }
+        },
+        {
+          "id": "home",
+          "label": "Home Cooling & Laundry",
+          "name": "Inverter ACs, Front-Load Washing Machines & Dryers",
+          "detail": "Coordinated doorstep delivery and resQ technician installation.",
+          "cta": {
+            "label": "Shop Home Appliances",
+            "href": "/go/reliance-digital?src=matcher-home-appliances",
+            "via": "go",
+            "src": "matcher-home-appliances"
+          }
+        },
+        {
+          "id": "tv",
+          "label": "TVs, Audio & Kitchen Tech",
+          "name": "4K Google TVs, Soundbars, Dishwashers & Water Purifiers",
+          "detail": "Full manufacturer warranty with optional resQ Care Plans.",
+          "cta": {
+            "label": "Shop TVs & Tech",
+            "href": "/go/reliance-digital?src=matcher-tvs-tech",
+            "via": "go",
+            "src": "matcher-tvs-tech"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does resQ installation work when ordering large appliances on Reliance Digital?",
+      "answer": "Once your AC, TV, or washing machine is delivered, Reliance Digital's resQ service team schedules brand-authorized installation for your PIN code—check standard installation inclusions on the product page."
+    },
+    {
+      "question": "How do bank instant discounts apply on reliancedigital.in?",
+      "answer": "Select an eligible credit/debit card or EMI option on the payment step to verify live minimum-cart thresholds and instant discount caps."
+    }
+  ],
+  "links": [
+    {
+      "label": "Croma store guide",
+      "href": "/stores/croma"
+    },
+    {
+      "label": "Bank offers",
+      "href": "/bank-offers"
+    },
+    {
+      "label": "Electronics category",
+      "href": "/categories/electronics"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "ResqIcon",
+    "iconShapes": [
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "14",
+          "y": "14",
+          "width": "18",
+          "height": "28",
+          "rx": "3"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M18 20h10M18 26h6"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "44",
+          "cy": "40",
+          "r": "10"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M40 40h8M44 36v8"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M36 20l6 6M42 20l-6 6"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Reliance Digital FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/reliance-digital/client.tsx",
+      "app/stores/reliance-digital/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and stores",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Reliance Digital range and check live availability, bank offers, and service terms directly on the official store.",
+    "cta": {
+      "label": "Explore Reliance Digital",
+      "href": "/go/reliance-digital?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

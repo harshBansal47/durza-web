@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "slug": "healthkart",
+  "template": "guide",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "HealthKart",
+    "apiSlug": "healthkart",
+    "goSlug": "healthkart",
+    "domain": "healthkart.com",
+    "websiteUrl": "https://www.healthkart.com"
+  },
+  "seo": {
+    "title": "HealthKart Official Store — Protein, Creatine & Supplements | Durza",
+    "description": "Explore HealthKart supplements by fitness goal — whey, creatine, vitamins and more. Check authenticity guidance and live prices on the official store.",
+    "canonical": "/stores/healthkart"
+  },
+  "hero": {
+    "eyebrow": "Official store guide",
+    "title": "HealthKart Official Store — Protein, Creatine & Sports Nutrition",
+    "lead": "Shop supplements by goal, compare protein and ingredient labels, and check live prices, combos and authenticity guidance on the official HealthKart store.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop HealthKart",
+      "href": "/go/healthkart?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Authenticity & sourcing focus",
+      "body": "HealthKart emphasizes sourcing from brands/authorized channels and provides authenticity verification guidance for eligible products — see details on the site."
+    },
+    {
+      "title": "Wide supplement & nutrition range",
+      "body": "Compare whey, creatine, vitamins, health foods and more across brands and formats with detailed product information."
+    },
+    {
+      "title": "Combos, rewards & value packs",
+      "body": "Combo bundles and loyalty/reward benefits may be available on HealthKart — check live offers and terms on the store."
+    },
+    {
+      "title": "Delivery & returns per policy",
+      "body": "Pan-India delivery and returns/replacements apply as per HealthKart policies and product eligibility — review at checkout."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Pick supplements by your goal",
+      "intro": "Choose your fitness goal for a quick checklist, then browse the matching category on HealthKart.",
+      "options": [
+        {
+          "id": "muscle",
+          "label": "Muscle & Recovery",
+          "headline": "Protein support for training and recovery",
+          "bullets": [
+            "Compare protein per serving, ingredients and suitability (e.g. concentrate/isolate)",
+            "Verify authenticity codes/seals on delivery where applicable",
+            "Choose pack size based on servings and consistency"
+          ],
+          "cta": {
+            "label": "Explore whey protein →",
+            "href": "/go/healthkart?src=matcher-muscle",
+            "via": "go",
+            "src": "matcher-muscle"
+          }
+        },
+        {
+          "id": "strength",
+          "label": "Strength & Performance",
+          "headline": "Creatine and performance nutrition basics",
+          "bullets": [
+            "Check serving size, purity and ingredient transparency",
+            "Follow label directions and hydrate adequately",
+            "Consider combos if you also need protein or accessories"
+          ],
+          "cta": {
+            "label": "Explore performance nutrition →",
+            "href": "/go/healthkart?src=matcher-strength",
+            "via": "go",
+            "src": "matcher-strength"
+          }
+        },
+        {
+          "id": "gainers",
+          "label": "Weight & Calorie Support",
+          "headline": "Gainers and calorie-dense nutrition options",
+          "bullets": [
+            "Review carb/protein ratio and added sugars per serving",
+            "Align with your overall diet and training plan",
+            "Compare value by servings, not just tub price"
+          ],
+          "cta": {
+            "label": "Explore gainers →",
+            "href": "/go/healthkart?src=matcher-gainers",
+            "via": "go",
+            "src": "matcher-gainers"
+          }
+        },
+        {
+          "id": "daily",
+          "label": "Daily Vitamins & Wellness",
+          "headline": "Micronutrients, omega-3 and everyday health",
+          "bullets": [
+            "Check dosage, ingredient form and dietary markers",
+            "Avoid stacking overlapping supplements without guidance",
+            "Review labels and consult a professional if needed"
+          ],
+          "cta": {
+            "label": "Explore vitamins & wellness →",
+            "href": "/go/healthkart?src=matcher-daily",
+            "via": "go",
+            "src": "matcher-daily"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "eyebrow": "Popular categories",
+      "heading": "Shop HealthKart by category",
+      "intro": "Browse key supplement categories and confirm labels, authenticity guidance and live pricing on the official store.",
+      "items": [
+        {
+          "title": "Whey Protein",
+          "badge": "Protein",
+          "copy": "Concentrate, isolate and blends — compare protein per scoop and ingredients.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/healthkart?src=lineup-whey",
+            "via": "go",
+            "src": "lineup-whey"
+          }
+        },
+        {
+          "title": "Creatine",
+          "badge": "Performance",
+          "copy": "Creatine monohydrate and more — check serving, purity and format.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/healthkart?src=lineup-creatine",
+            "via": "go",
+            "src": "lineup-creatine"
+          }
+        },
+        {
+          "title": "Mass Gainers",
+          "badge": "Calories",
+          "copy": "Calorie and carb-protein options — review macros per serving.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/healthkart?src=lineup-gainers",
+            "via": "go",
+            "src": "lineup-gainers"
+          }
+        },
+        {
+          "title": "Pre-Workout & Aminos",
+          "badge": "Training",
+          "copy": "Pre-workout and amino products — check stimulant and ingredient labels.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/healthkart?src=lineup-preworkout",
+            "via": "go",
+            "src": "lineup-preworkout"
+          }
+        },
+        {
+          "title": "Health Foods & Snacks",
+          "badge": "Nutrition",
+          "copy": "Protein foods, peanut butter and bars — compare nutrition per serving.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/healthkart?src=lineup-foods",
+            "via": "go",
+            "src": "lineup-foods"
+          }
+        },
+        {
+          "title": "Vitamins & Omega-3",
+          "badge": "Wellness",
+          "copy": "Multivitamins, fish oil and more — review dosage and suitability.",
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/healthkart?src=lineup-vitamins",
+            "via": "go",
+            "src": "lineup-vitamins"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does HealthKart address product authenticity?",
+      "answer": "HealthKart provides authenticity guidance and verification steps for eligible products and emphasizes sourcing from brands/authorized channels. Follow the verification instructions provided with your product and on the HealthKart site."
+    },
+    {
+      "question": "How do I choose the right protein or supplement?",
+      "answer": "Match the product to your goal, diet and tolerance. Compare protein per serving, ingredients, allergens and certifications on the label, and consult a qualified professional if you have health conditions or specific needs."
+    },
+    {
+      "question": "Are combos or rewards available on HealthKart?",
+      "answer": "Combo packs and loyalty/reward benefits may be offered and can change over time. Check live combo pricing, reward terms and checkout offers on the official HealthKart store."
+    },
+    {
+      "question": "What is the return policy for supplements?",
+      "answer": "Returns/replacements depend on HealthKart’s policy and product eligibility (often requiring items to be unopened/sealed and reported within the stated window). Review the current policy and product conditions before ordering."
+    },
+    {
+      "question": "Where can I check current prices and offers?",
+      "answer": "Live prices, combos and checkout offers are shown on healthkart.com. Use this page to find the right category and confirm current details on the official store."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "legacy": {
+    "family": "guide-kit",
+    "sourceFiles": [
+      "app/stores/healthkart/client.tsx",
+      "app/stores/healthkart/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs"
+    ],
+    "chrome": []
+  },
+  "faqNote": "Supplements support nutrition and training but are not substitutes for medical advice. Read labels carefully and consult a professional when appropriate.",
+  "mobileCta": {
+    "label": "Check live range & offers on HealthKart",
+    "href": "/go/healthkart?src=mobile-sticky",
+    "via": "go",
+    "src": "mobile-sticky"
+  }
+}

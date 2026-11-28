@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "slug": "charles-and-keith",
+  "template": "luxury",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Charles & Keith",
+    "apiSlug": "charles-keith",
+    "goSlug": "charles-keith",
+    "domain": "charleskeith.in",
+    "websiteUrl": "https://www.charleskeith.in/"
+  },
+  "seo": {
+    "title": "Charles & Keith India Store Guide — Bags & Footwear | Durza",
+    "description": "Explore Charles & Keith India's Gabine saddle bags, structured laptop totes, loafers, and wedding block heels. Check official store perks on Durza.",
+    "canonical": "/stores/charles-and-keith"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Charles & Keith India — Architectural Handbags, Loafers & Occasion Heels",
+    "lead": "Clean Singaporean silhouettes—from 14-inch padded work totes to metallic wedding block heels—direct from the official Indian boutique.",
+    "context": [
+      "A 45mm sculptural block heel distributes weight across the heel base so you can stand through an entire Indian wedding reception without sinking into lawn grass."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Boutique",
+      "href": "/go/charles-keith?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Style Matcher",
+      "heading": "Choose your Charles & Keith edit",
+      "intro": "Select a tab to find the right bag or footwear lineup. Every CTA opens the official boutique via a tracked link.",
+      "chip": "Official Boutique · Privilege Membership",
+      "options": [
+        {
+          "id": "work",
+          "label": "Office & Laptop Carry",
+          "name": "Structured Double-Handle Totes & Belted Buckets",
+          "detail": "Holds a 13\"–14\" laptop upright without losing its crisp silhouette.",
+          "cta": {
+            "label": "Shop Work Totes",
+            "href": "/go/charles-keith?src=matcher-work-totes",
+            "via": "go",
+            "src": "matcher-work-totes"
+          }
+        },
+        {
+          "id": "everyday",
+          "label": "Signature Everyday Bags",
+          "name": "Gabine Saddle Bags & Quilted Crossbodies",
+          "detail": "Iconic curved buckle hardware with interchangeable shoulder and crossbody straps.",
+          "cta": {
+            "label": "Shop Gabine & Crossbodies",
+            "href": "/go/charles-keith?src=matcher-everyday-bags",
+            "via": "go",
+            "src": "matcher-everyday-bags"
+          }
+        },
+        {
+          "id": "flats",
+          "label": "Boardroom Flats & Loafers",
+          "name": "Chunky Penny Loafers & Pointed Slingbacks",
+          "detail": "Cushioned footbeds built for all-day office commutes.",
+          "cta": {
+            "label": "Shop Loafers & Flats",
+            "href": "/go/charles-keith?src=matcher-loafers",
+            "via": "go",
+            "src": "matcher-loafers"
+          }
+        },
+        {
+          "id": "occasion",
+          "label": "Wedding & Festive Evenings",
+          "name": "Metallic Strappy Block Heels & Embellished Clutches",
+          "detail": "Lawn-friendly block heels paired with detachable-chain evening clutches.",
+          "cta": {
+            "label": "Shop Occasion Edit",
+            "href": "/go/charles-keith?src=matcher-occasion",
+            "via": "go",
+            "src": "matcher-occasion"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are orders on charleskeith.in shipped within India?",
+      "answer": "Yes—orders on the official India storefront ship domestically in INR with no international customs duties."
+    },
+    {
+      "question": "How do I care for Charles & Keith faux leather in Indian humidity?",
+      "answer": "Store bags stuffed with tissue inside their dust bag away from direct sunlight, and wipe with a dry microfiber cloth after humid commutes."
+    }
+  ],
+  "links": [
+    {
+      "label": "Boardroom to dinner capsule wardrobe (India)",
+      "href": "/collections/boardroom-to-dinner-capsule-wardrobe-india"
+    },
+    {
+      "label": "Wedding & festive luxury gifting edit (India)",
+      "href": "/collections/wedding-and-festive-luxury-gifting-edit-india"
+    },
+    {
+      "label": "Lavie World store guide",
+      "href": "/stores/lavie-world"
+    },
+    {
+      "label": "Fashion category",
+      "href": "/categories/fashion"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "BagHeelIcon",
+    "iconShapes": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M14 28h24v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M20 28v-6a6 6 0 0 1 12 0v6"
+        }
+      },
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": "40",
+          "y": "22",
+          "width": "10",
+          "height": "14",
+          "rx": "2"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M42 36l-4 16h8"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M38 52h14"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Charles & Keith India FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/charles-and-keith/client.tsx",
+      "app/stores/charles-and-keith/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: luxury (high) — Named by you; bags & footwear house"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related collections and guides",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Charles & Keith India range and check live availability, current collections, and terms directly on the official boutique.",
+    "cta": {
+      "label": "Explore Charles & Keith",
+      "href": "/go/charles-keith?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}

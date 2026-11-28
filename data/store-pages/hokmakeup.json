@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "slug": "hokmakeup",
+  "template": "guide",
+  "status": "published",
+  "needsReview": true,
+  "brand": {
+    "name": "HOK Makeup",
+    "apiSlug": "hokmakeup",
+    "goSlug": "hokmakeup",
+    "domain": "hokmakeup.com",
+    "websiteUrl": "https://hokmakeup.com/"
+  },
+  "seo": {
+    "title": "HOK Makeup Official Store Guide — Milani, Revolution & Kits",
+    "description": "Shop HOK Makeup direct for authentic Milani, Makeup Revolution, L.A. Girl, Focallure & lip combos in India. Check batch authenticity and shade tips on Durza.",
+    "canonical": "https://durza.in/stores/hokmakeup"
+  },
+  "hero": {
+    "title": "HOK Makeup — Authentic Milani, Makeup Revolution & Global Beauty in India",
+    "lead": "India's official multi-brand destination for 35+ cult international makeup labels—skip counterfeit marketplace resellers and shop direct-sourced batches.",
+    "context": [],
+    "chips": [],
+    "cta": {
+      "label": "Shop Official Store",
+      "href": "/go/hokmakeup?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "heading": "Find your match",
+      "options": [
+        {
+          "id": "lips",
+          "label": "Cult Lip Stains & Gloss",
+          "name": "Milani Color Fetish, Revolution Pout Gloss & Focallure Transferproof Lips",
+          "detail": "High-pigment lip stains, peptide gloss sticks, and multi-shade lip trios.",
+          "cta": {
+            "label": "Shop Lip Stains & Gloss",
+            "href": "/go/hokmakeup?src=matcher-lips",
+            "via": "go",
+            "src": "matcher-lips"
+          }
+        },
+        {
+          "id": "base",
+          "label": "Humidity-Proof Base",
+          "name": "Milani Make It Last Setting Spray, L.A. Girl Pro Conceal & Skin Silk Foundations",
+          "detail": "Humidity-resistant base essentials formulated to lock makeup through Indian weather.",
+          "cta": {
+            "label": "Shop Complexion & Setting",
+            "href": "/go/hokmakeup?src=matcher-base",
+            "via": "go",
+            "src": "matcher-base"
+          }
+        },
+        {
+          "id": "eyes",
+          "label": "Eyeshadows & Liners",
+          "name": "Makeup Revolution Reloaded Palettes, Lamel & Pinkflash Eye Kits",
+          "detail": "Buildable matte-and-shimmer palettes and waterproof liquid liners.",
+          "cta": {
+            "label": "Shop Eyeshadow & Liners",
+            "href": "/go/hokmakeup?src=matcher-eyes",
+            "via": "go",
+            "src": "matcher-eyes"
+          }
+        },
+        {
+          "id": "combos",
+          "label": "Kits & Brush Sets",
+          "name": "HOK Curated Combos & Jessup Duo-End Brush Collections",
+          "detail": "Bundled lip-and-cheek duos and vegan synthetic brush sets on hokmakeup.com.",
+          "cta": {
+            "label": "Shop Kits & Brush Sets",
+            "href": "/go/hokmakeup?src=matcher-combos",
+            "via": "go",
+            "src": "matcher-combos"
+          }
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "items": [
+        {
+          "title": "Cult Lip Stains & Gloss",
+          "meta": {
+            "path": "/stores/hokmakeup#lineup-lips"
+          }
+        },
+        {
+          "title": "Complexion, Concealers & Setting Sprays",
+          "meta": {
+            "path": "/stores/hokmakeup#lineup-base"
+          }
+        },
+        {
+          "title": "Eyeshadow Palettes & Liners",
+          "meta": {
+            "path": "/stores/hokmakeup#lineup-eyes"
+          }
+        },
+        {
+          "title": "Value Makeup Kits & Brush Sets",
+          "meta": {
+            "path": "/stores/hokmakeup#lineup-combos"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "paragraphs": [
+        "Official Store Guide",
+        "India's official multi-brand destination for 35+ cult international makeup labels—skip counterfeit marketplace resellers and shop direct-sourced batches.",
+        "Imported color cosmetics lose pigment payoff and oxidize faster when stored in unconditioned reseller warehouses—buying from an authorized Indian distributor keeps batch codes fresh and factory-sealed."
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "Why buy direct from HOK Makeup",
+      "items": [
+        {
+          "title": "Authorized 35+ Brand Sourcing",
+          "copy": "Official Indian retail partner sourcing directly from brand principals with valid Indian import labels and batch dates."
+        },
+        {
+          "title": "Curated Kits & Combos",
+          "copy": "Shop multi-piece lip, eye, and brush sets plus a dedicated official offers hub on hokmakeup.com."
+        },
+        {
+          "title": "Filters for Your Routine",
+          "copy": "Browse cruelty-free and vegan filter tags and review product details on the official store before checkout. Visual Category Lineup"
+        }
+      ]
+    },
+    {
+      "type": "lineup",
+      "heading": "Shop by category on HOK Makeup",
+      "items": [
+        {
+          "title": "Cult Lip Stains & Gloss",
+          "image": {
+            "src": "/stores/hokmakeup/lip-stains-gloss.webp",
+            "alt": "Flatlay of global lip gloss sticks and lip stains available on HOK Makeup India"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/hokmakeup?src=lineup-lips",
+            "via": "go",
+            "src": "lineup-lips"
+          },
+          "meta": {
+            "id": "lineup-lips",
+            "benefit": "High-pigment lip stains, peptide gloss sticks, and multi-shade lip trios."
+          }
+        },
+        {
+          "title": "Complexion & Setting",
+          "image": {
+            "src": "/stores/hokmakeup/complexion-setting.webp",
+            "alt": "Foundation, concealer, and setting spray bottles for humidity-resistant makeup base on HOK Makeup"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/hokmakeup?src=lineup-base",
+            "via": "go",
+            "src": "lineup-base"
+          },
+          "meta": {
+            "id": "lineup-base",
+            "benefit": "Humidity-resistant base essentials to lock makeup through Indian weather."
+          }
+        },
+        {
+          "title": "Eyeshadow Palettes & Liners",
+          "image": {
+            "src": "/stores/hokmakeup/eye-palettes.webp",
+            "alt": "Warm neutral and shimmer eyeshadow palette with brushes available on HOK Makeup India"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/hokmakeup?src=lineup-eyes",
+            "via": "go",
+            "src": "lineup-eyes"
+          },
+          "meta": {
+            "id": "lineup-eyes",
+            "benefit": "Buildable matte-and-shimmer palettes and waterproof liquid liners."
+          }
+        },
+        {
+          "title": "Kits & Brush Sets",
+          "image": {
+            "src": "/stores/hokmakeup/hero-cosmetics.webp",
+            "alt": "Flatlay of global lip gloss sticks, eyeshadow palettes, and makeup brushes available on HOK Makeup India"
+          },
+          "cta": {
+            "label": "View on official store",
+            "href": "/go/hokmakeup?src=lineup-combos",
+            "via": "go",
+            "src": "lineup-combos"
+          },
+          "meta": {
+            "id": "lineup-combos",
+            "benefit": "Curated lip-and-cheek combos and vegan synthetic brush sets."
+          }
+        }
+      ]
+    },
+    {
+      "type": "tips",
+      "items": [
+        "Shop on HOK Makeup",
+        "35+ Global Brands · Authorized India Importer · Factory-Sealed"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Shop on HOK Makeup",
+          "href": "href(card.src)"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Find your HOK Makeup pick",
+      "paragraphs": [
+        "Select a tab to explore categories and shop via tracked links to the official store.",
+        "35+ Global Brands · Authorized India Importer · Factory-Sealed"
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Buyer FAQs & related links",
+      "paragraphs": [
+        "Curated internal links"
+      ]
+    },
+    {
+      "type": "linkList",
+      "items": [
+        {
+          "label": "Indian skincare actives & haircare guide",
+          "href": "/guides/indian-skincare-actives-haircare-guide"
+        },
+        {
+          "label": "Nykaa store guide",
+          "href": "/stores/nykaa"
+        },
+        {
+          "label": "Dot & Key store guide",
+          "href": "/stores/dot-and-key"
+        },
+        {
+          "label": "Beauty category",
+          "href": "/categories/beauty"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is HOK Makeup an authorized seller for Milani and Makeup Revolution in India?",
+      "answer": "Yes—HOK Makeup operates as an official Indian retail partner for 35+ international beauty brands, sourcing directly from brand principals with valid Indian import labels and batch dates."
+    },
+    {
+      "question": "Where can I find multi-piece combos and shade bundles on HOK Makeup?",
+      "answer": "Check the official Kits & Combos section on hokmakeup.com for curated 2-piece and 3-piece lip, eye, and brush sets, and check your cart at checkout for active sitewide promo eligibility."
+    }
+  ],
+  "links": [],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {},
+  "faqEyebrow": "HOK Makeup FAQs",
+  "legacy": {
+    "family": "matcher+generic",
+    "sourceFiles": [
+      "app/stores/hokmakeup/client.tsx",
+      "app/stores/hokmakeup/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: guide (high) — Long-form descriptive page (lineup/matcher/comparison/prose)"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Shop by category on HOK Makeup",
+  "linksEyebrow": "Visual Category Lineup",
+  "exploreCta": {
+    "text": "Browse authentic global beauty brands, combos, and kits directly on HOK Makeup and confirm batch details and checkout terms on the official store."
+  }
+}

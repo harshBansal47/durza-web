@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "slug": "wonderchef",
+  "template": "showcase",
+  "status": "published",
+  "needsReview": false,
+  "brand": {
+    "name": "Wonderchef",
+    "apiSlug": "wonderchef",
+    "goSlug": "wonderchef",
+    "domain": "wonderchef.com",
+    "websiteUrl": "https://www.wonderchef.com/"
+  },
+  "seo": {
+    "title": "Wonderchef Official Store Guide — Nutri-Blend & Cookware",
+    "description": "Compare Wonderchef Nutri-Blend mixer grinders, PFOA-free granite cookware, cold-press juicers, and espresso makers. Check kitchen guides on Durza.",
+    "canonical": "/stores/wonderchef"
+  },
+  "hero": {
+    "eyebrow": "Official Store Guide",
+    "title": "Wonderchef — Nutri-Blend Mixers, PFOA-Free Granite Cookware & Coffee",
+    "lead": "Compact high-RPM smoothie and masala blenders, 5-layer granite-finish pans, and home espresso machines curated with Chef Sanjeev Kapoor.",
+    "context": [
+      "A 22,000-RPM compact motor with interchangeable wet and dry stainless-steel blades pulverizes whole garam masala and soaked chutneys in seconds—without hauling out a bulky 3-jar mixer."
+    ],
+    "chips": [],
+    "cta": {
+      "label": "Visit Official Store",
+      "href": "/go/wonderchef?src=store-page",
+      "via": "go",
+      "src": "store-page"
+    }
+  },
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "matcher",
+      "eyebrow": "Kitchen Matcher",
+      "heading": "Choose your Wonderchef setup",
+      "intro": "Select a tab to find the right appliance or cookware. Every CTA opens the official Wonderchef store via a tracked link.",
+      "chip": "22,000 RPM · PFOA-Free · Gas & Induction",
+      "options": [
+        {
+          "id": "blend",
+          "label": "Compact Daily Blending & Masalas",
+          "name": "Nutri-Blend Mixer Grinders (400W–600W Multi-Jar)",
+          "detail": "Small countertop footprint with separate blades for smoothies, dry spices, and chutneys.",
+          "cta": {
+            "label": "Shop Nutri-Blend",
+            "href": "/go/wonderchef?src=matcher-nutriblend",
+            "via": "go",
+            "src": "matcher-nutriblend"
+          }
+        },
+        {
+          "id": "cookware",
+          "label": "Low-Oil Everyday Cooking",
+          "name": "Granite & Ceramic PFOA-Free Non-Stick Cookware",
+          "detail": "Forged aluminum bases compatible with both gas stoves and induction cooktops.",
+          "cta": {
+            "label": "Shop Granite Cookware",
+            "href": "/go/wonderchef?src=matcher-cookware",
+            "via": "go",
+            "src": "matcher-cookware"
+          }
+        },
+        {
+          "id": "coffee",
+          "label": "Home Cafe & Espresso",
+          "name": "Regenta Espresso Machines, French Presses & Frothers",
+          "detail": "15–20 bar pump coffee makers for lattes and cappuccinos at home.",
+          "cta": {
+            "label": "Shop Coffee Makers",
+            "href": "/go/wonderchef?src=matcher-coffee",
+            "via": "go",
+            "src": "matcher-coffee"
+          }
+        },
+        {
+          "id": "healthy",
+          "label": "Healthy Air-Frying & Juicing",
+          "name": "Digital Air Fryers & Slow Cold-Press Juicers",
+          "detail": "Low-RPM masticating juicers that preserve fruit fiber and nutrients.",
+          "cta": {
+            "label": "Shop Air Fryers & Juicers",
+            "href": "/go/wonderchef?src=matcher-airfry-juice",
+            "via": "go",
+            "src": "matcher-airfry-juice"
+          }
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do Wonderchef granite cookware pans work on induction stoves?",
+      "answer": "Most Wonderchef forged granite pans feature a magnetic stainless-steel induction base—check the base compatibility icon on each product page before ordering."
+    },
+    {
+      "question": "How do I extend the life of non-stick granite cookware?",
+      "answer": "Cook on low-to-medium flame, use wooden or silicone spatulas instead of metal spoons, and let the pan cool completely before washing with a soft sponge."
+    }
+  ],
+  "links": [
+    {
+      "label": "Milton store guide",
+      "href": "/stores/milton"
+    },
+    {
+      "label": "Havells store guide",
+      "href": "/stores/havells"
+    },
+    {
+      "label": "Wedding & festive luxury gifting edit (India)",
+      "href": "/collections/wedding-and-festive-luxury-gifting-edit-india"
+    },
+    {
+      "label": "Home & Kitchen category",
+      "href": "/categories/home-kitchen"
+    }
+  ],
+  "live": {
+    "offers": "ledger"
+  },
+  "design": {
+    "icon": "KitchenIcon",
+    "iconShapes": [
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M18 16h10v20a5 5 0 0 1-10 0V16Z"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M23 36v14"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M36 44h18"
+        }
+      },
+      {
+        "tag": "ellipse",
+        "attrs": {
+          "cx": "45",
+          "cy": "36",
+          "rx": "9",
+          "ry": "4"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M36 36v8a9 4 0 0 0 18 0v-8"
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M40 18c2 2 2 4 0 6M46 18c2 2 2 4 0 6M52 18c2 2 2 4 0 6"
+        }
+      }
+    ]
+  },
+  "faqEyebrow": "Wonderchef FAQs",
+  "legacy": {
+    "family": "matcher",
+    "sourceFiles": [
+      "app/stores/wonderchef/client.tsx",
+      "app/stores/wonderchef/page.tsx"
+    ],
+    "unmapped": [],
+    "notes": [
+      "template: showcase (medium) — Hero + 4-option matcher + links + live offers: commerce-first, short copy"
+    ],
+    "chrome": []
+  },
+  "linksHeading": "Related guides and stores",
+  "linksEyebrow": "Curated Links",
+  "exploreCta": {
+    "text": "Browse the full Wonderchef range and check live availability, compatibility, and terms directly on the official store.",
+    "cta": {
+      "label": "Explore Wonderchef",
+      "href": "/go/wonderchef?src=store-page-bottom",
+      "via": "go",
+      "src": "store-page-bottom"
+    }
+  }
+}
