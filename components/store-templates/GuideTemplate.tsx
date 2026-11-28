@@ -3,7 +3,7 @@ import { ArrowUpRight, BadgeCheck, CreditCard, Home, ShieldCheck, Sparkles, Truc
 import TrustStats from "@/components/store/TrustStats";
 import { BlockList } from "./Blocks";
 import { RecordView, StickyCta, Tail, primaryHref, type TemplateProps } from "./shared";
-import { THEME, ctaHref, outbound, windowState } from "./util";
+import { THEME, ctaHref, formatIstDate, outbound, windowState } from "./util";
 
 const ICONS: Record<string, typeof Zap> = { shield: ShieldCheck, truck: Truck, wrench: Wrench, "credit-card": CreditCard, zap: Zap, home: Home, "badge-check": BadgeCheck, sparkles: Sparkles };
 
@@ -31,7 +31,7 @@ export default function GuideTemplate({ page, live }: TemplateProps) {
               {page.hero.eyebrow && <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">{page.hero.eyebrow}</span>}
               {promo && state !== "none" && (
                 <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${state === "ended" ? "bg-red-500/20 text-red-200" : "bg-emerald-400/15 text-emerald-200"}`}>
-                  {state === "ended" ? "Promo ended" : state === "upcoming" ? "Starts soon" : "Live now"} · {promo.label}{promo.end ? ` · until ${new Date(promo.end).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : ""}
+                  {state === "ended" ? "Promo ended" : state === "upcoming" ? "Starts soon" : "Live now"} · {promo.label}{promo.end ? ` · until ${formatIstDate(promo.end)}` : ""}
                 </span>
               )}
             </div>
@@ -43,7 +43,7 @@ export default function GuideTemplate({ page, live }: TemplateProps) {
               {hasDeals && page.hero.cta?.href === "#deals"
                 ? <a href="#deals" className={t.btn}>{page.hero.cta.label}</a>
                 : <a href={href} {...outbound(href)} className={t.btn}>{page.hero.cta?.label ?? `Shop ${page.brand.name}`} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a>}
-              {second && (() => { const h = ctaHref(page, second, live.forcedStoreHref); return <a href={h} {...outbound(h)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 text-sm font-semibold text-white transition hover:bg-white/10">{second.label}</a>; })()}
+              {second && (() => { const h = ctaHref(page, second, live.forcedStoreHref, live.offers); return <a href={h} {...outbound(h)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 text-sm font-semibold text-white transition hover:bg-white/10">{second.label}</a>; })()}
             </div>
           </div>
 

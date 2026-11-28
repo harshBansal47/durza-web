@@ -136,13 +136,15 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Code Official store Shop",
-          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Code Official store Shop",
+        "href": "/go/lavie-world?src=store-page",
+        "via": "go",
+        "src": "store-page",
+        "brand": "lavie-world",
+        "liveOffer": true
+      }
     },
     {
       "type": "stack",

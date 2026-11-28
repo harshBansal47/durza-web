@@ -14,7 +14,7 @@
   "seo": {
     "title": "HOK Makeup Official Store Guide — Milani, Revolution & Kits",
     "description": "Shop HOK Makeup direct for authentic Milani, Makeup Revolution, L.A. Girl, Focallure & lip combos in India. Check batch authenticity and shade tips on Durza.",
-    "canonical": "https://durza.in/stores/hokmakeup"
+    "canonical": "/stores/hokmakeup"
   },
   "hero": {
     "title": "HOK Makeup — Authentic Milani, Makeup Revolution & Global Beauty in India",
@@ -221,13 +221,13 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Shop on HOK Makeup",
-          "href": "href(card.src)"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Shop on HOK Makeup",
+        "href": "/go/hokmakeup?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
     },
     {
       "type": "prose",

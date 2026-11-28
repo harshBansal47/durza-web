@@ -18,7 +18,7 @@ export function splitTitle(title: string): [string, string | null] {
 }
 
 export function primaryHref(page: StorePage, live: StoreLive): string {
-  return page.hero.cta ? ctaHref(page, page.hero.cta, live.forcedStoreHref) : storeGoHref(page.brand.goSlug, "store-page", live.forcedStoreHref ?? undefined);
+  return page.hero.cta ? ctaHref(page, page.hero.cta, live.forcedStoreHref, live.offers) : storeGoHref(page.brand.goSlug, "store-page", live.forcedStoreHref ?? undefined);
 }
 
 export function Logo({ page, live, size = 56, className = "" }: { page: StorePage; live: StoreLive; size?: number; className?: string }) {
@@ -30,7 +30,7 @@ export function Logo({ page, live, size = 56, className = "" }: { page: StorePag
 }
 
 export function StickyCta({ page, live, tone }: { page: StorePage; live: StoreLive; tone: Variant }) {
-  const href = page.mobileCta ? ctaHref(page, page.mobileCta, live.forcedStoreHref) : storeGoHref(page.brand.goSlug, "mobile-sticky", live.forcedStoreHref ?? undefined);
+  const href = page.mobileCta ? ctaHref(page, page.mobileCta, live.forcedStoreHref, live.offers) : storeGoHref(page.brand.goSlug, "mobile-sticky", live.forcedStoreHref ?? undefined);
   const lux = tone === "luxury";
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ledger-line bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur md:hidden">

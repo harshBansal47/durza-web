@@ -8,10 +8,15 @@ import { storePageSchema } from "@/lib/store-pages/schema";
 import type { StoreLive } from "@/components/store-templates/util";
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt, fill, className, sizes: _s, priority: _p, ...rest }: Record<string, unknown>) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src as string} alt={alt as string} className={className as string} style={fill ? { position: "absolute", inset: 0, width: "100%", height: "100%" } : (rest.style as object)} />
-  ),
+  default: ({ src, alt, fill, className, ...rest }: Record<string, unknown>) => {
+    const htmlProps = { ...rest };
+    delete htmlProps.sizes;
+    delete htmlProps.priority;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={src as string} alt={alt as string} className={className as string} style={fill ? { position: "absolute", inset: 0, width: "100%", height: "100%" } : (htmlProps.style as object)} />
+    );
+  },
 }));
 vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
 vi.mock("@/components/Analytics", () => ({ RecordView: () => null }));

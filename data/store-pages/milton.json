@@ -216,13 +216,14 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Shop on Milton",
-          "href": "link(need.url, need.sub)"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Shop on Milton",
+        "href": "https://www.milton.in/collections/thermosteel-flasks",
+        "via": "vcommission",
+        "brand": "milton",
+        "sub": "need_hot"
+      }
     },
     {
       "type": "prose",

@@ -238,7 +238,7 @@
           }
         }
       ],
-      "intro": "Select ASUS laptops with promotional pricing for 18–30 November 2026. No coupon codes are required for these listed deals. Always verify the exact SKU specs, final checkout price, stock, and terms on ASUS.",
+      "intro": "Select ASUS laptops with promotional pricing during the window shown above. No coupon codes are required for these listed deals. Always verify the exact SKU specs, final checkout price, stock, and terms on ASUS.",
       "note": "Focus on the final deal price and listed specs. Strike-through/MRP and savings can vary by listing and may look high on older models.",
       "window": {
         "start": "2026-11-18",
@@ -251,7 +251,7 @@
     {
       "type": "cta",
       "heading": "ASUS Adobe Creative Cloud 1-month bundle",
-      "text": "ASUS may offer an Adobe Creative Cloud 1-month bundle on eligible purchases. Check the official ASUS offer page for eligibility, redemption steps, supported products, and terms. Promo period shown on this page: 18–30 November 2026 (verify current terms on ASUS).",
+      "text": "ASUS may offer an Adobe Creative Cloud 1-month bundle on eligible purchases. Check the official ASUS offer page for eligibility, redemption steps, supported products, and terms. The offer window shown on this page is indicative; verify current terms on ASUS.",
       "cta": {
         "label": "View Adobe Bundle Offer",
         "href": "https://www.asus.com/in/content/asus-offers-adobe-creative-cloud/",
@@ -275,10 +275,10 @@
       "type": "prose",
       "heading": "Buy now or wait? (seasonal note)",
       "paragraphs": [
-        "These listed ASUS promotions are valid through 30 Nov 2026. With Black Friday/weekend sale periods often around the corner, prices and bundles can change quickly.",
+        "These listed ASUS promotions are shown for the window indicated above; check the live badge and ASUS terms before buying. With Black Friday/weekend sale periods often around the corner, prices and bundles can change quickly.",
         "Buy now: if the exact SKU you want is in stock at a price/config you’re happy with.",
         "Wait/watch: if you’re flexible and want to compare upcoming bank offers or bundle changes—but stock/configurations may shift.",
-        "Deal details above are based on provided promotional information for 18–30 November 2026. TUF Gaming A15 listings link to the official ASUS TUF Gaming A15 (2021) product-family page; confirm the exact generation/specs for each SKU on ASUS before purchase. This page is informational and not an ASUS-exclusive offer."
+        "Deal details above are based on the promotional information supplied for the window shown above. TUF Gaming A15 listings link to the official ASUS TUF Gaming A15 (2021) product-family page; confirm the exact generation/specs for each SKU on ASUS before purchase. This page is informational and not an ASUS-exclusive offer."
       ]
     },
     {
@@ -645,13 +645,13 @@
       "app/stores/asus/page.tsx"
     ],
     "unmapped": [
-      "Select laptops with promotional pricing • Valid 18–30 Nov 2026",
-      "November promos live: 18–30 Nov 2026",
+      "Select laptops with promotional pricing • validity moved to the structured promo window",
+      "Promo window badge (now data-driven)",
       "Additional ASUS benefit",
       "Recommended spec tier:",
       "Indicative range (last checked 20 Nov 2026)",
       "ASUS Official India Store",
-      "ASUS November Deals Select laptops with promotional pricing • Valid 18–30 Nov 2026 View deals"
+      "ASUS deals heading with validity badge (now data-driven)"
     ],
     "notes": [
       "Asus: hero lead/eyebrow, promo window and deal intro were set by a dedicated step; the rest is generic conversion (needsReview).",

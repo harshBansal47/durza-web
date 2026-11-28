@@ -201,6 +201,10 @@
         {
           "title": "Diaper Cost Tracker",
           "copy": "Compare per-piece diaper costs across pack sizes and plan smarter bulk restocks as your baby grows."
+        },
+        {
+          "title": "Baby Gear Fit & Safety Matrix",
+          "copy": "Compare stroller and car seat weights, fold mechanisms and safety ratings to pick the right baby gear on FirstCry."
         }
       ]
     },
@@ -220,6 +224,10 @@
         {
           "label": "Interactive Tool Diaper Cost Tracker Compare per-piece diaper costs across pack sizes and plan smarter bulk restocks as your baby grows. Open tracker",
           "href": "/stores/firstcry/diaper-cost-tracker"
+        },
+        {
+          "label": "Interactive Tool Baby Gear Fit & Safety Matrix Compare stroller and car seat weights, fold mechanisms and safety ratings to pick the right baby gear on FirstCry. Open finder",
+          "href": "/stores/firstcry/baby-gear-finder"
         }
       ]
     },
@@ -256,13 +264,13 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Visit Official FirstCry Store",
-          "href": "storeGoHref(\"firstcry\", \"store-page-bottom\")"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Visit Official FirstCry Store",
+        "href": "/go/firstcry?src=store-page-bottom",
+        "via": "go",
+        "src": "store-page-bottom"
+      }
     }
   ],
   "faqs": [

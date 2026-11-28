@@ -58,13 +58,13 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Explore on InVideo",
-          "href": "forcedStoreHref ?? active.cta"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Explore on InVideo",
+        "href": "/go/invideo?src=matcher-invideo-ai",
+        "via": "go",
+        "src": "matcher-invideo-ai"
+      }
     },
     {
       "type": "prose",
@@ -91,12 +91,17 @@
         {
           "label": "Software category Browse software tools, subscriptions, and digital services",
           "href": "/categories/software"
-        },
-        {
-          "label": "Open",
-          "href": "forcedStoreHref ?? (topOffer ? (topOffer.targetUrl.startsWith(\"/go/\") ? topOffer.targetUrl : storeHref) : storeHref)"
         }
       ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Open",
+        "href": "/go/invideo?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
     }
   ],
   "faqs": [

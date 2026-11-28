@@ -38,6 +38,12 @@ export const ctaSchema = z.object({
   program: z.string().max(40).optional(),
   /** Per-placement tag: vCommission `p1` / Admitad `src`. */
   sub: z.string().max(160).optional(),
+  /**
+   * Use the first live API offer's tracked deep link when one exists; the CTA
+   * above is the fallback. Keeps `link(topOffer.targetUrl, topOffer.subId)`
+   * semantics without storing live offer data in the document.
+   */
+  liveOffer: z.boolean().optional(),
 });
 export type Cta = z.infer<typeof ctaSchema>;
 

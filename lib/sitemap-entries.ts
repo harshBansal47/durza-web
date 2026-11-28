@@ -17,6 +17,7 @@ import type { CouponPublic, EditorialContent, EditorialType } from "@/lib/types"
 import { editorialPath } from "@/lib/editorial-path";
 import { TOPICS } from "@/lib/topics";
 import { CUSTOM_STORE_SLUGS } from "@/lib/custom-store-pages";
+import { hasStorePageDoc } from "@/lib/store-pages/registry";
 
 /**
  * Store slugs that permanently redirect to a canonical store URL.
@@ -240,22 +241,23 @@ async function shardEntriesUnfiltered({ kind, chunk }: SitemapId): Promise<Metad
     // must not be submitted here. Custom-designed pages always carry unique
     // content and are indexable by design.
     return stores
-      .filter(
-        (store) =>
-          !REDIRECTED_STORE_ALIAS_SLUGS.has(store.slug) &&
-          isHomepageIndiaRelevant(store.slug) &&
-          (store.slug !== "hok-makeup" && CUSTOM_STORE_SLUGS.has(store.slug) ||
-            isIndexableStore(store.offer_count, cleanStoreDescription(store.description))),
-      )
-      .map((store) => {
+      .filter((store) => {
+        if (REDIRECTED_STORE_ALIAS_SLUGS.has(store.slug)) return false;
+        if (!isHomepageIndiaRelevant(store.slug)) return false;
         const custom = store.slug !== "hok-makeup" && CUSTOM_STORE_SLUGS.has(store.slug);
+        return custom || isIndexableStore(store.offer_count, cleanStoreDescription(store.description));
+      })
+      .map((store) => {
+        const curated =
+          store.slug !== "hok-makeup" &&
+          (CUSTOM_STORE_SLUGS.has(store.slug) || hasStorePageDoc(store.slug));
         return {
           url: `${SITE_URL}/stores/${store.slug}`,
           // No honest per-page "last changed" signal exists for stores — so no lastmod.
           changeFrequency: "weekly" as const,
-          // Custom-built brand pages carry unique tools and FAQs; give them the
-          // same weight as the editorial pages in /sitemap/guides.xml.
-          priority: custom ? 0.8 : 0.6,
+          // Curated brand pages — hand-written or template-backed — carry unique
+          // tools and FAQs; give them the same weight as editorial pages.
+          priority: curated ? 0.8 : 0.6,
         };
       });
   }

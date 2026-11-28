@@ -40,17 +40,25 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Compare plans on NordPass",
-          "href": "link(\"https://nordpass.com/plans/\", \"plan_compare\")"
-        },
-        {
-          "label": "Code Official store Shop",
-          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Compare plans on NordPass",
+        "href": "https://nordpass.com/plans/",
+        "via": "vcommission",
+        "brand": "nordpass",
+        "sub": "plan_compare"
+      }
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Code Official store Shop",
+        "href": "/go/nordpass?src=store-page",
+        "via": "go",
+        "src": "store-page",
+        "brand": "nordpass",
+        "liveOffer": true
+      }
     },
     {
       "type": "stack",

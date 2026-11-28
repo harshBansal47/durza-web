@@ -30,7 +30,7 @@ hirafragrance,luxury,medium,Attars & oils; fragrance is image/mood-led,matcher,,
 hkvitals,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
 hokmakeup,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),matcher,luxury,makeup with image cards,yes,10,2,yes
 iba-cosmetics,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,4,3,
-igp,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,5,4,
+igp,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,showcase,gifting; stacking maths - review for richer visual/occasion layout,yes,5,4,
 indus-valley,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
 invideo,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,6,3,
 italiarail-many-geos,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,

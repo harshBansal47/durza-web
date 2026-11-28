@@ -14,7 +14,7 @@
   "seo": {
     "title": "Wear Your Words Store Guide — Embellished & Wide-Leg Jeans",
     "description": "Explore Wear Your Words' rhinestone-embellished wide-leg jeans, pearl denim, and Flèur Bloom floral collections. Check sizing and wash care on Durza.",
-    "canonical": "https://durza.in/stores/wearyourwords"
+    "canonical": "/stores/wearyourwords"
   },
   "hero": {
     "title": "Wear Your Words — Rhinestone-Embellished, Pearl & Wide-Leg Statement Jeans",
@@ -221,13 +221,13 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Shop on Wear Your Words",
-          "href": "href(card.src)"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Shop on Wear Your Words",
+        "href": "/go/wearyourwords?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
     },
     {
       "type": "prose",

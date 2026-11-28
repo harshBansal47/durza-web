@@ -39,13 +39,14 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Check Delivery Slots on IGP",
-          "href": "link(\"https://www.igp.com\", \"delivery_advisor\")"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Check Delivery Slots on IGP",
+        "href": "https://www.igp.com/",
+        "via": "vcommission",
+        "brand": "igp",
+        "sub": "delivery_advisor"
+      }
     },
     {
       "type": "prose",
@@ -73,12 +74,19 @@
         {
           "label": "Kama Ayurveda Ayurvedic skincare and wellness gifting staples",
           "href": "/stores/kama-ayurveda"
-        },
-        {
-          "label": "Code Official store Shop",
-          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
         }
       ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Code Official store Shop",
+        "href": "/go/igp?src=store-page",
+        "via": "go",
+        "src": "store-page",
+        "brand": "igp",
+        "liveOffer": true
+      }
     },
     {
       "type": "stack",

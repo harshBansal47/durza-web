@@ -184,9 +184,9 @@
       "type": "cta",
       "cta": {
         "label": "Configure on Lenovo.com",
-        "href": "/go/lenovo-india?src=lineup-${item.slug}",
+        "href": "/go/lenovo-india?src=lineup-legion-pro-slim",
         "via": "go",
-        "src": "lineup-${item.slug}"
+        "src": "lineup-legion-pro-slim"
       }
     },
     {

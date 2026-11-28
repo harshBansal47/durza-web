@@ -75,21 +75,6 @@
       ]
     },
     {
-      "type": "prose",
-      "paragraphs": [
-        "Open guide →"
-      ]
-    },
-    {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Open guide →",
-          "href": "s.href"
-        }
-      ]
-    },
-    {
       "type": "stack",
       "title": "How to check Lenskart savings at checkout",
       "lead": "A simple way to compare the final payable amount before placing an order:",

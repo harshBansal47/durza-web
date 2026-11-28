@@ -61,12 +61,19 @@
         {
           "label": "Indian skincare actives & haircare guide Educational picks for actives, routines, and tracked shopping",
           "href": "/guides/indian-skincare-actives-haircare-guide"
-        },
-        {
-          "label": "Code Official store Shop",
-          "href": "topOffer ? link(topOffer.targetUrl, topOffer.subId) : ctaHref"
         }
       ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Code Official store Shop",
+        "href": "/go/iba-cosmetics?src=store-page",
+        "via": "go",
+        "src": "store-page",
+        "brand": "iba-cosmetics",
+        "liveOffer": true
+      }
     },
     {
       "type": "stack",

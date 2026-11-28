@@ -154,13 +154,13 @@
       ]
     },
     {
-      "type": "linkList",
-      "items": [
-        {
-          "label": "Explore on Salty",
-          "href": "outHref(item.src)"
-        }
-      ]
+      "type": "cta",
+      "cta": {
+        "label": "Explore on Salty",
+        "href": "/go/salty-co-in-ecommerce-cps-india?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
     },
     {
       "type": "lineup",

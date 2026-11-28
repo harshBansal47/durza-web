@@ -22,7 +22,21 @@ export type Variant = "luxury" | "guide" | "showcase";
  * The Admitad "forced" CPS link (when the API provides one) overrides /go and vCommission links,
  * but not Admitad `/out` deep links, matching the existing store pages.
  */
-export function ctaHref(page: StorePage, cta: Cta, forced?: string | null): string {
+export function ctaHref(
+  page: StorePage,
+  cta: Cta,
+  forced?: string | null,
+  offers?: StoreOfferCard[],
+): string {
+  if (cta.liveOffer && offers?.length) {
+    const offer = offers[0]!;
+    return getAffiliateLink(
+      (cta.brand ?? page.brand.goSlug) as AffiliateBrand,
+      offer.targetUrl,
+      offer.subId,
+      forced,
+    );
+  }
   switch (cta.via) {
     case "vcommission":
       return getAffiliateLink((cta.brand ?? page.brand.goSlug) as AffiliateBrand, cta.href, cta.sub ?? "store_page", forced);
@@ -48,12 +62,40 @@ export function monogram(name: string): string {
 /** Split a "A · B · C" chip string. */
 export const splitChips = (s?: string): string[] => (s ? s.split(/\s*[·•|]\s*/).map((x) => x.trim()).filter(Boolean) : []);
 
+/** Asia/Kolkata has a fixed +05:30 offset, so date-only boundaries need no DST lookup. */
+const IST_OFFSET_MS = (5 * 60 + 30) * 60_000;
+const DAY_MS = 24 * 60 * 60_000;
+const YYYY_MM_DD = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Midnight at the start of a YYYY-MM-DD day in Asia/Kolkata, as a UTC epoch. */
+function istDayStart(value: string): number | null {
+  const m = YYYY_MM_DD.exec(value);
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const midnightUtc = Date.UTC(year, month - 1, day);
+  const parsed = new Date(midnightUtc);
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return null;
+  return midnightUtc - IST_OFFSET_MS;
+}
+
+/** Date-only display in the same timezone as the promo window boundaries. */
+export function formatIstDate(value: string): string {
+  const ms = istDayStart(value);
+  if (ms === null) return value;
+  return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+}
+
 /** Promo windows are DATA: the template decides live/ended, a page can never advertise a dead deal. */
 export function windowState(w: { start?: string; end?: string } | undefined, now = Date.now()): "live" | "upcoming" | "ended" | "none" {
   if (!w || (!w.start && !w.end)) return "none";
-  const start = w.start ? Date.parse(`${w.start}T00:00:00+05:30`) : -Infinity;
-  const end = w.end ? Date.parse(`${w.end}T23:59:59.999+05:30`) : Infinity;
-  return now < start ? "upcoming" : now > end ? "ended" : "live";
+  const start = w.start ? istDayStart(w.start) : null;
+  const end = w.end ? istDayStart(w.end) : null;
+  if ((w.start && start === null) || (w.end && end === null)) return "none";
+  const startMs = start ?? -Infinity;
+  const endMs = end === null ? Infinity : end + DAY_MS - 1;
+  return now < startMs ? "upcoming" : now > endMs ? "ended" : "live";
 }
 
 export const formatInr = (v?: string) => v ?? "";

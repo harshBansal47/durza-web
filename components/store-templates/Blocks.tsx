@@ -47,7 +47,7 @@ function Lineup({ b, ctx }: { b: B<"lineup">; ctx: Ctx }) {
       <Head v={v} eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} />
       <ul className={`mt-8 grid gap-5 ${lux ? "gap-y-10 sm:grid-cols-2 lg:grid-cols-3" : v === "guide" ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
         {b.items.map((it) => {
-          const href = it.cta ? ctaHref(page, it.cta, forced) : null;
+          const href = it.cta ? ctaHref(page, it.cta, forced, live.offers) : null;
           const body = (
             <>
               {lux ? (
@@ -112,7 +112,7 @@ function DealCards({ b, ctx }: { b: B<"dealCards">; ctx: Ctx }) {
       {b.note && <p className="mt-3 max-w-3xl text-sm text-ink-soft">{b.note}</p>}
       <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {b.items.map((it) => {
-          const href = it.cta ? ctaHref(page, it.cta, live.forcedStoreHref) : undefined;
+          const href = it.cta ? ctaHref(page, it.cta, live.forcedStoreHref, live.offers) : undefined;
           const bar = (it.accent && ACCENTS[it.accent]) || "var(--sp-accent)";
           return (
             <li key={it.name} className={`${t.card} flex flex-col overflow-hidden ${ended ? "opacity-60" : ""}`}>
@@ -238,7 +238,7 @@ function Callout({ b }: { b: B<"callout"> }) {
 
 function CtaBand({ b, ctx }: { b: B<"cta">; ctx: Ctx }) {
   const { page, live, variant: v } = ctx; const t = THEME[v];
-  const href = ctaHref(page, b.cta, live.forcedStoreHref);
+  const href = ctaHref(page, b.cta, live.forcedStoreHref, live.offers);
   if (!b.heading && !b.text && !b.eyebrow) return <div className="mt-8"><Out href={href} className={t.btn}>{b.cta.label} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Out></div>;
   return (
     <section className={`${t.section}`}>
@@ -282,7 +282,7 @@ export function BlockList({ blocks, ctx }: { blocks: StoreBlock[]; ctx: Ctx }) {
             return (
               <MatcherBlock key={i} id={`${page.slug}-matcher-${i}`} eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} chip={b.chip} variant={ctx.variant}
                 glyph={page.design.iconShapes}
-                options={b.options.map((o) => ({ id: o.id, label: o.label, headline: o.headline, name: o.name, detail: o.detail, bullets: o.bullets, note: o.note, ctaLabel: o.cta?.label, href: o.cta ? ctaHref(page, o.cta, live.forcedStoreHref) : undefined }))} />
+                options={b.options.map((o) => ({ id: o.id, label: o.label, headline: o.headline, name: o.name, detail: o.detail, bullets: o.bullets, note: o.note, ctaLabel: o.cta?.label, href: o.cta ? ctaHref(page, o.cta, live.forcedStoreHref, live.offers) : undefined }))} />
             );
           case "lineup": return <Lineup key={i} b={b} ctx={ctx} />;
           case "dealCards": return <DealCards key={i} b={b} ctx={ctx} />;

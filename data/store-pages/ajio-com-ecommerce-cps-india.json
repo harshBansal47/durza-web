@@ -31,7 +31,7 @@
   "highlights": [
     {
       "title": "Deals live",
-      "body": "${offers.length} today"
+      "body": "Live AJIO offers today"
     },
     {
       "title": "Source",
@@ -54,10 +54,19 @@
       "type": "linkList",
       "items": [
         {
-          "label": "( )",
-          "href": "#${s.id}"
+          "label": "Browse live AJIO offers",
+          "href": "#deals"
         }
       ]
+    },
+    {
+      "type": "cta",
+      "cta": {
+        "label": "Shop all AJIO offers",
+        "href": "/go/ajio-com-ecommerce-cps-india?src=store-page",
+        "via": "go",
+        "src": "store-page"
+      }
     }
   ],
   "faqs": [
