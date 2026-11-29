@@ -16,6 +16,7 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import InstallPrompt from "@/components/InstallPrompt";
 import QueryProvider from "@/components/providers/QueryProvider";
 import { BRAND } from "@/lib/brand";
+import { CREDIT_CARDS_ENABLED } from "@/lib/credit-card-flags";
 import { getHasComparisons } from "@/lib/layout-data";
 import { SessionProvider } from "@/components/session/SessionProvider";
 import "@fontsource-variable/newsreader";
@@ -93,7 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               >
                 Skip to content
               </a>
-              <Header />
+              <Header creditCardsEnabled={CREDIT_CARDS_ENABLED} />
               <FilterNavigationProvider>
                 <main id="main" className="flex-1">
                   {children}

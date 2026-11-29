@@ -17,6 +17,7 @@ All displayed facts still come from API `card.facts` with `source_url` and `veri
 - P8 — added test-facing claim lint, safe URL/source helpers and synthetic fixtures.
 - P9 — added page-level rendering, flag, source, compare and sitemap coverage; deduplicated issuer chips.
 - P10 — added a reproducible static visual harness, hardened hero/target sizing and captured before/after screenshots.
+- Post-merge — added a `Credit cards` secondary-nav link to `/credit-cards`, gated by the existing server-side `CREDIT_CARDS_ENABLED` flag.
 
 Decisions and rejected alternatives are recorded in `docs/credit-cards/DECISIONS.md`. The optional API additions are in `docs/credit-cards/BACKEND_CONTRACT.md`.
 

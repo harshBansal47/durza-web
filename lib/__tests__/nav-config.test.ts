@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  CREDIT_CARDS_NAV,
   EXPLORE_TOPICS_NAV,
   PRIMARY_NAV,
   SAVED_NAV,
   SECONDARY_NAV,
   SITE_NAV,
+  getSecondaryNav,
 } from "@/lib/nav-config";
 
 describe("single header nav config", () => {
@@ -21,6 +23,7 @@ describe("single header nav config", () => {
       "/categories",
       "/collections",
       "/bank-offers",
+      "/credit-cards",
       "/black-friday",
       "/methodology",
       "/saved",
@@ -45,11 +48,34 @@ describe("single header nav config", () => {
       "Saved",
     ]);
     expect(SITE_NAV.some((item) => item.label === "More")).toBe(false);
+    expect(CREDIT_CARDS_NAV).toEqual({
+      label: "Credit cards",
+      href: "/credit-cards",
+      tier: 3,
+      requiresCreditCards: true,
+    });
     expect(EXPLORE_TOPICS_NAV).toEqual({
       label: "Explore all topics",
       href: "/topics",
       icon: "compass",
     });
+  });
+
+  it("shows the credit-card nav link only when the routes are enabled", () => {
+    expect(getSecondaryNav(false).map((item) => item.href)).not.toContain("/credit-cards");
+    expect(getSecondaryNav(true).map((item) => item.href)).toContain("/credit-cards");
+    expect(getSecondaryNav(true).map((item) => item.href)).toEqual([
+      "/coupons",
+      "/deals",
+      "/stores",
+      "/categories",
+      "/collections",
+      "/bank-offers",
+      "/credit-cards",
+      "/black-friday",
+      "/methodology",
+      "/saved",
+    ]);
   });
 
   it("marks only the seasonal item and provides the saved shortcut", () => {

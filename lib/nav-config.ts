@@ -14,6 +14,8 @@ export interface SiteNavItem {
   badge?: string;
   /** Seasonal accent pill; remove the flag to turn it off. */
   seasonal?: boolean;
+  /** Only show the link when the credit-card routes are enabled. */
+  requiresCreditCards?: boolean;
 }
 
 export const SITE_NAV: readonly SiteNavItem[] = [
@@ -27,6 +29,12 @@ export const SITE_NAV: readonly SiteNavItem[] = [
   { label: "Collections", href: "/collections", tier: 3 },
   { label: "Bank & card offers", href: "/bank-offers", tier: 3 },
   {
+    label: "Credit cards",
+    href: "/credit-cards",
+    tier: 3,
+    requiresCreditCards: true,
+  },
+  {
     label: "Black Friday 2026",
     href: "/black-friday",
     tier: 3,
@@ -39,8 +47,18 @@ export const SITE_NAV: readonly SiteNavItem[] = [
 ] as const;
 
 export const PRIMARY_NAV = SITE_NAV.filter((item) => item.tier === 1);
-export const SECONDARY_NAV = SITE_NAV.filter((item) => item.tier === 3);
+export const SECONDARY_NAV = SITE_NAV.filter(
+  (item) => item.tier === 3 && !item.requiresCreditCards,
+);
+export const CREDIT_CARDS_NAV = SITE_NAV.find((item) => item.href === "/credit-cards");
 export const SAVED_NAV = SITE_NAV.find((item) => item.href === "/saved");
+
+/** Secondary links in config order, with gated links only when enabled. */
+export function getSecondaryNav(creditCardsEnabled: boolean): readonly SiteNavItem[] {
+  return SITE_NAV.filter(
+    (item) => item.tier === 3 && (!item.requiresCreditCards || creditCardsEnabled),
+  );
+}
 
 /** Right-hand call to action in the primary row, outside the scrolling strip. */
 export const EXPLORE_TOPICS_NAV = {

@@ -12,7 +12,7 @@ import {
   EXPLORE_TOPICS_NAV,
   PRIMARY_NAV,
   SAVED_NAV,
-  SECONDARY_NAV,
+  getSecondaryNav,
   type NavIcon,
   type SiteNavItem,
 } from "@/lib/nav-config";
@@ -25,7 +25,7 @@ const ICONS: Record<NavIcon, typeof ShieldCheck> = {
 };
 
 /** Three-row Amazon-style header. All links come from the single nav config. */
-export default function Header() {
+export default function Header({ creditCardsEnabled = false }: { creditCardsEnabled?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const pathname = usePathname();
@@ -174,7 +174,7 @@ export default function Header() {
         >
           <div className="mx-auto flex h-full max-w-[1280px] items-center px-4 sm:px-6 lg:px-8">
             <NavScrollStrip tone="cream">
-              {SECONDARY_NAV.map((item) => renderLink(item, "secondary"))}
+              {getSecondaryNav(creditCardsEnabled).map((item) => renderLink(item, "secondary"))}
             </NavScrollStrip>
           </div>
         </nav>

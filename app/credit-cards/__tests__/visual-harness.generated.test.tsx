@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import postcss from "postcss";
@@ -9,7 +10,7 @@ import CreditCardDetail from "@/components/credit-cards/CreditCardDetail";
 import CreditCardTile from "@/components/credit-cards/CreditCardTile";
 import { fixtureCards, landscapeCard, oldShapeCard, portraitCard } from "@/lib/__tests__/fixtures/credit-cards";
 
-const out = process.env.QA_HARNESS_DIR ?? path.join(process.cwd(), ".qa-harness");
+const out = process.env.QA_HARNESS_DIR ?? path.join(os.tmpdir(), "credit-cards-visual-harness");
 
 function shell(title: string, content: string): string {
   return `<div class="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12"><header class="mb-8"><p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-inkblue">Synthetic visual QA</p><h1 class="mt-3 font-serif text-4xl">${title}</h1><p class="mt-3 max-w-3xl text-sm text-ink-soft">Sample Bank data and committed local card art. No production data is used.</p></header>${content}</div>`;
