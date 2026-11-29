@@ -14,11 +14,13 @@ import { isHomepageIndiaRelevant } from "@/lib/homepage-curation";
 import { SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site";
 import { BRAND } from "@/lib/brand";
 import { discoverableContent } from "@/lib/topic-content";
-import { COLLECTIONS, type CollectionEntry } from "@/data/collections";
-import { getCollectionKit } from "@/data/collection-kits";
-import { collectionFromEditorial } from "@/lib/collections";
 import type { DiscoverableContent } from "@/lib/topics";
-import type { EditorialHomepage, Paginated, CouponPublic } from "@/lib/types";
+import type {
+  EditorialContent,
+  EditorialHomepage,
+  Paginated,
+  CouponPublic,
+} from "@/lib/types";
 
 export const revalidate = 21600;
 
@@ -53,17 +55,30 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const EMPTY_DISCOVERABLE: DiscoverableContent[] = [];
 
-function toCollectionCard(item: CollectionEntry) {
-  const kit = getCollectionKit(item);
-  const productImages = kit
-    ? kit.sections.flatMap((s) => s.products.map((p) => p.image)).filter((img) => img && !img.includes("product-placeholder")).slice(0, 4)
-    : [];
+function text(value: unknown, fallback = ""): string {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
+}
+
+function toCollectionCard(item: EditorialContent) {
+  const structured = item.structured_data ?? {};
+  const productImages = (item.content_blocks ?? [])
+    .flatMap((block) =>
+      block.type === "collectionGroup" && Array.isArray(block.items)
+        ? block.items.map((raw: unknown) =>
+            text((raw as { image_url?: unknown })?.image_url),
+          )
+        : [],
+    )
+    .filter((image) => image && !image.includes("product-placeholder"))
+    .slice(0, 4);
+
   return {
     slug: item.slug,
     title: item.title,
-    summary: item.summary,
-    heroImage: item.heroImage,
+    summary: text(structured.summary) || item.summary,
+    heroImage: item.hero_image_url || "/collections/amazon-beauty-toolkit/hero-vanity.webp",
     productImages,
+    itemCountLabel: text(structured.itemCountLabel, "Curated picks"),
   };
 }
 
@@ -87,7 +102,8 @@ export default async function HomePage() {
   // never ranks, filters a sample, or estimates: a number on screen is a `total`.
   const [
     coupons,
-    stores,
+    storesPage,
+    extraStoresPage,
     categories,
     editorial,
     latestDeals,
@@ -96,6 +112,9 @@ export default async function HomePage() {
   ] = await Promise.all([
     safe(api.listCoupons({ active_only: true, sort: "recommended", limit: 24 }), emptyPage<CouponPublic>(), "recommended coupons"),
     safe(api.listStores({ limit: 100 }), emptyPage<never>(), "stores"),
+    // The store API caps a page at 100 rows. Fetch the second page so relevance
+    // ordering can classify every tracked offer, not just the first 100 stores.
+    safe(api.listStores({ skip: 100, limit: 100 }), emptyPage<never>(), "stores page 2"),
     safe(api.listCategories({ limit: 24, live_only: true }), emptyPage<never>(), "categories"),
     safe(api.getEditorialHomepage(), emptyEditorial, "editorial homepage"),
     safe(
@@ -116,6 +135,12 @@ export default async function HomePage() {
     safe(discoverableContent(), EMPTY_DISCOVERABLE, "topic content"),
   ]);
 
+  // Keep the API's total while making every store available for relevance
+  // lookups. Dedupe by id so a mock/test or overlapping page cannot duplicate a
+  // brand in the hero or the offer rail.
+  const allStores = new Map([...storesPage.items, ...extraStoresPage.items].map((s) => [s.id, s]));
+  const stores = { ...storesPage, items: [...allStores.values()] };
+
   // Group and rank the editorial pool once; all reading sections reuse it.
   const editorialByType = new Map<DiscoverableContent["contentType"], DiscoverableContent[]>();
   for (const item of allEditorial) {
@@ -135,9 +160,9 @@ export default async function HomePage() {
   const homepageComparisons = rankedEditorial("comparison").slice(0, 3);
   const homepageReviews = rankedEditorial("review").slice(0, 3);
 
-  // Indian shoppers today — deals that make sense for that audience only.
-  // The excluded set lives in lib/homepage-curation.ts; this section filters every
-  // offer pool the homepage will render.
+  // The excluded set lives in lib/homepage-curation.ts. The hero stays India-only;
+  // "Worth a look" draws from every tracked offer but ranks India-relevant rows
+  // first, exactly like the coupons page.
   const relevantStoreIds = new Set(
     stores.items.filter((s) => isHomepageIndiaRelevant(s.slug)).map((s) => s.id),
   );
@@ -157,29 +182,39 @@ export default async function HomePage() {
     return picked;
   };
 
-  // Sanitize and dedupe each pool once, then derive every view from the same map.
-  const sanitizedPools = [coupons.items, bestCoupons.items, latestDeals.items].map((pool) =>
-    dedupeCoupons(pool.filter(isHomepageRelevant).map((coupon) => sanitizeCouponForDisplay(coupon))),
+  // Sanitize and dedupe each pool once. The hero uses only India-relevant rows;
+  // the offer rail keeps the full tracked pool and orders it below.
+  const sanitizePool = (pool: CouponPublic[]) =>
+    dedupeCoupons(pool.map((coupon) => sanitizeCouponForDisplay(coupon)));
+  const relevantPools = [coupons.items, bestCoupons.items, latestDeals.items].map((pool) =>
+    sanitizePool(pool.filter(isHomepageRelevant)),
   );
-  const couponById = new Map(sanitizedPools.flat().map((coupon) => [coupon.id, coupon]));
+  const trackedPools = [coupons.items, bestCoupons.items, latestDeals.items].map(sanitizePool);
+  const couponById = new Map(relevantPools.flat().map((coupon) => [coupon.id, coupon]));
 
   // The hero's "Featured right now" panel: single spotlight card.
-  const featuredCoupons = take(sanitizedPools[0] ?? [], 1);
+  const featuredCoupons = take(relevantPools[0] ?? [], 1);
 
-  // "Worth a look": prefer a real check date, then curated priority. One offer
-  // per store is a separate presentation rule, not a second idea of "same".
+  // "Worth a look": India-relevant offers first, then a real check date, then
+  // curated priority. One offer per store is applied after ranking so the best
+  // representative of each store wins.
+  const checked = (c: CouponPublic) => (c.last_checked_at ? 1 : 0);
   const seenStores = new Set<string>();
   const worthLooking = take(
-    [...couponById.values()]
+    [...new Map(trackedPools.flat().map((coupon) => [coupon.id, coupon])).values()]
       .filter((coupon) => coupon.is_active && !coupon.auto_suppressed)
+      // The hero already claimed this id; drop it before assigning store slots.
+      .filter((coupon) => !shown.has(coupon.id))
+      .sort((a, b) =>
+        Number(isHomepageRelevant(b)) - Number(isHomepageRelevant(a))
+        || checked(b) - checked(a)
+        || b.clicks_count - a.clicks_count
+        || a.id.localeCompare(b.id),
+      )
       .filter((coupon) => {
         if (seenStores.has(coupon.store_id)) return false;
         seenStores.add(coupon.store_id);
         return true;
-      })
-      .sort((a, b) => {
-        const checked = (c: (typeof a)) => (c.last_checked_at ? 1 : 0);
-        return checked(b) - checked(a) || b.clicks_count - a.clicks_count || a.id.localeCompare(b.id);
       }),
     6,
   );
@@ -200,10 +235,8 @@ export default async function HomePage() {
       ]),
   );
 
-  const collectionsForRail = [
-    ...editorial.collections.map((item) => collectionFromEditorial(item)).filter((entry) => entry !== null),
-    ...COLLECTIONS,
-  ];
+  // Collections are DB-backed; the editorial homepage feed is their only source.
+  const collectionsForRail = editorial.collections.map(toCollectionCard);
   const toolkitCollection = collectionsForRail.find(
     (item) => item.slug === "complete-amazon-makeup-toolkit",
   );
@@ -265,7 +298,7 @@ export default async function HomePage() {
     );
   }
 
-  const homepageCollections = collectionsForRail.slice(0, 3).map(toCollectionCard);
+  const homepageCollections = collectionsForRail.slice(0, 3);
 
   // Structured data follows the offers actually rendered below.
   const visibleOffers = [...new Map(
@@ -287,11 +320,7 @@ export default async function HomePage() {
         stores={heroStores}
         popularStores={heroPopularStores}
         stats={{ coupons: coupons.total, stores: stores.total, categories: categories.total }}
-        toolkit={
-          toolkitCollection
-            ? { ...toCollectionCard(toolkitCollection), itemCountLabel: toolkitCollection.itemCountLabel }
-            : null
-        }
+        toolkit={toolkitCollection ?? null}
       />
 
       <RedesignedSections

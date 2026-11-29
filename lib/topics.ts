@@ -1,11 +1,10 @@
 /**
  * Shared topic taxonomy for Durza's editorial layer.
  *
- * Reviews, guides and comparisons now come from the editorial API; collections
- * still carry a static vocabulary in data/collections.ts. Each editorial row
- * also has a free `category` string in structured_data. This module folds all
- * of them into one small set of durable decision topics so the homepage, hub
- * pages and related-content blocks can agree on what belongs together.
+ * All editorial kinds — including collections — come from the editorial API.
+ * Each row also has a free `category` string in structured_data. This module
+ * folds them into one small set of durable decision topics so the homepage,
+ * hub pages and related-content blocks can agree on what belongs together.
  *
  * This is a PRESENTATION grouping, not a claim of expertise. It never invents
  * authors, methods or freshness — it only groups content that already exists.

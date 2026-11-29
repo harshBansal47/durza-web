@@ -1,22 +1,22 @@
-import type { CollectionEntry } from "@/data/collections";
+import type { CollectionExperienceData } from "@/lib/collection-experience";
 
 /**
- * Phase 2 T4 — schema-free publish rules for static collections.
- * The same rules are enforced server-side for DB-backed collections
- * (`couponza/app/services/collection_service.py`).
+ * Publish rules for DB-backed collections. Mirrors the backend
+ * `collection_service.validate_collection_blocks` rules against the normalised
+ * renderer DTO, so admin tooling and the public route agree.
  */
-export function validateCollection(entry: CollectionEntry): string[] {
+export function validateCollection(entry: CollectionExperienceData): string[] {
   const errors: string[] = [];
-  if (entry.picks.length < 3) errors.push(`${entry.slug}: needs at least 3 items`);
-  entry.picks.forEach((pick, index) => {
+  if (entry.allProducts.length < 3) errors.push(`${entry.slug}: needs at least 3 items`);
+  entry.allProducts.forEach((product, index) => {
     const label = `${entry.slug} item ${index + 1}`;
-    if (!pick.why?.trim()) errors.push(`${label}: 'why' must be written by an editor`);
-    if (!("skipIf" in pick)) errors.push(`${label}: 'skipIf' field is required (may be empty)`);
-    if (!pick.ctaHref) errors.push(`${label}: must reference a live offer or store`);
+    if (!product.description?.trim()) errors.push(`${label}: 'why' must be written by an editor`);
+    if (!("skipIf" in product)) errors.push(`${label}: 'skipIf' field is required (may be empty)`);
+    if (!product.amazonUrl) errors.push(`${label}: must reference a product or link`);
   });
   return errors;
 }
 
-export function validateCollections(entries: readonly CollectionEntry[]): string[] {
+export function validateCollections(entries: readonly CollectionExperienceData[]): string[] {
   return entries.flatMap(validateCollection);
 }

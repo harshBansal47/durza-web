@@ -1,20 +1,21 @@
-import type { CollectionEntry } from "@/data/collections";
+import type { CollectionExperienceData } from "@/lib/collection-experience";
 
-/**
- * Share text assembled only from existing collection fields.
- */
+/** Share text assembled only from DB-backed collection fields. */
 export const DISCLOSURE = "Durza may earn a commission on tracked links at no extra cost to you.";
 
-export function shareUrl(entry: CollectionEntry, origin = "https://durza.in"): string {
-  const url = new URL(`/collections/${entry.slug}`, origin);
+export function shareUrl(entry: CollectionExperienceData, origin = "https://durza.in"): string {
+  const url = new URL(entry.canonical || `/collections/${entry.slug}`, origin);
   url.searchParams.set("utm_source", "share");
   return url.toString();
 }
 
-export function buildShareText(entry: CollectionEntry, origin?: string): string {
-  const lines = [entry.title, "", entry.summary, ""];
-  for (const pick of entry.picks.slice(0, 5)) {
-    lines.push(`- ${pick.name}: ${pick.why}`);
+export function buildShareText(
+  entry: CollectionExperienceData,
+  origin?: string,
+): string {
+  const lines = [entry.title, "", entry.description, ""];
+  for (const product of entry.allProducts.slice(0, 5)) {
+    lines.push(`- ${product.name}: ${product.description}`);
   }
   lines.push("", DISCLOSURE, "", shareUrl(entry, origin));
   return lines.join("\n").trim();

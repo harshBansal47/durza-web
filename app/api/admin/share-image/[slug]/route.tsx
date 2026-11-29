@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { cookies } from "next/headers";
-import { mergedCollections } from "@/lib/collections";
+import { getPage } from "@/lib/content";
+import { toCollectionExperience } from "@/lib/collection-experience";
 import { assetEligibility, shareImageText } from "@/lib/share-image";
 import { loadOgFonts } from "@/lib/og-fonts";
 
@@ -12,7 +13,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     return new Response("Unauthorized", { status: 401 });
   }
   const { slug } = await params;
-  const entry = (await mergedCollections()).find((item) => item.slug === slug);
+  const page = await getPage("collection", slug);
+  const entry = page ? toCollectionExperience(page) : undefined;
   const errors = assetEligibility(entry);
   if (errors.length || !entry) return Response.json({ errors }, { status: 400 });
 
@@ -34,7 +36,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
         <div style={{ marginTop: "auto", fontSize: 20, color: "#555" }}>{lines[lines.length - 1]}</div>
       </div>
     ),
-    { ...size, fonts },
+    { ...size, fonts: fonts.length > 0 ? fonts : undefined },
   );
   if (url.searchParams.get("download") === "1") {
     return new Response(image.body, {

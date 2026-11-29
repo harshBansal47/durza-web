@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { mergedCollections } from "@/lib/collections";
+import { listAllPages } from "@/lib/content";
+import { toCollectionExperience } from "@/lib/collection-experience";
 import { assetEligibility } from "@/lib/share-image";
 
 export const dynamic = "force-dynamic";
 
 export default async function AssetsPage() {
-  const collections = await mergedCollections();
+  const pages = await listAllPages("collection");
+  const collections = pages.map(toCollectionExperience);
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
       <div className="mb-4 flex items-start justify-between gap-3">

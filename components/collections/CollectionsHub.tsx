@@ -4,19 +4,30 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { CollectionCategory, CollectionEntry } from "@/data/collections";
-import { COLLECTION_CATEGORIES } from "@/data/collections";
 
-type Filter = "All" | CollectionCategory;
+export interface CollectionHubItem {
+  slug: string;
+  category: string;
+  title: string;
+  heroImage: string;
+  summary: string;
+  updatedLabel: string;
+  itemCountLabel: string;
+}
 
-export default function CollectionsHub({ items }: { items: CollectionEntry[] }) {
+type Filter = string;
+
+export default function CollectionsHub({ items }: { items: CollectionHubItem[] }) {
   const [active, setActive] = useState<Filter>("All");
 
   const filters = useMemo(() => {
     const all: { label: string; value: Filter }[] = [{ label: `All (${items.length})`, value: "All" }];
-    for (const category of COLLECTION_CATEGORIES) {
-      const count = items.filter((i) => i.category === category).length;
-      if (count > 0) all.push({ label: `${category} (${count})`, value: category });
+    const categories = Array.from(new Set(items.map((item) => item.category))).sort((a, b) =>
+      a.localeCompare(b),
+    );
+    for (const category of categories) {
+      const count = items.filter((item) => item.category === category).length;
+      all.push({ label: `${category} (${count})`, value: category });
     }
     return all;
   }, [items]);

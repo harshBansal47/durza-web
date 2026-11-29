@@ -2,37 +2,19 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, Copy, Share2, SlidersHorizontal, X } from "lucide-react";
-import { GO_REL } from "@/lib/go";
 import Link from "next/link";
+import { ArrowUpRight, Check, Copy, Share2, SlidersHorizontal, X } from "lucide-react";
 import EditorialByline from "@/components/editorial/EditorialByline";
+import { GO_REL } from "@/lib/go";
+import { SITE_URL } from "@/lib/site";
 import {
-  ALL_BEAUTY_PRODUCTS,
-  BEAUTY_INFO_SECTIONS,
-  BEAUTY_SHOP_CATEGORIES,
-  type BeautyProduct,
-} from "@/data/amazon-beauty-toolkit";
+  COLLECTION_PLACEHOLDER_IMAGE,
+  type CollectionExperienceData,
+  type CollectionExperienceProduct,
+} from "@/lib/collection-experience";
 
 const serif = "font-['Playfair_Display',Georgia,serif]";
-const FALLBACK_IMAGE = "/collections/amazon-beauty-toolkit/product-placeholder.svg";
-
-const OCCASIONS = [
-  { id: "trending", label: "Trending" },
-  { id: "everyday", label: "5-Min Everyday" },
-  { id: "party", label: "Party Glam" },
-  { id: "wedding", label: "Wedding" },
-  { id: "starter", label: "Starter" },
-  { id: "tools", label: "Tools" },
-] as const;
-
-const OCCASION_SETS: Record<string, Set<string>> = {
-  trending: new Set(["tr-lip-oil","tr-liquid-blush","tr-blush-wand","tr-lip-cheek-tint","tr-jelly-tint","tr-sky-tubes"]),
-  everyday: new Set(["ed-tinted-moisturiser","ed-lip-cheek","ed-kajal","ed-mascara","ed-lip-balm","ed-concealer"]),
-  party: new Set(["pg-vinyl-ink","pg-felt-liner","pg-pen-liner","pg-kohl","pg-waterproof-mascara","pg-strobing"]),
-  wedding: new Set(["wf-foundation","st-compact","wf-bold-liner","wf-kohl","wf-mascara","wf-liquid-lip","tt-fixer-renee","tt-fixer-faces"]),
-  starter: new Set(["st-kajal","st-mascara","st-lip-balm","st-compact","st-bb","st-brow"]),
-  tools: new Set(["tt-curler","tt-blotting","tt-brush","tt-sponge","tools-real-techniques-miracle-sponge","tools-vega-brush-set","spray-swiss-beauty-fixer"]),
-};
+const FALLBACK_IMAGE = COLLECTION_PLACEHOLDER_IMAGE;
 
 function getNumericPrice(label: string): number | null {
   if (!label || label === "Check price") return null;
@@ -40,35 +22,6 @@ function getNumericPrice(label: string): number | null {
   if (!m) return null;
   return Number(m[1].replace(/,/g, ""));
 }
-
-/**
- * Kit totals are arithmetic on the prices already rendered in the grid: the
- * cheapest listed pick in each step. They are catalogue snapshots, not live
- * Amazon.in totals, and are labelled as such on the page.
- */
-const KIT_TIERS = (() => {
-  const byStep = new Map(BEAUTY_SHOP_CATEGORIES.map((category) => [category.slug, category.products]));
-  const cheapestSum = (slugs: string[]) =>
-    slugs.reduce((total, slug) => {
-      const prices = (byStep.get(slug) ?? [])
-        .map((product) => getNumericPrice(product.priceLabel))
-        .filter((value): value is number => value !== null);
-      return total + (prices.length > 0 ? Math.min(...prices) : 0);
-    }, 0);
-
-  const starter = ["cleanser", "moisturizer", "sunscreen", "concealer", "lipstick-lip-tint"];
-  const party = [...starter, "primer", "foundation", "compact-powder", "eyeliner-kajal", "mascara", "setting-spray"];
-  return [
-    { name: "5-Step Everyday Starter", buyer: "College, office and first-time buyers", steps: starter.length, total: cheapestSum(starter) },
-    { name: "10-Step Party & Festive", buyer: "Weddings, festivals and long-wear days", steps: party.length, total: cheapestSum(party) },
-    {
-      name: "Full 18-Step Vanity",
-      buyer: "Bridal trousseau or a complete rebuild",
-      steps: BEAUTY_SHOP_CATEGORIES.length,
-      total: cheapestSum(BEAUTY_SHOP_CATEGORIES.map((category) => category.slug)),
-    },
-  ];
-})();
 
 function discountPercent(priceLabel?: string, mrpLabel?: string): string | null {
   const p = getNumericPrice(priceLabel || "");
@@ -103,9 +56,10 @@ function SafeImage({ src, alt, sizes, className }: { src: string; alt: string; s
   );
 }
 
-function ProductCard({ product, inKit, onToggleKit }: { product: BeautyProduct; inKit: boolean; onToggleKit: (id: string) => void }) {
+function ProductCard({ product, inKit, onToggleKit }: { product: CollectionExperienceProduct; inKit: boolean; onToggleKit: (id: string) => void }) {
   const badge = displayBadge(product.tag);
   const pct = discountPercent(product.priceLabel, product.mrpLabel);
+  const isAmazon = /amazon/i.test(product.amazonUrl);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E8DDD2] bg-white/95 shadow-[0_1px_2px_rgba(44,36,32,0.04)] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(44,36,32,0.12)] hover:border-[#B5654A]/20 hover:ring-1 hover:ring-[#B5654A]/10">
       <div className="relative aspect-square overflow-hidden bg-white">
@@ -139,9 +93,9 @@ function ProductCard({ product, inKit, onToggleKit }: { product: BeautyProduct; 
             target="_blank"
             rel={GO_REL}
             className="inline-flex items-center justify-center gap-1 rounded-full bg-[#2C2420] px-3 py-2 text-[11px] font-semibold text-white transition-all duration-200 hover:bg-[#8F4E38] hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B5654A] focus-visible:ring-offset-2 sm:text-xs"
-            aria-label={`View ${product.name} on Amazon`}
+            aria-label={`View ${product.name}${isAmazon ? " on Amazon" : " offer"}`}
           >
-            View on Amazon <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            {isAmazon ? "View on Amazon" : "View offer"} <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -164,7 +118,19 @@ function SectionIcon() {
   );
 }
 
-export default function BeautyToolkitClient() {
+export default function CollectionExperience({ data }: { data: CollectionExperienceData }) {
+  const allProducts = useMemo(() => data.allProducts, [data.allProducts]);
+  const shopCategories = useMemo(() => data.categories, [data.categories]);
+  const infoSections = useMemo(() => data.infoSections, [data.infoSections]);
+  const occasionOptions = useMemo(() => data.occasions, [data.occasions]);
+  const occasionSets = useMemo(
+    () => Object.fromEntries(
+      Object.entries(data.occasionSets).map(([id, ids]) => [id, new Set(ids)]),
+    ),
+    [data.occasionSets],
+  );
+  const kitTiers = useMemo(() => data.kitTiers, [data.kitTiers]);
+
   const [brand, setBrand] = useState("All brands");
   const [dealsOnly, setDealsOnly] = useState(false);
   const [occasion, setOccasion] = useState<string>("");
@@ -177,15 +143,15 @@ export default function BeautyToolkitClient() {
 
   const brands = useMemo(() => {
     const set = new Set<string>();
-    for (const p of ALL_BEAUTY_PRODUCTS) set.add(p.brand);
+    for (const p of allProducts) set.add(p.brand);
     return ["All brands", ...Array.from(set).sort((a, b) => a.localeCompare(b))];
-  }, []);
+  }, [allProducts]);
 
   const filteredCategories = useMemo(() => {
-    return BEAUTY_SHOP_CATEGORIES.map((cat) => {
+    return shopCategories.map((cat) => {
       let products = cat.products.filter((p) => {
         if (brand !== "All brands" && p.brand !== brand) return false;
-        if (occasion && !OCCASION_SETS[occasion]?.has(p.id)) return false;
+        if (occasion && !occasionSets[occasion]?.has(p.id)) return false;
         if (dealsOnly && !discountPercent(p.priceLabel, p.mrpLabel)) return false;
         return true;
       });
@@ -193,10 +159,13 @@ export default function BeautyToolkitClient() {
       if (sort === "ph") products = [...products].sort((a, b) => (getNumericPrice(b.priceLabel) ?? 0) - (getNumericPrice(a.priceLabel) ?? 0));
       return { ...cat, products };
     }).filter((c) => c.products.length > 0);
-  }, [brand, occasion, dealsOnly, sort]);
+  }, [brand, occasion, dealsOnly, sort, shopCategories, occasionSets]);
 
   const visibleCount = filteredCategories.reduce((n, c) => n + c.products.length, 0);
-  const kitProducts = useMemo(() => ALL_BEAUTY_PRODUCTS.filter((p) => kit.has(p.id)), [kit]);
+  const kitProducts = useMemo(
+    () => allProducts.filter((p) => kit.has(p.id)),
+    [kit, allProducts],
+  );
   const kitTotal = kitProducts.reduce((sum, p) => sum + (getNumericPrice(p.priceLabel) ?? 0), 0);
 
   const toggleExpand = (slug: string) => setExpanded((prev) => ({ ...prev, [slug]: !prev[slug] }));
@@ -210,17 +179,19 @@ export default function BeautyToolkitClient() {
 
   const hasFilters = brand !== "All brands" || dealsOnly || occasion || sort !== "curated";
 
-  const pageUrl = typeof window !== "undefined" ? `${window.location.origin}/collections/complete-amazon-makeup-toolkit` : "https://www.durza.in/collections/complete-amazon-makeup-toolkit";
+  const pageUrl = typeof window !== "undefined"
+    ? `${window.location.origin}${data.canonical}`
+    : `${SITE_URL}${data.canonical}`;
 
   const buildChecklistText = () => {
-    const items = kitProducts.length > 0 ? kitProducts : ALL_BEAUTY_PRODUCTS;
-    const heading = kitProducts.length > 0 ? "My Amazon Makeup Toolkit" : "Complete Amazon Makeup Toolkit Checklist";
+    const items = kitProducts.length > 0 ? kitProducts : allProducts;
+    const heading = kitProducts.length > 0 ? data.shareText : `Complete ${data.title} checklist`;
     const lines = [heading, ""];
     if (kitProducts.length > 0) {
       items.forEach((p, i) => lines.push(`${i + 1}. ${p.brand} — ${p.name} (${p.priceLabel})`));
       if (kitTotal > 0) lines.push("", `Estimated total: ₹${kitTotal.toLocaleString("en-IN")}`);
     } else {
-      BEAUTY_SHOP_CATEGORIES.forEach((cat) => {
+      shopCategories.forEach((cat) => {
         lines.push(`${cat.stepLabel}: ${cat.title}`);
         cat.products.slice(0, 3).forEach((p) => lines.push(`- ${p.brand} — ${p.name}`));
         if (cat.products.length > 3) lines.push(`- +${cat.products.length - 3} more`);
@@ -271,18 +242,18 @@ export default function BeautyToolkitClient() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(250,248,245,0.08),transparent_55%)]" />
           <svg className="absolute inset-0 h-full w-full opacity-[0.12]" aria-hidden="true">
             <defs>
-              <pattern id="beauty-grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="white" strokeWidth="1" /></pattern>
+              <pattern id="collection-grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="white" strokeWidth="1" /></pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#beauty-grid)" />
+            <rect width="100%" height="100%" fill="url(#collection-grid)" />
           </svg>
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
-          <p className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-[#F5D9C8]">Amazon.in Beauty Toolkit</p>
+          <p className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-[#F5D9C8]">{data.eyebrow}</p>
           <h1 className={`${serif} mt-6 max-w-4xl text-4xl font-semibold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl`}>
-            <span className="text-[#F5EBE3]/80">Complete Makeup Toolkit on Amazon India</span> <span className="block text-[#F2CDB8]">18 steps, budget to luxury.</span>
+            <span className="text-[#F5EBE3]/80">{data.heroLead}</span> <span className="block text-[#F2CDB8]">{data.heroAccent}</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-[#F5EBE3]/92 sm:text-lg">
-            108 curated picks in exact application order — from cleanser and sunscreen to setting spray and tools. Filter by brand, occasion or price tier instead of saving scattered reels.
+            {data.heroDescription}
           </p>
         </div>
       </section>
@@ -292,41 +263,41 @@ export default function BeautyToolkitClient() {
           <div className="rounded-2xl border border-[#D9CABE] bg-white p-4">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#8F4E38]">Who it is for</p>
             <ul className="mt-2 space-y-1 text-sm leading-6 text-[#5B4B42]">
-              <li>• Beginners and college/office buyers building a step-by-step kit from drugstore staples upward.</li>
-              <li>• Bridal and festive shoppers who want prep, base, eyes, lips and tools checked off in application order.</li>
+              {data.forWho.map((item) => <li key={item}>• {item}</li>)}
             </ul>
           </div>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-800">Who should skip it</p>
             <ul className="mt-2 space-y-1 text-sm leading-6 text-[#5B4B42]">
-              <li>• Buyers needing personalised shade matching — check foundation and concealer shades on the Amazon listing first.</li>
-              <li>• Shoppers comparing live cross-store sales; check Nykaa before paying if a sale is running.</li>
+              {data.skipIf.map((item) => <li key={item}>• {item}</li>)}
             </ul>
           </div>
         </div>
 
         <EditorialByline
-          authorName="Harsh Bansal"
-          updatedAt="2026-11-24"
-          hasMethod
+          authorName={data.authorName}
+          publishedAt={data.publishedAt}
+          updatedAt={data.updatedAt}
+          checkedAt={data.factsCheckedAt}
+          hasMethod={data.method.length > 0}
         />
 
         <div className="mt-6 rounded-2xl border border-[#E8DDD2] bg-white p-5">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8F4E38]">Quick verdict</p>
-          <h2 className={`${serif} mt-2 text-2xl font-semibold text-[#2C2420]`}>Where should you start?</h2>
-          <p className="mt-2 text-sm leading-7 text-[#7A6A5F]">
-            Do not buy all 18 steps on day one. Most everyday routines need five: cleanser, moisturiser, SPF 50, concealer or BB cream, and a lip tint. Use the “Starter” or “5-Min Everyday” filter below to hide advanced steps like contour and setting powder.
-          </p>
+          <h2 className={`${serif} mt-2 text-2xl font-semibold text-[#2C2420]`}>{data.verdict.heading}</h2>
+          <p className="mt-2 text-sm leading-7 text-[#7A6A5F]">{data.verdict.body}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href="/go/amazon-in?src=collection-makeup-verdict" rel={GO_REL} target="_blank" className="inline-flex min-h-11 items-center rounded-full bg-[#2C2420] px-4 text-sm font-semibold text-white hover:bg-[#8F4E38]">
-              Browse the toolkit on Amazon India →
-            </a>
-            <Link href="/guides/nykaa-coupons-and-sale-guide" className="inline-flex min-h-11 items-center rounded-full border border-[#D9CABE] px-4 text-sm font-semibold text-[#5B4B42] hover:border-[#B5654A] hover:text-[#B5654A]">
-              Compare Nykaa sale offers
-            </Link>
-            <Link href="/guides/indian-skincare-actives-haircare-guide" className="inline-flex min-h-11 items-center rounded-full border border-[#D9CABE] px-4 text-sm font-semibold text-[#5B4B42] hover:border-[#B5654A] hover:text-[#B5654A]">
-              Skincare actives guide
-            </Link>
+            {data.verdict.ctas.map((cta, index) =>
+              cta.external || /^https?:/.test(cta.href) ? (
+                <a key={`${cta.label}-${index}`} href={cta.href} rel={GO_REL} target="_blank" className="inline-flex min-h-11 items-center rounded-full bg-[#2C2420] px-4 text-sm font-semibold text-white hover:bg-[#8F4E38]">
+                  {cta.label}
+                </a>
+              ) : (
+                <Link key={`${cta.label}-${index}`} href={cta.href} className="inline-flex min-h-11 items-center rounded-full border border-[#D9CABE] px-4 text-sm font-semibold text-[#5B4B42] hover:border-[#B5654A] hover:text-[#B5654A]">
+                  {cta.label}
+                </Link>
+              ),
+            )}
           </div>
         </div>
 
@@ -341,7 +312,7 @@ export default function BeautyToolkitClient() {
               </tr>
             </thead>
             <tbody>
-              {KIT_TIERS.map((tier) => (
+              {kitTiers.map((tier) => (
                 <tr key={tier.name} className="border-t border-[#EFE6DC]">
                   <th scope="row" className="px-4 py-3 font-semibold text-[#2C2420]">{tier.name}</th>
                   <td className="px-4 py-3 text-[#7A6A5F]">{tier.steps}</td>
@@ -353,7 +324,7 @@ export default function BeautyToolkitClient() {
           </table>
         </div>
         <p className="mt-2 text-xs leading-5 text-[#8A7A70]">
-          *Each total adds the cheapest listed price in the relevant steps. Prices shown in the grid are catalogue snapshots, not live Amazon.in quotes — verify every price and shade on the listing before buying. Durza may earn a commission on qualifying purchases at no extra cost to you.
+{data.priceNote}
         </p>
       </section>
 
@@ -362,7 +333,7 @@ export default function BeautyToolkitClient() {
           <div className="flex flex-col gap-2.5">
             <nav aria-label="Routine steps" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
               <ul className="flex min-w-max gap-1.5 sm:gap-2">
-                {BEAUTY_SHOP_CATEGORIES.map((cat, i) => (
+                {shopCategories.map((cat, i) => (
                   <li key={cat.slug}>
                     <a href={`#${cat.slug}`} className="inline-flex rounded-full border border-[#E0D4C8] bg-white px-2.5 py-1 text-[11px] font-medium text-[#7A6A5F] hover:border-[#C9A08A] hover:text-[#B5654A] sm:px-3 sm:py-1.5 sm:text-xs">
                       {i + 1}. {cat.title}
@@ -400,7 +371,7 @@ export default function BeautyToolkitClient() {
 
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A7A70]">Occasion</span>
-                {OCCASIONS.map((o) => (
+                {occasionOptions.map((o) => (
                   <button key={o.id} type="button" onClick={() => setOccasion(occasion === o.id ? "" : o.id)} className={`rounded-full border px-3 py-1.5 text-xs font-medium ${occasion === o.id ? "border-[#C9A08A] bg-[#F1E4DA] text-[#8F4E38]" : "border-[#E0D4C8] bg-white text-[#7A6A5F] hover:border-[#C9A08A]"}`}>
                     {o.label}
                   </button>
@@ -459,12 +430,9 @@ export default function BeautyToolkitClient() {
           <div className="mx-auto max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B5654A]">Editorial method</p>
             <h2 id="selection-method" className={`${serif} mt-2 text-3xl font-semibold text-[#2C2420]`}>How we selected these picks — and what this kit omits</h2>
-            <p className="mt-3 text-sm leading-7 text-[#7A6A5F]">
-              Steps follow standard application order: water-based skin prep, SPF, primer, cream or liquid base, powder, eye and lip colour, then setting spray. Within each step we shortlisted widely available brands sold through authorised Amazon.in storefronts across budget, bestseller, editor&apos;s pick and premium brackets. “Editor&apos;s pick” means routine-fit and value curation — not a wear test.
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[#7A6A5F]">
-              This toolkit does not cover makeup removal, nail care, false lashes or lash glue, or shade matching for specific Indian undertones. We did not purchase, swatch or physically test these 108 products, and we have not re-verified the catalogue prices on a specific date. Check the live listing for price, shade and seller before paying.
-            </p>
+            {data.method.map((paragraph) => (
+              <p key={paragraph} className="mt-3 text-sm leading-7 text-[#7A6A5F]">{paragraph}</p>
+            ))}
           </div>
         </section>
 
@@ -472,10 +440,10 @@ export default function BeautyToolkitClient() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B5654A]">Quick guides</p>
             <h2 className={`${serif} mt-2 text-3xl font-semibold text-[#2C2420] sm:text-4xl`}>Shop by occasion or need</h2>
-            <p className="mt-3 text-base leading-7 text-[#7A6A5F]">Curated shortcuts for common makeup moments. Tap an occasion chip above to filter the full product grid.</p>
+            <p className="mt-3 text-base leading-7 text-[#7A6A5F]">{data.occasionsIntro}</p>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {BEAUTY_INFO_SECTIONS.map((section) => (
+            {infoSections.map((section) => (
               <article key={section.slug} id={section.slug} className="group scroll-mt-28 lg:scroll-mt-44 flex flex-col overflow-hidden rounded-2xl border border-[#E8DDD2] bg-white shadow-[0_1px_2px_rgba(44,36,32,0.04)] transition-all duration-300 hover:shadow-[0_12px_24px_-12px_rgba(44,36,32,0.12)]">
                 <div className="border-b border-[#EFE6DC] bg-gradient-to-br from-[#FFFDFC] to-[#F7F1EB] px-5 py-5 sm:px-6">
                   <h3 className={`${serif} text-xl font-semibold text-[#2C2420]`}>{section.title}</h3>
@@ -550,7 +518,7 @@ export default function BeautyToolkitClient() {
                 </button>
               </div>
               <p className="mt-3 text-xs leading-5 text-[#8A7A70]">
-                Tip: open each item on Amazon to check shade, size, and live price. Kit links open individual Amazon product pages.
+                {data.kitTip}
               </p>
             </div>
           </div>

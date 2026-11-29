@@ -1,19 +1,19 @@
 import { ImageResponse } from "next/og";
 import { loadOgFonts } from "@/lib/og-fonts";
-import { mergedCollections } from "@/lib/collections";
+import { getPage } from "@/lib/content";
 
 export const alt = "Durza curated collection";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Text-only share image built from existing collection fields (Phase 2 T6). */
+/** Text-only share image built from the PostgreSQL editorial row. */
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const entry = (await mergedCollections()).find((item) => item.slug === slug);
+  const page = await getPage("collection", slug);
   const fonts = await loadOgFonts();
-  const sans = fonts.find((f) => f.name === "IBM Plex Sans")?.name ?? "sans-serif";
-  const title = entry?.title ?? "Durza curated collection";
-  const summary = entry?.summary ?? "Discover genuine deals. Shop smarter. Save more.";
+  const sans = fonts.find((font) => font.name === "IBM Plex Sans")?.name ?? "sans-serif";
+  const title = page?.title ?? "Durza curated collection";
+  const summary = page?.description || "Discover genuine deals. Shop smarter. Save more.";
 
   return new ImageResponse(
     (
@@ -29,6 +29,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <div style={{ fontSize: 22, color: "#1f6f4a", marginTop: 48 }}>Discover genuine deals. Shop smarter. Save more.</div>
       </div>
     ),
-    { ...size, fonts },
+    { ...size, fonts: fonts.length > 0 ? fonts : undefined },
   );
 }

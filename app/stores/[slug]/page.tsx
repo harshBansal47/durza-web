@@ -7,8 +7,8 @@ import { lookup, resilient } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { isIndexableStore } from "@/lib/store-indexing";
-import { COLLECTIONS } from "@/data/collections";
 import { isHomepageIndiaRelevant } from "@/lib/homepage-curation";
+import { collectionLinkForStore } from "@/lib/collection-links";
 import { cleanStoreDescription, faqPageJsonLd, metaDescription } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
 import { storeLogoUrl } from "@/lib/storeLogos";
@@ -198,6 +198,7 @@ export default async function StorePage({ params, searchParams }: Props) {
   const store = destination.store;
   const storeName = formatStoreDisplayName(store);
   const displayStore = { ...store, name: storeName };
+  const inCollection = await collectionLinkForStore(store.slug);
 
   // Every live offer, once. Sanitize feed text and conservatively dedupe render-time duplicates.
   const seen = new Set<string>();
@@ -338,19 +339,14 @@ export default async function StorePage({ params, searchParams }: Props) {
             </dl>
           </section>
         )}
-        {(() => {
-          const inCollection = COLLECTIONS.find((collection) =>
-            collection.picks.some((pick) => pick.ctaHref.includes(`/stores/${store.slug}`)),
-          );
-          return inCollection ? (
-            <p className="mt-6 text-sm text-ink-soft">
-              Part of a curated collection:{" "}
-              <Link href={`/collections/${inCollection.slug}`} className="text-inkblue underline">
-                {inCollection.title}
-              </Link>
-            </p>
-          ) : null;
-        })()}
+        {inCollection ? (
+          <p className="mt-6 text-sm text-ink-soft">
+            Part of a curated collection:{" "}
+            <Link href={`/collections/${inCollection.slug}`} className="text-inkblue underline">
+              {inCollection.title}
+            </Link>
+          </p>
+        ) : null}
         <StoreGuideLink slug={store.slug} />
         <StoreBannerAds slug={store.slug} />
         {destination.related_content.length ? (

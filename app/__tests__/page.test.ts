@@ -204,6 +204,30 @@ describe("homepage offers", () => {
     expect(rails[0].placement).toBe("home_worth_a_look");
     expect(rails[1].placement).toBe("home_worth_a_look");
   });
+
+  it("puts India-relevant offers before other tracked offers in Worth a look", async () => {
+    const relevantStore = { ...store, id: "s2", slug: "test-store-2" };
+    const offTargetStore = { ...store, id: "s3", slug: "invideo" };
+    configureApi([
+      offer("c1", "Featured offer"),
+      offer("c2", "India offer"),
+      {
+        ...offer("c3", "Off-target offer"),
+        store_id: offTargetStore.id,
+        clicks_count: 99,
+        last_checked_at: "2026-11-28T00:00:00.000Z",
+      },
+    ]);
+    vi.mocked(api.listStores).mockResolvedValue(
+      pageOf([store, relevantStore, offTargetStore]) as never,
+    );
+
+    const rails = findElements(await HomePage(), OfferRail);
+    const ids = (rails[0].offers as CouponPublic[]).map((item) => item.id);
+
+    expect(ids[0]).toBe("c2");
+    expect(ids).toContain("c3");
+  });
 });
 
 describe("homepage degradation", () => {

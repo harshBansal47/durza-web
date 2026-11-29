@@ -101,7 +101,7 @@ export const STATIC_PAGES: MetadataRoute.Sitemap = [
   { url: `${SITE_URL}/reviews`, changeFrequency: "weekly", priority: 0.7 },
   { url: `${SITE_URL}/compare`, changeFrequency: "weekly", priority: 0.7 },
   { url: `${SITE_URL}/collections`, changeFrequency: "weekly", priority: 0.7 },
-  { url: `${SITE_URL}/collections/complete-amazon-makeup-toolkit`, changeFrequency: "weekly", priority: 0.8 },
+  // Collection detail URLs come from the DB editorial shard below.
   // Topic hubs are stable editorial entry points, not utility pages.
   // Comparison URLs come from the DB editorial feed below.
   { url: `${SITE_URL}/topics`, changeFrequency: "weekly", priority: 0.8 },

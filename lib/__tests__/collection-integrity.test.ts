@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { COLLECTIONS, type CollectionEntry } from "@/data/collections";
+import { collectionFixture, collectionProduct } from "@/lib/__tests__/fixtures/collection-experience";
 import { validateCollection, validateCollections } from "@/lib/collection-integrity";
 
-const withoutSkipIf = { ...COLLECTIONS[0].picks[0] };
-delete (withoutSkipIf as Partial<typeof withoutSkipIf>).skipIf;
-const draftFixture: CollectionEntry = {
-  ...COLLECTIONS[0],
-  slug: "draft-test-only",
-  picks: [{ ...COLLECTIONS[0].picks[0], why: "" }, withoutSkipIf],
-};
-
-describe("static collection publish rules", () => {
-  it("all shipped collections pass the same gate as DB-backed ones", () => {
-    expect(validateCollections(COLLECTIONS)).toEqual([]);
+describe("DB-backed collection publish rules", () => {
+  it("an editorial collection with editor-written reasons passes", () => {
+    expect(validateCollections([collectionFixture()])).toEqual([]);
   });
 
-  it("rejects a DRAFT fixture with missing why, missing skipIf field and too few items", () => {
-    const errors = validateCollection(draftFixture);
+  it("rejects missing why, missing skipIf field and too few items", () => {
+    const draft = collectionFixture({
+      slug: "draft-test-only",
+      allProducts: [
+        collectionProduct("B0ONE", { description: "" }),
+        collectionProduct("B0TWO"),
+      ],
+    });
+    delete (draft.allProducts[1] as Partial<typeof draft.allProducts[1]>).skipIf;
+    const errors = validateCollection(draft);
     expect(errors.some((error) => error.includes("why"))).toBe(true);
     expect(errors.some((error) => error.includes("skipIf"))).toBe(true);
     expect(errors.some((error) => error.includes("at least 3"))).toBe(true);
