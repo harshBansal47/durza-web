@@ -111,3 +111,9 @@ The expanded claim checks live in `lib/credit-card-claim-lint.ts` as a pure help
 ## 25. Synthetic fixtures stay test-only; issuer chips are deduplicated
 
 `lib/__tests__/fixtures/credit-cards.ts` contains only invented Sample Bank records, invented source URLs and real committed local art paths. It is imported solely by tests; production routes continue to read the API. Page tests exposed that `issuerChipItems` emitted one chip per card because many cards share an issuer. It now emits one chip per issuer slug using the existing count, so the hub has no duplicate navigation keys. Chosen over changing the fixtures to have unique issuers, which would hide a real data shape. Alternative: leave duplicates and accept React key warnings; rejected because it would mask malformed navigation in a data-driven list.
+
+## 26. Visual QA harness and hero sizing
+
+`app/credit-cards/__tests__/visual-harness.generated.test.tsx` compiles the real global CSS and renders the redesigned tile, detail and compare components with `lib/__tests__/fixtures/credit-cards.ts` plus committed local WebP art. It writes standalone HTML to `QA_HARNESS_DIR` (default `.qa-harness`) so screenshots can be taken without a backend or feature flag. Chosen because `next dev` did not become reachable and `next build` did not finish in this environment; a static harness still exercises the real component markup, tokens and images. Alternative: claim visual verification from code inspection only; rejected because it would overstate what was checked.
+
+The hero art uses 92% of its fixed panel (82% for tiles) so a 390 px viewport still gives a landscape hero width of about 329 px and a portrait hero height of about 523 px. Source links were padded to `min-h-11` so every interactive control in the credit-card UI has at least 44 px height. Alternative: keep 82% everywhere and leave inline links unpadded; rejected because it missed the stated hero art and tap-target bars at mobile width.

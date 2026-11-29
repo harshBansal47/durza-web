@@ -55,9 +55,13 @@ export default function CardArt({
           className={`relative ${
             variant === "sticky"
               ? "h-10 w-full"
-              : portrait
-                ? "h-[82%] aspect-[640/1015]"
-                : "w-[82%] aspect-[499/316]"
+              : variant === "hero"
+                ? portrait
+                  ? "h-[92%] aspect-[640/1015]"
+                  : "w-[92%] aspect-[499/316]"
+                : portrait
+                  ? "h-[82%] aspect-[640/1015]"
+                  : "w-[82%] aspect-[499/316]"
           }`}
         >
           <Image

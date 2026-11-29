@@ -24,7 +24,7 @@ describe("old API shape compatibility", () => {
   });
 
   it("renders missing core facts as Not verified yet", () => {
-    const { container } = render(<CreditCardDetail card={fixtureCard({ facts: [] })} />);
+    render(<CreditCardDetail card={fixtureCard({ facts: [] })} />);
     expect(screen.getAllByText("Not verified yet").length).toBeGreaterThan(0);
   });
 });
@@ -41,6 +41,9 @@ describe("actions and disclosures", () => {
       expect(cta.getAttribute("rel")).toBe("sponsored nofollow noopener");
       expect(cta.className).toContain("min-h-11");
     }
+    const sourceLinks = Array.from(container.querySelectorAll("a")).filter((link) => link.textContent?.trim() === "Source");
+    expect(sourceLinks.length).toBeGreaterThan(0);
+    for (const link of sourceLinks) expect(link.className).toContain("min-h-11");
     expect(pageText(container)).not.toContain("linkzip.in");
   });
 
@@ -84,6 +87,10 @@ describe("card art sizing", () => {
     expect(image?.getAttribute("loading")).toBe("eager");
     expect(image?.getAttribute("sizes")).toBeTruthy();
     expect(image?.getAttribute("fetchpriority")).toBe("high");
+    expect(image?.parentElement?.className).toContain("w-[82%]");
+    const detail = render(<CreditCardDetail card={landscapeCard} />);
+    const hero = detail.container.querySelector("img[alt='Sample Bank Example Card artwork']")?.parentElement;
+    expect(hero?.className).toContain("w-[92%]");
 
     const portrait = render(<CardArt card={portraitCard} />);
     expect(portrait.container.firstElementChild?.className).toContain("aspect-[640/1015]");

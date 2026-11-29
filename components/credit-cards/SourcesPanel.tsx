@@ -34,7 +34,7 @@ export default function SourcesPanel({ card }: { card: CreditCard }) {
                   <li key={entry.key} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
                     <span className="text-ink-soft">{entry.label}</span>
                     {href ? (
-                      <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-inkblue hover:underline">
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-inkblue hover:underline">
                         {entry.sourceType === "mitc" ? "MITC document" : "Official source"}
                       </a>
                     ) : (
