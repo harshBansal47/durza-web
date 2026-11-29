@@ -34,8 +34,12 @@ export function IssuerChips({ issuers }: { issuers: ChipItem[] }) {
 }
 
 export function issuerChipItems(issuers: CreditCardIssuer[], counts: Map<string, number>): ChipItem[] {
-  return issuers
-    .map((issuer) => ({ slug: issuer.slug, label: issuer.name, count: counts.get(issuer.slug) ?? 0 }))
-    .filter((item) => item.count > 0)
-    .sort((a, b) => a.label.localeCompare(b.label, "en", { sensitivity: "base" }));
+  const bySlug = new Map<string, ChipItem>();
+  for (const issuer of issuers) {
+    const count = counts.get(issuer.slug) ?? 0;
+    if (count > 0 && !bySlug.has(issuer.slug)) {
+      bySlug.set(issuer.slug, { slug: issuer.slug, label: issuer.name, count });
+    }
+  }
+  return [...bySlug.values()].sort((a, b) => a.label.localeCompare(b.label, "en", { sensitivity: "base" }));
 }

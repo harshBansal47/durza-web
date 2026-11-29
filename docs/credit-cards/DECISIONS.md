@@ -107,3 +107,7 @@ The expanded claim checks live in `lib/credit-card-claim-lint.ts` as a pure help
 ## 24. Sourced links are guarded at presentation
 
 `lib/credit-card-urls.ts` exposes a single `safeHttpUrl` helper so source links render only for `http:` or `https:` values. It never sees application links: those remain internal `/go/card/{slug}?src=...` redirect URLs resolved server-side. Chosen because `source_url` is optional API data and malformed values must render as nothing rather than a broken or unsafe href. Alternative: trust the API value directly; rejected because older or edited records could contain empty or non-web values.
+
+## 25. Synthetic fixtures stay test-only; issuer chips are deduplicated
+
+`lib/__tests__/fixtures/credit-cards.ts` contains only invented Sample Bank records, invented source URLs and real committed local art paths. It is imported solely by tests; production routes continue to read the API. Page tests exposed that `issuerChipItems` emitted one chip per card because many cards share an issuer. It now emits one chip per issuer slug using the existing count, so the hub has no duplicate navigation keys. Chosen over changing the fixtures to have unique issuers, which would hide a real data shape. Alternative: leave duplicates and accept React key warnings; rejected because it would mask malformed navigation in a data-driven list.
