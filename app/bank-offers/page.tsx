@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgePercent, CreditCard, Landmark, Layers, ShieldCheck, Wallet } from "lucide-react";
 import PageTitle from "@/components/ui/PageTitle";
-import { resilient } from "@/lib/api";
+import { api, resilient } from "@/lib/api";
+import { CREDIT_CARDS_ENABLED } from "@/lib/credit-card-flags";
 import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd, itemListJsonLd } from "@/lib/seo";
 import { BANKS, buildBankGroups, type BankOfferGroup } from "@/lib/bank-offers";
 import type { CouponPublic } from "@/lib/types";
@@ -11,6 +12,7 @@ import { formatDiscount, successRateLabel, expiryLabel } from "@/lib/format";
 import { storeLogoUrl } from "@/lib/storeLogos";
 import JsonLd from "@/components/JsonLd";
 import BankCardMatcher from "@/components/bank-offers/BankCardMatcher";
+import CreditCardsDiscovery from "@/components/bank-offers/CreditCardsDiscovery";
 import VerifiedResearchPanel from "@/components/editorial/VerifiedResearchPanel";
 
 export const revalidate = 1800;
@@ -226,9 +228,12 @@ function BankSection({ group }: { group: BankOfferGroup }) {
 }
 
 export default async function BankOffersPage() {
-  const [coupons, storesPage] = await Promise.all([
+  const [coupons, storesPage, creditCards] = await Promise.all([
     fetchLiveCoupons(),
     resilient.listStores({ limit: 100 }),
+    CREDIT_CARDS_ENABLED
+      ? api.listCreditCards({ limit: 3 }).catch(() => ({ items: [], total: 0 }))
+      : Promise.resolve({ items: [], total: 0 }),
   ]);
   const groups = buildBankGroups(coupons, storesPage.items);
   const offerCount = groups.reduce((sum, group) => sum + group.coupons.length, 0);
@@ -337,6 +342,8 @@ export default async function BankOffersPage() {
             </div>
 
             <BankCardMatcher />
+
+            <CreditCardsDiscovery cards={creditCards.items} />
 
             <section id="live-offers" aria-labelledby="live-heading" className="mt-14 scroll-mt-24">
               <div className="mb-4 max-w-2xl">

@@ -1,5 +1,6 @@
 import { ApiError, api } from "./api";
 import { SALE_HUBS_ENABLED } from "./flags";
+import { CREDIT_CARDS_ENABLED } from "./credit-card-flags";
 import type { EditorialType } from "./types";
 
 /**
@@ -26,7 +27,8 @@ export type SitemapKind =
   | "reviews"
   | "comparisons"
   | "collections"
-  | "sales";
+  | "sales"
+  | "credit-cards";
 
 export const EDITORIAL_SITEMAP_TYPES: Partial<Record<SitemapKind, EditorialType>> = {
   guides: "guide",
@@ -98,6 +100,11 @@ export async function sitemapIds(): Promise<SitemapId[]> {
     for (let chunk = 0; chunk < chunks; chunk++) {
       ids.push({ id: `${kind}-${chunk}`, kind, chunk });
     }
+  }
+  if (CREDIT_CARDS_ENABLED) {
+    // The shard is included when the frontend flag is on; the shard itself
+    // returns an empty set when the backend flag is off or has no indexable data.
+    ids.push({ id: "credit-cards-0", kind: "credit-cards", chunk: 0 });
   }
   return ids;
 }

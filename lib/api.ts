@@ -23,6 +23,12 @@ import type {
 import { getPublicApiBaseUrl } from "./api-url";
 import { ApiError, apiErrorMessage } from "./api-error";
 import { buildContentRef } from "./subid";
+import type {
+  CreditCard,
+  CreditCardConfig,
+  CreditCardIssuerList,
+  CreditCardList,
+} from "./credit-cards";
 
 export { ApiError } from "./api-error";
 
@@ -571,6 +577,39 @@ export const api = {
       method: "DELETE",
       token,
       body: JSON.stringify({ confirm_email: confirmEmail }),
+      cache: "no-store",
+    }),
+
+  // ---- Credit cards: publication-safe DTOs only --------------------------
+  // The tracking URL is never returned by these endpoints, so it is never
+  // available to a browser, a cache, or a rendered page.
+
+  getCreditCardConfig: (opts: { revalidate?: number; cache?: RequestCache } = {}) =>
+    apiFetch<CreditCardConfig>("/credit-cards/config", {
+      revalidate: opts.cache === "no-store" ? undefined : (opts.revalidate ?? 300),
+      cache: opts.cache,
+    }),
+
+  listCreditCards: (params: { skip?: number; limit?: number } = {}, revalidate = 300) =>
+    apiFetch<CreditCardList>(`/credit-cards/cards${qs(params)}`, { revalidate }),
+
+  getCreditCard: (slug: string) =>
+    apiFetch<CreditCard>(`/credit-cards/cards/${encodeURIComponent(slug)}`, {
+      revalidate: 300,
+    }),
+
+  listCreditCardIssuers: () => apiFetch<CreditCardIssuerList>("/credit-cards/issuers", { revalidate: 300 }),
+
+  listIssuerCreditCards: (slug: string, params: { skip?: number; limit?: number } = {}) =>
+    apiFetch<CreditCardList>(
+      `/credit-cards/issuers/${encodeURIComponent(slug)}/cards${qs(params)}`,
+      { revalidate: 300 },
+    ),
+
+  /** Server-only preview request; the shared secret is never sent to clients. */
+  getCreditCardPreview: (slug: string, previewToken: string) =>
+    apiFetch<CreditCard>(`/credit-cards/preview/${encodeURIComponent(slug)}`, {
+      headers: { "X-Preview-Token": previewToken },
       cache: "no-store",
     }),
 

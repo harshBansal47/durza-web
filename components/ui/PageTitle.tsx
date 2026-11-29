@@ -9,13 +9,18 @@ export default function PageTitle({
   children,
   className = "",
   as: Tag = "h1",
+  id,
 }: {
   children: ReactNode;
   className?: string;
   as?: ElementType;
+  id?: string;
 }) {
   return (
-    <Tag className={`font-serif text-display font-medium tracking-tight text-ink ${className}`}>
+    <Tag
+      id={id}
+      className={`font-serif text-display font-medium tracking-tight text-ink ${className}`}
+    >
       {children}
     </Tag>
   );

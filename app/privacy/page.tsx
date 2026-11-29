@@ -94,7 +94,8 @@ export default function PrivacyPage() {
         and reports are rate-limited using a <em>salted one-way hash</em> of your IP address, never
         the raw address. Outbound clicks use the same kind of salted hash, and we null that click
         identifier after 90 days. The click event itself stays (without you in it) so we can tell
-        which deals actually help shoppers.
+        which deals actually help shoppers. Credit-card link clicks are logged the same way, with
+        the card and source label, and Durza does not collect any application details.
       </p>
 
       <h2 id="how-we-use-information" className="scroll-mt-24 pt-4 font-serif text-xl text-ink">

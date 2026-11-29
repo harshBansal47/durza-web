@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import type { MetadataRoute } from "next";
 import { api } from "@/lib/api";
+import { ApiError } from "@/lib/api-error";
 import { SITE_URL } from "@/lib/site";
 import {
   EDITORIAL_SITEMAP_TYPES,
@@ -294,6 +295,41 @@ async function shardEntriesUnfiltered(
       }),
     );
     return entries.filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+  }
+  if (kind === "credit-cards") {
+    try {
+      const [config, cards, issuers] = await Promise.all([
+        api.getCreditCardConfig({ cache: "no-store" }),
+        fetchBatch((s, l) => api.listCreditCards({ skip: s, limit: l }), skip, SITEMAP_CHUNK_SIZE),
+        api.listCreditCardIssuers(),
+      ]);
+    const entries: MetadataRoute.Sitemap = [];
+    if (cards.length >= config.hub_min_cards) {
+      entries.push({ url: `${SITE_URL}/credit-cards`, changeFrequency: "weekly", priority: 0.7 });
+    }
+    for (const issuer of issuers.items) {
+      if (issuer.eligible_count >= config.issuer_min_cards) {
+        entries.push({
+          url: `${SITE_URL}/credit-cards/issuer/${issuer.slug}`,
+          changeFrequency: "weekly",
+          priority: 0.65,
+        });
+      }
+    }
+    for (const card of cards) {
+      if (!card.publication.is_indexable) continue;
+      entries.push({
+        url: `${SITE_URL}/credit-cards/${card.slug}`,
+        lastModified: card.editorial?.review_date ?? undefined,
+        changeFrequency: "monthly",
+        priority: 0.65,
+      });
+    }
+    return entries;
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) return [];
+      throw error;
+    }
   }
   if (kind === "sales") {
     const series = await api.listSales();
