@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import type { MetadataRoute } from "next";
 import { api } from "@/lib/api";
 import { ApiError } from "@/lib/api-error";
+import { needsIndex } from "@/lib/credit-cards";
 import { SITE_URL } from "@/lib/site";
 import {
   EDITORIAL_SITEMAP_TYPES,
@@ -322,6 +323,17 @@ async function shardEntriesUnfiltered(
         url: `${SITE_URL}/credit-cards/${card.slug}`,
         lastModified: card.editorial?.review_date ?? undefined,
         changeFrequency: "monthly",
+        priority: 0.65,
+      });
+    }
+    // Need hubs are editor-authored only. Compare pages and ?sort= URLs are
+    // deliberately absent.
+    const minimum = config.issuer_min_cards || 3;
+    for (const need of needsIndex(cards)) {
+      if (need.count < minimum) continue;
+      entries.push({
+        url: `${SITE_URL}/credit-cards/need/${need.slug}`,
+        changeFrequency: "weekly",
         priority: 0.65,
       });
     }

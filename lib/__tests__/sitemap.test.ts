@@ -3,6 +3,7 @@ import { GET } from "@/app/sitemap/[...path]/route";
 import { SITEMAP_CHUNK_SIZE, BACKEND_MAX_LIMIT, sitemapIds } from "@/lib/sitemap-groups";
 import { sitemapCounts, STATIC_PAGES } from "@/lib/sitemap-entries";
 import { ApiError, api } from "@/lib/api";
+import type { CreditCard } from "@/lib/credit-cards";
 import type { CouponPublic } from "@/lib/types";
 
 /**
@@ -26,7 +27,16 @@ vi.mock("@/lib/api", () => ({
     listCategories: vi.fn(),
     listEditorial: vi.fn(() => Promise.resolve({ items: [], total: 0, skip: 0, limit: 0 })),
     listEditorialFresh: vi.fn(() => Promise.resolve({ items: [], total: 0, skip: 0, limit: 0 })),
+    getCreditCardConfig: vi.fn(),
+    listCreditCards: vi.fn(),
+    listCreditCardIssuers: vi.fn(),
   },
+}));
+
+vi.mock("@/lib/credit-card-flags", () => ({
+  CREDIT_CARDS_ENABLED: true,
+  CREDIT_CARDS_PREVIEW: false,
+  CREDIT_CARDS_PREVIEW_TOKEN: "",
 }));
 
 const publishedStorePageSlugs = vi.hoisted(() => vi.fn(() => Promise.resolve(new Set<string>())));
@@ -38,6 +48,9 @@ const listCoupons = vi.mocked(api.listCoupons);
 const listStores = vi.mocked(api.listStores);
 const listCategories = vi.mocked(api.listCategories);
 const listEditorialFresh = vi.mocked(api.listEditorialFresh);
+const getCreditCardConfig = vi.mocked(api.getCreditCardConfig);
+const listCreditCards = vi.mocked(api.listCreditCards);
+const listCreditCardIssuers = vi.mocked(api.listCreditCardIssuers);
 
 function makeCoupons(count: number, start = 0): CouponPublic[] {
   return Array.from({ length: count }, (_, i) => ({
@@ -95,6 +108,14 @@ describe("sitemap shards (D1)", () => {
     listStores.mockResolvedValue(emptyPage);
     listCategories.mockResolvedValue(emptyPage);
     listEditorialFresh.mockResolvedValue(emptyPage);
+    getCreditCardConfig.mockResolvedValue({
+      stale_after_days: 90,
+      unindexable_after_days: 180,
+      hub_min_cards: 2,
+      issuer_min_cards: 3,
+    });
+    listCreditCards.mockResolvedValue(emptyPage);
+    listCreditCardIssuers.mockResolvedValue(emptyPage);
     publishedStorePageSlugs.mockResolvedValue(new Set());
   });
   afterEach(() => {
@@ -539,5 +560,68 @@ describe("sitemap shards (D1)", () => {
       counts.byShard.static + counts.byShard["guides-0"],
     );
     expect(counts.duplicatesRemoved).toBe(0);
+  });
+
+  it("publishes indexable need hubs only, and never compare or sorted URLs", async () => {
+    const issuer = {
+      id: "issuer-test",
+      name: "Test Bank",
+      slug: "test-bank",
+      description: null,
+      eligible_count: 3,
+      is_indexable: true,
+    };
+    const syntheticCard = (slug: string, needs: string[]): CreditCard => ({
+      id: `card-${slug}`,
+      name: `Test Bank ${slug} Card`,
+      slug,
+      issuer,
+      link_status: "active",
+      publication_status: "published",
+      review_reason: null,
+      image: null,
+      facts: [],
+      editorial: {
+        summary: null,
+        who_it_may_suit: null,
+        who_should_skip: null,
+        reviewer_name: null,
+        reviewer_role: null,
+        review_date: null,
+        faqs: [],
+        best_for: needs.map((need) => ({
+          slug: need,
+          label: need.replaceAll("-", " "),
+          criterion: `Sample criterion for ${need}`,
+        })),
+      },
+      publication: {
+        checks: {},
+        reasons: [],
+        freshness_days: 1,
+        stale: false,
+        passed: true,
+        is_indexable: true,
+      },
+    });
+    const cards = [
+      syntheticCard("test-bank-alpha-card", ["sample-need", "thin-need"]),
+      syntheticCard("test-bank-beta-card", ["sample-need", "thin-need"]),
+      syntheticCard("test-bank-gamma-card", ["sample-need"]),
+    ];
+    listCreditCards.mockResolvedValue({ items: cards, total: cards.length });
+    listCreditCardIssuers.mockResolvedValue({ items: [issuer], total: 1 });
+
+    const response = await shardRequest("credit-cards-0");
+    const body = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(body).toContain("http://localhost:3000/credit-cards");
+    expect(body).toContain("http://localhost:3000/credit-cards/issuer/test-bank");
+    expect(body).toContain("http://localhost:3000/credit-cards/need/sample-need");
+    expect(body).toContain("http://localhost:3000/credit-cards/test-bank-alpha-card");
+    expect(body).not.toContain("http://localhost:3000/credit-cards/need/thin-need");
+    expect(body).not.toContain("/credit-cards/compare");
+    expect(body).not.toContain("?sort=");
   });
 });
