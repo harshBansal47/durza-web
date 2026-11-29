@@ -70,6 +70,19 @@ describe("GET /go/card/[slug]", () => {
     expect(Object.fromEntries(target.searchParams)).toEqual({ src: "site" });
   });
 
+  it.each(["hub-grid", "issuer-hub", "need-hub", "compare", "bank-offers"])(
+    "accepts the new %s placement tag",
+    async (src) => {
+      fetchMock.mockResolvedValue(backend(302, "https://linkzip.in/card/test"));
+      await route.GET(
+        request(`/go/card/test-bank-example-card?src=${src}`),
+        ctx("test-bank-example-card"),
+      );
+      const target = new URL(fetchMock.mock.calls[0][0] as string);
+      expect(target.searchParams.get("src")).toBe(src);
+    },
+  );
+
   it.each([
     backend(404),
     backend(302, "https://other.example/card"),
