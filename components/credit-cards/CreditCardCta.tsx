@@ -3,6 +3,7 @@ import {
   cardGoHref,
   ctaAccessibleLabel,
   ctaLabel,
+  type CardSrc,
   type CreditCard,
 } from "@/lib/credit-cards";
 
@@ -17,7 +18,7 @@ export default function CreditCardCta({
   className = "",
 }: {
   card: CreditCard;
-  placement?: "card-page-hero" | "card-page-sticky";
+  placement?: CardSrc;
   className?: string;
 }) {
   return (

@@ -1,36 +1,47 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CardDisclosure from "@/components/credit-cards/CardDisclosure";
+import CardArt from "@/components/credit-cards/CardArt";
 import CreditCardCta from "@/components/credit-cards/CreditCardCta";
-import CreditCardImage from "@/components/credit-cards/CreditCardImage";
+import CreditCardTile from "@/components/credit-cards/CreditCardTile";
+import DisclosureInline from "@/components/credit-cards/DisclosureInline";
+import FactGroups, { FactRow } from "@/components/credit-cards/FactGroups";
+import KeyNumbers from "@/components/credit-cards/KeyNumbers";
+import NeedTags from "@/components/credit-cards/NeedTags";
+import SourcesPanel from "@/components/credit-cards/SourcesPanel";
+import StickyApplyBar from "@/components/credit-cards/StickyApplyBar";
+import VerdictPanel from "@/components/credit-cards/VerdictPanel";
 import PageTitle from "@/components/ui/PageTitle";
-import {
-  FACT_LABELS,
-  cardDescription,
-  formattedDate,
-  freshnessNotice,
-  orderedFacts,
-  type CreditCard,
-} from "@/lib/credit-cards";
+import { sourceSummary } from "@/lib/credit-card-sources";
+import { formattedDate, freshnessNotice, summarySentence, type CreditCard } from "@/lib/credit-cards";
 
 /**
  * One renderer for the public detail page and the protected preview so the
  * published markup and the draft markup can never drift apart.
  *
- * Fixed order: breadcrumb → identity/hero → freshness notice → artwork, CTA and
- * disclosure → verified facts → editorial notes → sources and review → FAQs →
- * sticky CTA and disclosure.
+ * Fixed order: breadcrumb → two-column hero → verdict → verified facts →
+ * benefit facts → sources → FAQs → related cards → full disclosure → CTA.
  */
 export default function CreditCardDetail({
   card,
   preview = false,
+  sameIssuer = [],
+  sameNeed = [],
 }: {
   card: CreditCard;
   preview?: boolean;
+  sameIssuer?: CreditCard[];
+  sameNeed?: CreditCard[];
 }) {
-  const facts = orderedFacts(card);
   const faqs = [...(card.editorial?.faqs ?? [])].sort((a, b) => a.sort_order - b.sort_order);
   const notice = freshnessNotice(card.publication);
+  const sources = sourceSummary(card);
+  const benefits = card.facts.filter((fact) =>
+    ["reward_rate", "lounge_access", "fuel_surcharge", "welcome_benefit"].includes(fact.fact_type),
+  );
+  const sourceLabel = sources.date
+    ? `Verified ${sources.date}, ${sources.count} ${sources.count === 1 ? "source" : "sources"}`
+    : "Not verified yet";
 
   return (
     <div className="hx-portal lx mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
@@ -44,160 +55,118 @@ export default function CreditCardDetail({
         className="mb-6"
       />
 
-      <header className="border-b border-ledger-line pb-8">
-        <p className="text-xs font-semibold uppercase tracking-wide text-inkblue">
-          {card.issuer.name}
+      {preview && (
+        <p className="mb-5 inline-flex min-h-11 items-center rounded-full border border-rust/30 bg-rust-soft px-3 text-xs font-semibold text-rust">
+          Draft preview — not published
         </p>
-        <PageTitle className="mt-2 text-3xl sm:text-4xl">{card.name}</PageTitle>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-ink-soft">
-          {cardDescription(card)}
-        </p>
-        {preview && (
-          <p className="mt-4 inline-flex rounded-full border border-rust/30 bg-rust-soft px-3 py-1 text-xs font-semibold text-rust">
-            Draft preview — not published
-          </p>
-        )}
-      </header>
-
+      )}
       {notice && (
-        <p className="mt-6 rounded-xl border border-rust/30 bg-rust-soft p-4 text-sm leading-6 text-rust">
+        <p className="mb-6 rounded-xl border border-rust/30 bg-rust-soft p-4 text-sm leading-6 text-rust">
           {notice}
         </p>
       )}
 
-      <section className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center" aria-label="Card artwork and application link">
-        <CreditCardImage
-          card={card}
-          className="h-48 w-full shrink-0 rounded-2xl border border-ledger-line sm:w-72"
-          priority
-        />
-        <div className="flex-1">
-          <CreditCardCta card={card} />
-          <p className="mt-3 text-xs leading-5 text-ink-soft">
-            You will leave Durza for the issuer&apos;s site. Confirm all fees and eligibility there
-            before you apply.
-          </p>
-          <div className="mt-4 max-w-xl">
-            <CardDisclosure compact />
+      <header className="grid items-start gap-8 border-b border-ledger-line pb-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div className="min-w-0">
+          <CardArt card={card} variant="hero" priority />
+        </div>
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-inkblue">{card.issuer.name}</p>
+          <PageTitle className="mt-2 text-3xl sm:text-4xl">{card.name}</PageTitle>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">{summarySentence(card)}</p>
+          <NeedTags card={card} />
+          <KeyNumbers card={card} />
+          <div className="mt-6">
+            <CreditCardCta card={card} />
+            <DisclosureInline />
+            <Link href="#card-sources" className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-inkblue hover:underline">
+              {sourceLabel}
+            </Link>
           </div>
         </div>
-      </section>
+      </header>
 
-      <section className="mt-10 rounded-2xl border border-ledger-line bg-paper-raised p-5 sm:p-6" aria-labelledby="verified-facts-heading">
-        <h2 id="verified-facts-heading" className="font-serif text-2xl font-medium text-ink">
-          Verified facts
-        </h2>
-        <p className="mt-2 text-sm leading-6 text-ink-soft">
-          Each value below has an HTTPS source and a verification date. Nothing here is a promise
-          of approval or a final offer.
-        </p>
-        {facts.length > 0 ? (
-          <dl className="mt-5 grid gap-px overflow-hidden rounded-xl border border-ledger-line bg-ledger-line sm:grid-cols-2">
-            {facts.map((fact, index) => (
-              <div key={`${fact.fact_type}-${index}`} className="bg-paper-raised p-4">
-                <dt className="text-xs font-medium uppercase tracking-wide text-ink-soft">
-                  {FACT_LABELS[fact.fact_type] ?? fact.fact_type.replaceAll("_", " ")}
-                </dt>
-                <dd className="mt-1 text-lg font-medium text-ink">{fact.value}</dd>
-                <dd className="mt-1 text-xs text-ink-soft">
-                  Verified {formattedDate(fact.verified_at) ?? "date unavailable"}
-                </dd>
-              </div>
+      <div className="mt-10">
+        <VerdictPanel card={card} />
+      </div>
+
+      <div className="mt-10">
+        <FactGroups card={card} />
+      </div>
+
+      {benefits.length > 0 && (
+        <section className="mt-10 border-t border-ledger-line pt-8" aria-labelledby="save-heading">
+          <h2 id="save-heading" className="font-serif text-2xl font-medium text-ink">
+            Where it can save you
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-ink-soft">Sourced benefit facts only. Check the issuer&apos;s terms for conditions.</p>
+          <dl className="mt-4">
+            {benefits.map((fact, index) => (
+              <FactRow
+                key={`${fact.fact_type}-${index}`}
+                label={fact.fact_type.replaceAll("_", " ")}
+                value={fact.value}
+                href={fact.source_url}
+                verifiedAt={formattedDate(fact.verified_at)}
+              />
             ))}
           </dl>
-        ) : (
-          <p className="mt-4 text-sm text-ink-soft">No verified facts are available yet.</p>
-        )}
-      </section>
-
-      {(card.editorial?.summary ||
-        card.editorial?.who_it_may_suit ||
-        card.editorial?.who_should_skip) && (
-        <section className="mt-10 border-t border-ledger-line pt-8" aria-labelledby="editorial-notes-heading">
-          <h2 id="editorial-notes-heading" className="font-serif text-2xl font-medium text-ink">
-            Editorial notes
-          </h2>
-          {card.editorial.summary && (
-            <p className="mt-4 max-w-3xl text-base leading-7 text-ink">{card.editorial.summary}</p>
-          )}
-          {card.editorial.who_it_may_suit && (
-            <div className="mt-5">
-              <h3 className="text-sm font-semibold text-ink">Who it may suit</h3>
-              <p className="mt-1 max-w-3xl text-sm leading-6 text-ink-soft">
-                {card.editorial.who_it_may_suit}
-              </p>
-            </div>
-          )}
-          {card.editorial.who_should_skip && (
-            <div className="mt-5">
-              <h3 className="text-sm font-semibold text-ink">Who should skip it</h3>
-              <p className="mt-1 max-w-3xl text-sm leading-6 text-ink-soft">
-                {card.editorial.who_should_skip}
-              </p>
-            </div>
-          )}
         </section>
       )}
 
-      <section className="mt-10 border-t border-ledger-line pt-8" aria-labelledby="sources-heading">
-        <h2 id="sources-heading" className="font-serif text-2xl font-medium text-ink">
-          Sources and review
-        </h2>
-        {card.editorial?.reviewer_name && (
-          <p className="mt-3 text-sm leading-6 text-ink-soft">
-            Reviewed by {card.editorial.reviewer_name}
-            {card.editorial.reviewer_role ? `, ${card.editorial.reviewer_role}` : ""}
-            {card.editorial.review_date ? ` on ${formattedDate(card.editorial.review_date)}` : ""}.
-          </p>
-        )}
-        <ul className="mt-4 space-y-2 text-sm">
-          {facts.map((fact, index) => (
-            <li key={`source-${fact.fact_type}-${index}`} className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-ink-soft">{FACT_LABELS[fact.fact_type] ?? fact.fact_type}:</span>
-              <a
-                href={fact.source_url}
-                target="_blank"
-                rel="noopener"
-                className="font-medium text-inkblue hover:underline"
-              >
-                {fact.source_type === "mitc" ? "MITC document" : "Issuer official page"}
-              </a>
-              <span className="text-xs text-ink-soft">
-                ({formattedDate(fact.verified_at) ?? "date unavailable"})
-              </span>
-            </li>
-          ))}
-        </ul>
-        <Link href="/credit-cards/methodology" className="mt-4 inline-block text-sm font-semibold text-inkblue hover:underline">
-          Read our methodology
-        </Link>
-      </section>
+      <div className="mt-10">
+        <SourcesPanel card={card} />
+      </div>
 
       {faqs.length > 0 && (
         <section className="mt-10 border-t border-ledger-line pt-8" aria-labelledby="card-faq-heading">
           <h2 id="card-faq-heading" className="font-serif text-2xl font-medium text-ink">
             Frequently asked questions
           </h2>
-          <dl className="mt-5 space-y-5">
+          <div className="mt-5 divide-y divide-ledger-line rounded-2xl border border-ledger-line bg-paper-raised px-4">
             {faqs.map((faq) => (
-              <div key={faq.question}>
-                <dt className="font-medium text-ink">{faq.question}</dt>
-                <dd className="mt-1 text-sm leading-6 text-ink-soft">{faq.answer}</dd>
-              </div>
+              <details key={faq.question} className="py-3">
+                <summary className="flex min-h-11 cursor-pointer items-center font-medium text-ink">{faq.question}</summary>
+                <p className="pb-2 text-sm leading-6 text-ink-soft">{faq.answer}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </section>
       )}
 
-      <div className="sticky bottom-4 z-20 mt-10 rounded-2xl border border-ledger-line bg-paper-raised/95 p-3 shadow-[var(--shadow-hairline)] backdrop-blur sm:hidden">
-        <CreditCardCta card={card} placement="card-page-sticky" className="w-full" />
-      </div>
-      <div className="mt-10 hidden sm:block">
-        <CreditCardCta card={card} placement="card-page-sticky" />
-      </div>
-      <div className="mt-4 max-w-3xl sm:ml-auto sm:w-fit">
+      {sameIssuer.length > 0 && (
+        <section className="mt-10 border-t border-ledger-line pt-8" aria-labelledby="same-issuer-heading">
+          <h2 id="same-issuer-heading" className="font-serif text-2xl font-medium text-ink">
+            More from {card.issuer.name}
+          </h2>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {sameIssuer.slice(0, 3).map((related) => (
+              <CreditCardTile key={related.id} card={related} compact src="issuer-hub" />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {sameNeed.length > 0 && (
+        <section className="mt-10 border-t border-ledger-line pt-8" aria-labelledby="same-need-heading">
+          <h2 id="same-need-heading" className="font-serif text-2xl font-medium text-ink">
+            Other cards for the same need
+          </h2>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {sameNeed.slice(0, 3).map((related) => (
+              <CreditCardTile key={related.id} card={related} compact src="need-hub" />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="mt-12 max-w-3xl">
         <CardDisclosure compact />
       </div>
+      <div className="mt-8 hidden sm:block">
+        <CreditCardCta card={card} placement="card-page-sticky" />
+      </div>
+      <StickyApplyBar card={card} />
     </div>
   );
 }

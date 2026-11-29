@@ -87,3 +87,15 @@ The hub keeps `export const revalidate = 300` as the site convention and uses se
 ## 19. Backward-compatible API shape
 
 All new API fields (`best_for`, `verdict`, new fact types, `updated_at`) are optional. Unknown fact types fall into `Other verified details` with a humanised label; unknown fields are ignored. Chosen because the backend contract is unchanged and old responses must keep rendering. Alternative: strict validation; rejected because it would turn an additive frontend redesign into a coordinated release.
+
+## 20. Reuse before adding
+
+`Breadcrumbs`, `PageTitle`, `CardDisclosure`, `CreditCardCta`, `AffiliateDisclosure` and the existing listing chips were retained. `CreditCardCard` and `CreditCardsGrid` now delegate to `CreditCardTile`, so the old small card is not a second design. Chosen to avoid duplicated disclosure and CTA logic. Alternative: replace every old component outright; rejected because existing callers and tests would break without user benefit.
+
+## 21. Art loading and fixed aspect boxes
+
+`CardArt` uses fixed aspect boxes derived from the generated orientation and `next/image` with `fill` plus per-use `sizes`, so there is no layout shift and no artificial width/height guess. The first above-the-fold hero image uses `loading="eager"` and `fetchPriority="high"`; the bundled Next.js 16 docs deprecate the `priority` prop in favour of these. Chosen to follow the local docs while preserving the requested “first art only” behaviour. Alternative: keep `priority`; rejected as deprecated in the authoritative docs.
+
+## 22. Disclosure placement
+
+`DisclosureInline` gives a single factual one-line note at the Apply action and links to the methodology page. `CardDisclosure` still renders the full existing statement once, lower on the page. Chosen because the brief allows condensing near the button but forbids removing or weakening any existing statement. Alternative: duplicate the full block beside every CTA; rejected as the original wall-of-disclosure problem.

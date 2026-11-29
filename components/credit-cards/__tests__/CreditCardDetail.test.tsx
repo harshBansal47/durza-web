@@ -89,8 +89,8 @@ describe("CreditCardDetail", () => {
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     const headings = Array.from(container.querySelectorAll("h2")).map((node) => node.textContent);
     expect(headings.slice(0, 4)).toEqual([
+      "Editorial verdict",
       "Verified facts",
-      "Editorial notes",
       "Sources and review",
       "Frequently asked questions",
     ]);
@@ -127,7 +127,7 @@ describe("CreditCardDetail", () => {
 
   it("labels missing artwork with a CSS placeholder", () => {
     render(<CreditCardDetail card={fakeCard()} />);
-    expect(screen.getByRole("img", { name: /artwork is not available yet/ })).toBeTruthy();
+    expect(screen.getAllByRole("img", { name: /artwork is not available yet/ }).length).toBeGreaterThan(0);
   });
 
   it("marks a draft preview visibly", () => {

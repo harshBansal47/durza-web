@@ -342,6 +342,17 @@ export function factsByGroup(card: CreditCard): FactGroup[] {
 
 export type CardSortMode = "az" | "annual-fee-asc" | "joining-fee-asc";
 
+export const CARD_SORT_MODES: { mode: CardSortMode; label: string; query: string | null }[] = [
+  { mode: "az", label: "A–Z", query: null },
+  { mode: "annual-fee-asc", label: "Lowest annual fee", query: "annual-fee-asc" },
+  { mode: "joining-fee-asc", label: "Lowest joining fee", query: "joining-fee-asc" },
+];
+
+export function parseCardSort(value: string | string[] | undefined): CardSortMode {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return CARD_SORT_MODES.find((item) => item.query === raw)?.mode ?? "az";
+}
+
 function firstFactValue(card: CreditCard, type: string): string | null {
   const fact = factsOf(card).find((item) => item?.fact_type === type && typeof item.value === "string");
   return fact?.value ?? null;
@@ -381,7 +392,7 @@ export interface NeedEntry {
 
 const NEED_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-function bestFor(card: CreditCard): CreditCardNeed[] {
+export function bestForTags(card: CreditCard): CreditCardNeed[] {
   if (!Array.isArray(card?.editorial?.best_for)) return [];
   return card.editorial.best_for.filter(
     (need): need is CreditCardNeed =>
@@ -398,7 +409,7 @@ export function needsIndex(cards: CreditCard[]): NeedEntry[] {
   const index = new Map<string, NeedEntry>();
   for (const card of cards) {
     const seen = new Set<string>();
-    for (const need of bestFor(card)) {
+    for (const need of bestForTags(card)) {
       if (seen.has(need.slug)) continue;
       seen.add(need.slug);
       const existing = index.get(need.slug);
@@ -413,7 +424,7 @@ export function needsIndex(cards: CreditCard[]): NeedEntry[] {
 
 export function cardsForNeed(cards: CreditCard[], slug: string): CreditCard[] {
   return sortCards(
-    cards.filter((card) => bestFor(card).some((need) => need.slug === slug)),
+    cards.filter((card) => bestForTags(card).some((need) => need.slug === slug)),
   );
 }
 
