@@ -4,7 +4,7 @@ import CreditCardDetail from "@/components/credit-cards/CreditCardDetail";
 import { api } from "@/lib/api";
 import { listAllCreditCards } from "@/lib/credit-card-catalog";
 import { cardDescription, bestForTags, sortCards } from "@/lib/credit-cards";
-import { creditCardOrNotFound, requireCreditCardsFlag } from "@/lib/credit-card-pages";
+import { creditCardOrNotFound } from "@/lib/credit-card-pages";
 import { absoluteUrl, faqPageJsonLd } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -16,18 +16,17 @@ function loadCard(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  requireCreditCardsFlag();
   const { slug } = await params;
   const card = await loadCard(slug);
   const title = `${card.name}: fees, eligibility and benefits | Durza`;
-  const description = cardDescription(card);
+  const description = cardDescription(card) ?? undefined;
   const path = `/credit-cards/${card.slug}`;
   const image = card.image?.status === "ready" ? card.image.asset_640_path : null;
   return {
     title,
     description,
     alternates: { canonical: path },
-    robots: { index: card.publication.is_indexable, follow: true },
+    robots: { index: true, follow: true },
     openGraph: {
       title,
       description,
@@ -50,7 +49,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CreditCardPage({ params }: Props) {
-  requireCreditCardsFlag();
   const { slug } = await params;
   const card = await loadCard(slug);
   const all = await listAllCreditCards().catch(() => ({ items: [], total: 0 }));
@@ -66,7 +64,7 @@ export default async function CreditCardPage({ params }: Props) {
     ),
   );
   const path = `/credit-cards/${card.slug}`;
-  const description = cardDescription(card);
+  const description = cardDescription(card) ?? undefined;
   const webPage = {
     "@context": "https://schema.org",
     "@type": "WebPage",

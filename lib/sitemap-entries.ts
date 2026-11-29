@@ -299,45 +299,37 @@ async function shardEntriesUnfiltered(
   }
   if (kind === "credit-cards") {
     try {
-      const [config, cards, issuers] = await Promise.all([
-        api.getCreditCardConfig({ cache: "no-store" }),
+      const [cards, issuers] = await Promise.all([
         fetchBatch((s, l) => api.listCreditCards({ skip: s, limit: l }), skip, SITEMAP_CHUNK_SIZE),
         api.listCreditCardIssuers(),
       ]);
-    const entries: MetadataRoute.Sitemap = [];
-    if (cards.length >= config.hub_min_cards) {
+      const entries: MetadataRoute.Sitemap = [];
       entries.push({ url: `${SITE_URL}/credit-cards`, changeFrequency: "weekly", priority: 0.7 });
-    }
-    for (const issuer of issuers.items) {
-      if (issuer.eligible_count >= config.issuer_min_cards) {
+      for (const issuer of issuers.items) {
         entries.push({
           url: `${SITE_URL}/credit-cards/issuer/${issuer.slug}`,
           changeFrequency: "weekly",
           priority: 0.65,
         });
       }
-    }
-    for (const card of cards) {
-      if (!card.publication.is_indexable) continue;
-      entries.push({
-        url: `${SITE_URL}/credit-cards/${card.slug}`,
-        lastModified: card.editorial?.review_date ?? undefined,
-        changeFrequency: "monthly",
-        priority: 0.65,
-      });
-    }
-    // Need hubs are editor-authored only. Compare pages and ?sort= URLs are
-    // deliberately absent.
-    const minimum = config.issuer_min_cards || 3;
-    for (const need of needsIndex(cards)) {
-      if (need.count < minimum) continue;
-      entries.push({
-        url: `${SITE_URL}/credit-cards/need/${need.slug}`,
-        changeFrequency: "weekly",
-        priority: 0.65,
-      });
-    }
-    return entries;
+      for (const card of cards) {
+        entries.push({
+          url: `${SITE_URL}/credit-cards/${card.slug}`,
+          lastModified: card.editorial?.review_date ?? undefined,
+          changeFrequency: "monthly",
+          priority: 0.65,
+        });
+      }
+      // Need hubs are editor-authored only. Compare pages and ?sort= URLs are
+      // deliberately absent.
+      for (const need of needsIndex(cards)) {
+        entries.push({
+          url: `${SITE_URL}/credit-cards/need/${need.slug}`,
+          changeFrequency: "weekly",
+          priority: 0.65,
+        });
+      }
+      return entries;
     } catch (error) {
       if (error instanceof ApiError && error.status === 404) return [];
       throw error;

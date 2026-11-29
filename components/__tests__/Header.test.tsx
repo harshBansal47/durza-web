@@ -131,18 +131,4 @@ describe("three-row header", () => {
     }
   });
 
-  it("hides the credit-card nav link while the section is disabled", () => {
-    render(<Header />);
-    const secondary = screen.getByRole("navigation", { name: "Secondary" });
-    expect(within(secondary).queryByRole("link", { name: /credit cards/i })).toBeNull();
-  });
-
-  it("links directly to the credit-card hub when the section is enabled", () => {
-    render(<Header creditCardsEnabled />);
-    const secondary = screen.getByRole("navigation", { name: "Secondary" });
-    expect(within(secondary).getByRole("link", { name: /credit cards/i })).toHaveAttribute(
-      "href",
-      "/credit-cards",
-    );
-  });
 });

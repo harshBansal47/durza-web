@@ -7,9 +7,8 @@ import CreditCardTile from "@/components/credit-cards/CreditCardTile";
 import { IssuerChips, NeedChips, issuerChipItems } from "@/components/credit-cards/ChipLinks";
 import SortBar from "@/components/credit-cards/SortBar";
 import PageTitle from "@/components/ui/PageTitle";
-import { api } from "@/lib/api";
 import { listAllCreditCards } from "@/lib/credit-card-catalog";
-import { requireCreditCardsFlag } from "@/lib/credit-card-pages";
+
 import {
   formattedDate,
   needsIndex,
@@ -34,17 +33,11 @@ function latestVerification(cards: Awaited<ReturnType<typeof listAllCreditCards>
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  requireCreditCardsFlag();
-  const [config, list] = await Promise.all([
-    api.getCreditCardConfig(),
-    listAllCreditCards().catch(() => ({ items: [], total: 0 })),
-  ]);
-  const indexable = list.total >= config.hub_min_cards;
+  await listAllCreditCards().catch(() => ({ items: [], total: 0 }));
   return {
     title: "Credit Cards: Verified Fees & Eligibility | Durza",
     description: DESCRIPTION,
     alternates: { canonical: "/credit-cards" },
-    robots: indexable ? undefined : { index: false, follow: true },
     openGraph: {
       title: "Credit Cards: Verified Fees & Eligibility | Durza",
       description: DESCRIPTION,
@@ -55,9 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CreditCardsPage({ searchParams }: Props) {
-  requireCreditCardsFlag();
-  const [config, list] = await Promise.all([api.getCreditCardConfig(), listAllCreditCards()]);
-  const cards = list.items;
+  const cards = (await listAllCreditCards()).items;
   const mode = parseCardSort((await searchParams).sort);
   const ordered = sortCards(cards, mode);
   const needs = needsIndex(cards);
@@ -70,12 +61,11 @@ export default async function CreditCardsPage({ searchParams }: Props) {
     issuerCounts,
   );
   const stats = [
-    { value: String(cards.length), label: "verified cards" },
+    { value: String(cards.length), label: "cards" },
     { value: String(issuerCounts.size), label: "issuers" },
   ];
   const verified = latestVerification(cards);
-  if (verified) stats.push({ value: verified, label: "last verified" });
-  const indexable = cards.length >= config.hub_min_cards;
+  if (verified) stats.push({ value: verified, label: "last updated" });
 
   return (
     <div className="hx-portal lx mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
@@ -107,15 +97,9 @@ export default async function CreditCardsPage({ searchParams }: Props) {
         </dl>
       </section>
 
-      {!indexable && (
-        <p className="mt-8 rounded-xl border border-ledger-line bg-paper-raised p-4 text-sm leading-6 text-ink-soft">
-          This section is still being prepared. A small number of records are visible for review while research is completed.
-        </p>
-      )}
-
       {cards.length === 0 ? (
         <p className="mt-10 rounded-2xl border border-dashed border-ledger-line bg-paper-raised p-10 text-center text-sm leading-7 text-ink-soft">
-          No verified cards are available yet.
+          No cards are available yet.
         </p>
       ) : (
         <>

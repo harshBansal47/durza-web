@@ -3,9 +3,7 @@ import { keyNumbers, type CreditCard } from "@/lib/credit-cards";
 /** Large numerals for the detail hero, from verified facts only. */
 export default function KeyNumbers({ card }: { card: CreditCard }) {
   const numbers = keyNumbers(card);
-  if (!numbers.length) {
-    return <p className="mt-5 text-sm text-ink-soft">Not verified yet.</p>;
-  }
+  if (!numbers.length) return null;
   return (
     <dl className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-ledger-line bg-ledger-line sm:grid-cols-3">
       {numbers.map((item) => (

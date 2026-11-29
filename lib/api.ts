@@ -25,7 +25,6 @@ import { ApiError, apiErrorMessage } from "./api-error";
 import { buildContentRef } from "./subid";
 import type {
   CreditCard,
-  CreditCardConfig,
   CreditCardIssuerList,
   CreditCardList,
 } from "./credit-cards";
@@ -584,12 +583,6 @@ export const api = {
   // The tracking URL is never returned by these endpoints, so it is never
   // available to a browser, a cache, or a rendered page.
 
-  getCreditCardConfig: (opts: { revalidate?: number; cache?: RequestCache } = {}) =>
-    apiFetch<CreditCardConfig>("/credit-cards/config", {
-      revalidate: opts.cache === "no-store" ? undefined : (opts.revalidate ?? 300),
-      cache: opts.cache,
-    }),
-
   listCreditCards: (params: { skip?: number; limit?: number } = {}, revalidate = 300) =>
     apiFetch<CreditCardList>(`/credit-cards/cards${qs(params)}`, { revalidate }),
 
@@ -605,13 +598,6 @@ export const api = {
       `/credit-cards/issuers/${encodeURIComponent(slug)}/cards${qs(params)}`,
       { revalidate: 300 },
     ),
-
-  /** Server-only preview request; the shared secret is never sent to clients. */
-  getCreditCardPreview: (slug: string, previewToken: string) =>
-    apiFetch<CreditCard>(`/credit-cards/preview/${encodeURIComponent(slug)}`, {
-      headers: { "X-Preview-Token": previewToken },
-      cache: "no-store",
-    }),
 
 };
 

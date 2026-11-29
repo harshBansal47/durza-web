@@ -5,7 +5,6 @@ import {
   cardSrc,
   ctaAccessibleLabel,
   ctaLabel,
-  freshnessNotice,
   orderedFacts,
   type CreditCard,
 } from "@/lib/credit-cards";
@@ -21,7 +20,6 @@ function fakeCard(): CreditCard {
       slug: "test-bank",
       description: null,
       eligible_count: 1,
-      is_indexable: false,
     },
     link_status: "active",
     publication_status: "published",
@@ -44,14 +42,6 @@ function fakeCard(): CreditCard {
       },
     ],
     editorial: null,
-    publication: {
-      checks: {},
-      reasons: [],
-      freshness_days: 2,
-      stale: false,
-      passed: true,
-      is_indexable: true,
-    },
   };
 }
 
@@ -86,14 +76,4 @@ describe("credit-card display helpers", () => {
     expect(cardSrc("x".repeat(41))).toBe("site");
   });
 
-  it("shows a visible warning once the card stops being indexable", () => {
-    const card = fakeCard();
-    expect(freshnessNotice(card.publication)).toBeNull();
-    expect(
-      freshnessNotice({ ...card.publication, stale: true, is_indexable: false }),
-    ).toMatch(/180 days/);
-    expect(
-      freshnessNotice({ ...card.publication, passed: false, is_indexable: false }),
-    ).toMatch(/review only/);
-  });
 });

@@ -6,9 +6,7 @@ import CardDisclosure from "@/components/credit-cards/CardDisclosure";
 import { NeedChips } from "@/components/credit-cards/ChipLinks";
 import CreditCardTile from "@/components/credit-cards/CreditCardTile";
 import PageTitle from "@/components/ui/PageTitle";
-import { api } from "@/lib/api";
 import { listAllCreditCards } from "@/lib/credit-card-catalog";
-import { creditCardOrNotFound, requireCreditCardsFlag } from "@/lib/credit-card-pages";
 import { cardsForNeed, needsIndex, needFor } from "@/lib/credit-cards";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -17,39 +15,30 @@ export const revalidate = 300;
 type Props = { params: Promise<{ need: string }> };
 
 async function load(slug: string) {
-  const [config, list] = await Promise.all([
-    creditCardOrNotFound(() => api.getCreditCardConfig()),
-    listAllCreditCards(),
-  ]);
+  const list = await listAllCreditCards();
   const need = needFor(list.items, slug);
-  if (!need) return { config, list, need: null, cards: [] };
-  return { config, list, need, cards: cardsForNeed(list.items, slug) };
+  if (!need) return { list, need: null, cards: [] };
+  return { list, need, cards: cardsForNeed(list.items, slug) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  requireCreditCardsFlag();
   const { need: slug } = await params;
-  const { config, need, cards } = await load(slug);
+  const { need, cards } = await load(slug);
   if (!need || !cards.length) return { title: "Need not found", robots: { index: false, follow: false } };
   const title = `Credit cards for ${need.label} | Durza`;
-  const description = `Editorial selection criterion: ${need.criterion}. Fees and eligibility come from verified facts.`;
-  const indexable = cards.length >= (config.issuer_min_cards || 3);
+  const description = `Editorial selection criterion: ${need.criterion}.`;
   return {
     title,
     description,
     alternates: { canonical: `/credit-cards/need/${need.slug}` },
-    robots: indexable ? undefined : { index: false, follow: true },
     openGraph: { title, description, url: absoluteUrl(`/credit-cards/need/${need.slug}`), type: "website" },
   };
 }
 
 export default async function CreditCardNeedPage({ params }: Props) {
-  requireCreditCardsFlag();
   const { need: slug } = await params;
-  const { config, list, need, cards } = await load(slug);
+  const { list, need, cards } = await load(slug);
   if (!need || !cards.length) notFound();
-  const minCards = config.issuer_min_cards || 3;
-  const indexable = cards.length >= minCards;
   const otherNeeds = needsIndex(list.items).filter((item) => item.slug !== need.slug);
 
   return (
@@ -79,12 +68,6 @@ export default async function CreditCardNeedPage({ params }: Props) {
           <span className="text-xs text-ink-soft">{cards.length} verified cards</span>
         </div>
       </header>
-
-      {!indexable && (
-        <p className="mt-8 rounded-xl border border-ledger-line bg-paper-raised p-4 text-sm leading-6 text-ink-soft">
-          This page is hidden from search engines until at least {minCards} cards meet the editorial criterion.
-        </p>
-      )}
 
       {otherNeeds.length > 0 && (
         <section className="mt-10" aria-labelledby="other-needs-heading">

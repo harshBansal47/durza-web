@@ -1,6 +1,5 @@
 import { ApiError, api } from "./api";
 import { SALE_HUBS_ENABLED } from "./flags";
-import { CREDIT_CARDS_ENABLED } from "./credit-card-flags";
 import type { EditorialType } from "./types";
 
 /**
@@ -101,10 +100,8 @@ export async function sitemapIds(): Promise<SitemapId[]> {
       ids.push({ id: `${kind}-${chunk}`, kind, chunk });
     }
   }
-  if (CREDIT_CARDS_ENABLED) {
-    // The shard is included when the frontend flag is on; the shard itself
-    // returns an empty set when the backend flag is off or has no indexable data.
-    ids.push({ id: "credit-cards-0", kind: "credit-cards", chunk: 0 });
-  }
+  // The credit-card shard is always present; it returns an empty set when the
+  // catalogue has no cards.
+  ids.push({ id: "credit-cards-0", kind: "credit-cards", chunk: 0 });
   return ids;
 }

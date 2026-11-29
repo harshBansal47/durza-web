@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerApiUrl } from "@/lib/api";
-import { CREDIT_CARDS_ENABLED } from "@/lib/credit-card-flags";
 import { cardSrc } from "@/lib/credit-cards";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +46,6 @@ function visitorIp(request: NextRequest): string | null {
  * unknown, draft, disabled and invalid cards all return 404.
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
-  if (!CREDIT_CARDS_ENABLED) return notFound();
   const { slug } = await params;
   if (!/^[a-z0-9_-]{1,80}$/.test(slug)) return notFound();
 

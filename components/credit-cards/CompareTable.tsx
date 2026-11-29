@@ -74,7 +74,7 @@ export default function CompareTable({ cards }: { cards: CreditCard[] }) {
                           key={card.id}
                           className="min-w-0 border-b border-l border-ledger-line px-3 py-2 align-top text-xs leading-5 text-ink sm:px-4"
                         >
-                          <span className="block break-words">{fact?.value ?? "Not verified yet"}</span>
+                          <span className="block break-words">{fact?.value ?? ""}</span>
                         </td>
                       );
                     })}

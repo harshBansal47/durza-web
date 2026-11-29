@@ -14,7 +14,6 @@ function fakeCard(): CreditCard {
       slug: "test-bank",
       description: null,
       eligible_count: 1,
-      is_indexable: false,
     },
     link_status: "active",
     publication_status: "published",
@@ -71,14 +70,6 @@ function fakeCard(): CreditCard {
           sort_order: 1,
         },
       ],
-    },
-    publication: {
-      checks: {},
-      reasons: [],
-      freshness_days: 2,
-      stale: false,
-      passed: true,
-      is_indexable: true,
     },
   };
 }

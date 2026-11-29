@@ -42,7 +42,6 @@ function card(
       slug: issuer.toLowerCase().replaceAll(" ", "-"),
       description: null,
       eligible_count: 1,
-      is_indexable: true,
     },
     link_status: "active",
     publication_status: "published",
@@ -58,14 +57,6 @@ function card(
       review_date: null,
       faqs: [],
       ...(bestFor.length ? { best_for: bestFor } : {}),
-    },
-    publication: {
-      checks: {},
-      reasons: [],
-      freshness_days: 2,
-      stale: false,
-      passed: true,
-      is_indexable: true,
     },
   };
 }
@@ -183,7 +174,7 @@ describe("summarySentence", () => {
     expect(sentence).toBe("Annual fee ₹500.");
     expect(sentence).not.toContain("Joining fee");
     expect(sentence).not.toContain("Network");
-    expect(summarySentence(card("Test Bank Bare Card", "Test Bank"))).toBe("Not verified yet.");
+    expect(summarySentence(card("Test Bank Bare Card", "Test Bank"))).toBeNull();
   });
 });
 

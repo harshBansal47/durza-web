@@ -8,7 +8,7 @@ import CreditCardTile from "@/components/credit-cards/CreditCardTile";
 import PageTitle from "@/components/ui/PageTitle";
 import { api } from "@/lib/api";
 import { listAllCreditCards } from "@/lib/credit-card-catalog";
-import { creditCardOrNotFound, requireCreditCardsFlag } from "@/lib/credit-card-pages";
+import { creditCardOrNotFound } from "@/lib/credit-card-pages";
 import { sortCards } from "@/lib/credit-cards";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -22,21 +22,15 @@ async function loadIssuer(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  requireCreditCardsFlag();
   const { issuer: slug } = await params;
-  const [config, issuer] = await Promise.all([
-    creditCardOrNotFound(() => api.getCreditCardConfig()),
-    loadIssuer(slug),
-  ]);
+  const issuer = await loadIssuer(slug);
   if (!issuer) return { title: "Issuer not found", robots: { index: false, follow: false } };
-  const title = `${issuer.name} Credit Cards: Verified Details | Durza`;
-  const description = `Sourced fee, eligibility and network details for ${issuer.name} credit cards on Durza.`;
+  const title = `${issuer.name} Credit Cards: Details | Durza`;
+  const description = `Fee, eligibility and network details for ${issuer.name} credit cards on Durza.`;
   return {
     title,
     description,
     alternates: { canonical: `/credit-cards/issuer/${issuer.slug}` },
-    robots:
-      issuer.eligible_count >= config.issuer_min_cards ? undefined : { index: false, follow: true },
     openGraph: {
       title,
       description,
@@ -47,16 +41,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CreditCardIssuerPage({ params }: Props) {
-  requireCreditCardsFlag();
   const { issuer: slug } = await params;
-  const [config, issuer, allCards] = await Promise.all([
-    creditCardOrNotFound(() => api.getCreditCardConfig()),
+  const [issuer, allCards] = await Promise.all([
     loadIssuer(slug),
     listAllCreditCards(),
   ]);
   if (!issuer) notFound();
   const cards = sortCards(allCards.items.filter((card) => card.issuer.slug === issuer.slug));
-  const indexable = issuer.eligible_count >= config.issuer_min_cards && cards.length >= config.issuer_min_cards;
   const issuerCounts = new Map<string, number>();
   for (const card of allCards.items) {
     issuerCounts.set(card.issuer.slug, (issuerCounts.get(card.issuer.slug) ?? 0) + 1);
@@ -92,13 +83,6 @@ export default async function CreditCardIssuerPage({ params }: Props) {
         </div>
       </header>
 
-      {!indexable && (
-        <p className="mt-8 rounded-xl border border-ledger-line bg-paper-raised p-4 text-sm leading-6 text-ink-soft">
-          This issuer page is still being prepared and is hidden from search engines until at least{" "}
-          {config.issuer_min_cards} cards have complete, verified facts.
-        </p>
-      )}
-
       {otherIssuers.length > 0 && (
         <section className="mt-10" aria-labelledby="other-issuers-heading">
           <h2 id="other-issuers-heading" className="font-serif text-2xl font-medium text-ink">Other issuers</h2>
@@ -118,7 +102,7 @@ export default async function CreditCardIssuerPage({ params }: Props) {
           </div>
         ) : (
           <p className="mt-5 rounded-2xl border border-dashed border-ledger-line bg-paper-raised p-8 text-sm text-ink-soft">
-            No verified cards are available for this issuer yet.
+            No cards are available for this issuer yet.
           </p>
         )}
       </section>

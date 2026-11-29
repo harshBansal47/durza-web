@@ -60,9 +60,9 @@ Only `BreadcrumbList`, `WebPage`, and authored `FAQPage` are emitted. No `Review
 
 Unchanged. The only integration into an existing page is a small discovery block below `BankCardMatcher` on `/bank-offers`, gated by the feature flag and the presence of eligible cards. This avoids redesigning unrelated navigation while still giving the section an entry point.
 
-## 13. Feature flags
+## 13. Feature flags (superseded)
 
-`CREDIT_CARDS_ENABLED=1` is required on both backend and frontend; default off. `CREDIT_CARDS_PREVIEW=1` additionally permits the preview route in production. Both are server-only reads, never `NEXT_PUBLIC_*`.
+The section no longer uses feature flags. Credit-card catalogue cards render whenever they are present in the API response. `CREDIT_CARDS_PREVIEW` and the shared preview token were removed with the draft-preview route. `lib/credit-card-flags.ts` and `lib/credit-card-pages.ts` were deleted.
 
 ## 14. Out of scope
 
@@ -124,4 +124,4 @@ After the work was approved and merged locally into `main`, superseded docs were
 
 ## 28. Navbar entry for the credit-card hub
 
-A `Credit cards` link was added to the secondary navbar beside `Bank & card offers`, pointing to `/credit-cards`. The server layout passes the existing `CREDIT_CARDS_ENABLED` value to the client header, and the link is rendered only when that flag is on. Chosen because an ungated link would be a dead nav item while the section is default-off and its pages return 404. Alternative: expose a `NEXT_PUBLIC_*` flag or always show the link; rejected because it would either leak the server flag to the client or invite navigation to unavailable routes. No production flag default was changed.
+A `Credit cards` link was added to the secondary navbar beside `Bank & card offers`, pointing to `/credit-cards`. The link is always visible because the catalogue cards are always renderable; optional facts, editorial copy and source links appear only when present. Earlier feature-flag and publication-gate decisions were superseded by the user's instruction to remove unnecessary checks. No production configuration or flag default was changed.

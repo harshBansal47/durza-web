@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowRight, BadgePercent, CreditCard, Landmark, Layers, ShieldCheck, Wallet } from "lucide-react";
 import PageTitle from "@/components/ui/PageTitle";
 import { api, resilient } from "@/lib/api";
-import { CREDIT_CARDS_ENABLED } from "@/lib/credit-card-flags";
 import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd, itemListJsonLd } from "@/lib/seo";
 import { BANKS, buildBankGroups, type BankOfferGroup } from "@/lib/bank-offers";
 import type { CouponPublic } from "@/lib/types";
@@ -231,9 +230,7 @@ export default async function BankOffersPage() {
   const [coupons, storesPage, creditCards] = await Promise.all([
     fetchLiveCoupons(),
     resilient.listStores({ limit: 100 }),
-    CREDIT_CARDS_ENABLED
-      ? api.listCreditCards({ limit: 3 }).catch(() => ({ items: [], total: 0 }))
-      : Promise.resolve({ items: [], total: 0 }),
+    api.listCreditCards({ limit: 3 }).catch(() => ({ items: [], total: 0 }))
   ]);
   const groups = buildBankGroups(coupons, storesPage.items);
   const offerCount = groups.reduce((sum, group) => sum + group.coupons.length, 0);

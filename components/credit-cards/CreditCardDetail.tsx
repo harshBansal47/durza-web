@@ -13,7 +13,7 @@ import StickyApplyBar from "@/components/credit-cards/StickyApplyBar";
 import VerdictPanel from "@/components/credit-cards/VerdictPanel";
 import PageTitle from "@/components/ui/PageTitle";
 import { sourceSummary } from "@/lib/credit-card-sources";
-import { formattedDate, freshnessNotice, summarySentence, type CreditCard } from "@/lib/credit-cards";
+import { formattedDate, summarySentence, type CreditCard } from "@/lib/credit-cards";
 
 /**
  * One renderer for the public detail page and the protected preview so the
@@ -34,15 +34,15 @@ export default function CreditCardDetail({
   sameNeed?: CreditCard[];
 }) {
   const faqs = [...(card.editorial?.faqs ?? [])].sort((a, b) => a.sort_order - b.sort_order);
-  const notice = freshnessNotice(card.publication);
   const sources = sourceSummary(card);
   const benefits = card.facts.filter((fact) =>
     ["reward_rate", "lounge_access", "fuel_surcharge", "welcome_benefit"].includes(fact.fact_type),
   );
   const sourceLabel = sources.date
     ? `Verified ${sources.date}, ${sources.count} ${sources.count === 1 ? "source" : "sources"}`
-    : "Not verified yet";
-
+    : sources.count
+      ? `${sources.count} ${sources.count === 1 ? "source" : "sources"}`
+      : null;
   return (
     <div className="hx-portal lx mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
       <Breadcrumbs
@@ -60,11 +60,6 @@ export default function CreditCardDetail({
           Draft preview — not published
         </p>
       )}
-      {notice && (
-        <p className="mb-6 rounded-xl border border-rust/30 bg-rust-soft p-4 text-sm leading-6 text-rust">
-          {notice}
-        </p>
-      )}
 
       <header className="grid items-start gap-8 border-b border-ledger-line pb-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div className="min-w-0">
@@ -73,15 +68,17 @@ export default function CreditCardDetail({
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-inkblue">{card.issuer.name}</p>
           <PageTitle className="mt-2 text-3xl sm:text-4xl">{card.name}</PageTitle>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">{summarySentence(card)}</p>
+          {summarySentence(card) && <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">{summarySentence(card)}</p>}
           <NeedTags card={card} />
           <KeyNumbers card={card} />
           <div className="mt-6">
             <CreditCardCta card={card} />
             <DisclosureInline />
-            <Link href="#card-sources" className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-inkblue hover:underline">
-              {sourceLabel}
-            </Link>
+            {sourceLabel && (
+              <Link href="#card-sources" className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-inkblue hover:underline">
+                {sourceLabel}
+              </Link>
+            )}
           </div>
         </div>
       </header>

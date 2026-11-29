@@ -2,7 +2,7 @@
 
 ## Scope and guardrails
 
-Work is frontend-only on `feat/credit-cards-redesign`. The backend repo, database, production systems, feature flags in production and global navigation are out of scope. `CREDIT_CARDS_ENABLED` remains default-off.
+Work is frontend-only on `feat/credit-cards-redesign`. The backend repo, database, production systems and global navigation are out of scope. Cards always render from the catalogue; facts, editorial notes and source links are optional and are shown only when present.
 
 The redesign is editorial and useful rather than pressure-led. Every displayed fact must come from `card.facts` (each fact has `source_url` and `verified_at`) or `card.editorial`. Missing data is omitted or shown as `Not verified yet`; no fee, reward, lounge, interest or eligibility value is inferred. No tracking destination is rendered: outbound actions always use `/go/card/{slug}?src=...`.
 

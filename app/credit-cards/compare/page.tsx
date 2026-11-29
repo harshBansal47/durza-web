@@ -5,12 +5,11 @@ import CardDisclosure from "@/components/credit-cards/CardDisclosure";
 import CompareTable from "@/components/credit-cards/CompareTable";
 import PageTitle from "@/components/ui/PageTitle";
 import { listAllCreditCards } from "@/lib/credit-card-catalog";
-import { requireCreditCardsFlag } from "@/lib/credit-card-pages";
+
 
 const DESCRIPTION = "Compare sourced credit-card facts side by side, with no ranking or winner.";
 
 export async function generateMetadata(): Promise<Metadata> {
-  requireCreditCardsFlag();
   return {
     title: "Compare Credit Cards | Durza",
     description: DESCRIPTION,
@@ -27,7 +26,6 @@ function requestedSlugs(value: string | string[] | undefined): string[] {
 }
 
 export default async function CompareCreditCardsPage({ searchParams }: Props) {
-  requireCreditCardsFlag();
   const slugs = requestedSlugs((await searchParams).cards);
   const list = await listAllCreditCards();
   const bySlug = new Map(list.items.map((card) => [card.slug, card]));

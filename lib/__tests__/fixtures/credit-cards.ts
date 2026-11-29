@@ -5,7 +5,7 @@ function fact(factType: string, value: string): CreditCardFact {
   return { fact_type: factType, value, source_url: "https://issuer.example/sample-document", source_type: "issuer-official", verified_at: "2026-11-29T00:00:00Z" };
 }
 
-const issuer = { id: "00000000-0000-4000-8000-000000000002", name: "Sample Bank", slug: "sample-bank", description: null, eligible_count: 12, is_indexable: true };
+const issuer = { id: "00000000-0000-4000-8000-000000000002", name: "Sample Bank", slug: "sample-bank", description: null, eligible_count: 12 };
 
 export function fixtureCard(overrides: Partial<CreditCard> = {}): CreditCard {
   return {
@@ -29,7 +29,6 @@ export function fixtureCard(overrides: Partial<CreditCard> = {}): CreditCard {
       verdict: "Sample verdict grounded in the sourced facts above.",
       best_for: [{ slug: "sample-need", label: "Sample need", criterion: "Sample criterion stated in words by an editor" }],
     },
-    publication: { checks: {}, reasons: [], freshness_days: 1, stale: false, passed: true, is_indexable: true },
     ...overrides,
   };
 }

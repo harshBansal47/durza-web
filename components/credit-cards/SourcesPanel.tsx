@@ -9,12 +9,14 @@ export default function SourcesPanel({ card }: { card: CreditCard }) {
   const editorial = card.editorial;
   const reviewer = [editorial?.reviewer_name, editorial?.reviewer_role].filter(Boolean).join(", ");
   const summaryText = [
-    `${summary.count} ${summary.count === 1 ? "source" : "sources"}`,
+    summary.count ? `${summary.count} ${summary.count === 1 ? "source" : "sources"}` : null,
     summary.date ? `verified ${summary.date}` : null,
     reviewer ? `reviewed by ${reviewer}` : null,
   ]
     .filter(Boolean)
     .join(", ");
+
+  if (!summaryText && !entries.length && !editorial?.review_date) return null;
 
   return (
     <section className="border-t border-ledger-line pt-8" aria-labelledby="sources-heading">
@@ -23,7 +25,7 @@ export default function SourcesPanel({ card }: { card: CreditCard }) {
       </h2>
       <details id="card-sources" className="mt-4 rounded-2xl border border-ledger-line bg-paper-raised">
         <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-2 px-4 py-3 text-sm font-semibold text-ink">
-          <span>{summaryText || "Sources not available yet"}</span>
+          {summaryText && <span>{summaryText}</span>}
         </summary>
         <div className="border-t border-ledger-line px-4 py-3">
           {entries.length ? (

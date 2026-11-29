@@ -110,15 +110,4 @@ describe("GET /go/card/[slug]", () => {
     expect((route as Record<string, unknown>).HEAD).toBeUndefined();
   });
 
-  it("is a 404 when the flag is off", async () => {
-    vi.unstubAllEnvs();
-    vi.resetModules();
-    const disabled = await import("../[slug]/route");
-    const response = await disabled.GET(
-      request("/go/card/test-bank-example-card"),
-      ctx("test-bank-example-card"),
-    );
-    expect(response.status).toBe(404);
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
 });

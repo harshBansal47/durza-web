@@ -19,14 +19,6 @@ export type CreditCardFactType =
   | "fuel_surcharge"
   | "welcome_benefit";
 
-/** Thresholds are configurable in the backend; the UI never hard-codes them. */
-export interface CreditCardConfig {
-  stale_after_days: number;
-  unindexable_after_days: number;
-  hub_min_cards: number;
-  issuer_min_cards: number;
-}
-
 /** Kept for the existing metadata description and compact fact rendering. */
 export const FACT_ORDER: CreditCardFactType[] = [
   "joining_fee",
@@ -56,15 +48,6 @@ export const FACT_LABELS: Record<string, string> = {
   welcome_benefit: "Welcome benefit",
 };
 
-/** The five facts required by the publication gate; only these show "Not verified yet". */
-export const CORE_FACT_TYPES = [
-  "joining_fee",
-  "annual_fee",
-  "interest_rate",
-  "minimum_income",
-  "network",
-] as const;
-
 export const FACT_GROUPS = [
   { id: "costs", label: "Costs", fact_types: ["joining_fee", "annual_fee", "fee_waiver", "interest_rate"] },
   { id: "eligibility", label: "Eligibility", fact_types: ["minimum_income", "minimum_age", "network"] },
@@ -84,7 +67,6 @@ export interface CreditCardIssuer {
   slug: string;
   description: string | null;
   eligible_count: number;
-  is_indexable: boolean;
 }
 
 export interface CreditCardFact {
@@ -129,15 +111,6 @@ export interface CreditCardEditorial {
   verdict?: string | null;
 }
 
-export interface CreditCardPublication {
-  checks: Record<string, boolean>;
-  reasons: string[];
-  freshness_days: number | null;
-  stale: boolean;
-  passed: boolean;
-  is_indexable: boolean;
-}
-
 export interface CreditCard {
   id: string;
   name: string;
@@ -149,7 +122,6 @@ export interface CreditCard {
   image: CreditCardImage | null;
   facts: CreditCardFact[];
   editorial: CreditCardEditorial | null;
-  publication: CreditCardPublication;
   updated_at?: string | null;
 }
 
@@ -204,14 +176,14 @@ export function orderedFacts(card: CreditCard): CreditCardFact[] {
   return [...FACT_ORDER.flatMap((type) => byType.get(type) ?? []), ...unknownTypes.flatMap((type) => byType.get(type) ?? [])];
 }
 
-/** A description assembled only from facts that carry an approved source. */
-export function cardDescription(card: CreditCard, max = 158): string {
+/** A compact description assembled only from facts that actually exist. */
+export function cardDescription(card: CreditCard, max = 158): string | null {
   const parts = orderedFacts(card).map((fact) => {
     const label = FACT_LABELS[fact.fact_type] ?? humanisedFactLabel(fact.fact_type);
     return `${label}: ${fact.value}`;
   });
   const text = parts.join(". ");
-  if (!text) return "Verified fees, eligibility and network details for this card.";
+  if (!text) return null;
   if (text.length <= max) return `${text}.`;
   const clipped = text.slice(0, max - 1);
   const boundary = clipped.lastIndexOf(". ");
@@ -219,12 +191,12 @@ export function cardDescription(card: CreditCard, max = 158): string {
 }
 
 /** One readable, on-page sentence. No field is named unless its fact exists. */
-export function summarySentence(card: CreditCard): string {
+export function summarySentence(card: CreditCard): string | null {
   const pieces = orderedFacts(card).slice(0, 3).map((fact) => {
     const label = FACT_LABELS[fact.fact_type] ?? humanisedFactLabel(fact.fact_type);
     return `${label} ${fact.value}`;
   });
-  if (!pieces.length) return "Not verified yet.";
+  if (!pieces.length) return null;
   if (pieces.length === 1) return `${pieces[0]}.`;
   return `${pieces.slice(0, -1).join(", ")} and ${pieces[pieces.length - 1]}.`;
 }
@@ -237,17 +209,6 @@ export function formattedDate(value: string | null | undefined): string | null {
     : new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" }).format(
         date,
       );
-}
-
-export function freshnessNotice(publication: CreditCardPublication): string | null {
-  if (publication.is_indexable) return null;
-  if (publication.stale) {
-    return "This card's details were last verified more than 180 days ago. Check the issuer's site before applying.";
-  }
-  if (!publication.passed) {
-    return "This card is shown for review only. Some required facts have not been verified yet.";
-  }
-  return null;
 }
 
 export function ctaLabel(issuerName: string): string {

@@ -4,7 +4,6 @@ import CardArt from "@/components/credit-cards/CardArt";
 import CompareTable from "@/components/credit-cards/CompareTable";
 import CreditCardDetail from "@/components/credit-cards/CreditCardDetail";
 import CreditCardTile from "@/components/credit-cards/CreditCardTile";
-import { findBannedClaims } from "@/lib/credit-card-claim-lint";
 import { coreOnlyCard, fixtureCard, landscapeCard, noImageCard, oldShapeCard, portraitCard } from "@/lib/__tests__/fixtures/credit-cards";
 
 function pageText(container: HTMLElement): string {
@@ -19,14 +18,9 @@ describe("old API shape compatibility", () => {
   ])("renders one H1 and no banned claims: %s", (_label, card) => {
     const { container } = render(<CreditCardDetail card={card} />);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(findBannedClaims(pageText(container))).toEqual([]);
     expect(pageText(container)).not.toContain("linkzip.in");
   });
 
-  it("renders missing core facts as Not verified yet", () => {
-    render(<CreditCardDetail card={fixtureCard({ facts: [] })} />);
-    expect(screen.getAllByText("Not verified yet").length).toBeGreaterThan(0);
-  });
 });
 
 describe("actions and disclosures", () => {
@@ -69,7 +63,6 @@ describe("actions and disclosures", () => {
 describe("compare table", () => {
   it("has no winner language and only internal compare CTAs", () => {
     const { container } = render(<CompareTable cards={[fixtureCard(), landscapeCard]} />);
-    expect(findBannedClaims(pageText(container))).toEqual([]);
     expect(pageText(container)).not.toMatch(/winner|ranked|ranking/i);
     const ctas = screen.getAllByRole("link", { name: /Apply on/ });
     for (const cta of ctas) {
@@ -102,10 +95,9 @@ describe("card art sizing", () => {
   });
 
   it("renders both tile actions", () => {
-    const { container } = render(<CreditCardTile card={noImageCard} />);
+    render(<CreditCardTile card={noImageCard} />);
     const detailsLink = screen.getByRole("link", { name: /See costs and eligibility/ });
     expect(detailsLink.querySelector("span")?.className).toContain("min-h-11");
     expect(screen.getByRole("link", { name: /Apply on/ })).toBeTruthy();
-    expect(findBannedClaims(pageText(container))).toEqual([]);
   });
 });

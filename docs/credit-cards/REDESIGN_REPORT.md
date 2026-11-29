@@ -2,7 +2,7 @@
 
 ## Scope
 
-Frontend-only redesign of the existing credit-card route family on `feat/credit-cards-redesign`. No backend repository, database, production configuration, deployment, push, feature-flag default change or tracking-destination change was made. `CREDIT_CARDS_ENABLED` remains default-off.
+Frontend-only redesign of the existing credit-card route family on `feat/credit-cards-redesign`. No backend repository, database, production configuration, deployment, push or tracking-destination change was made. Feature flags were removed from the frontend; cards always render and optional details appear only when present.
 
 All displayed facts still come from API `card.facts` with `source_url` and `verified_at`, or from editor-authored `card.editorial`. Missing data renders as nothing or `Not verified yet`. No fee, reward, lounge, interest or eligibility value is inferred.
 
