@@ -5,9 +5,9 @@ import ShowcaseTemplate from "./ShowcaseTemplate";
 import type { StoreLive } from "./util";
 
 /**
- * Renders a custom store page from its JSON document.
+ * Renders a custom store page from its validated editorial StorePage.
  * `basic` is NOT handled here: the basic template is the existing ledger page (`StorePageClient`)
- * which the route renders when a store has no JSON document.
+ * which the route renders when a store has no editorial store page.
  */
 export default function StoreTemplate({ page, live }: { page: StorePage; live: StoreLive }) {
   switch (page.template) {

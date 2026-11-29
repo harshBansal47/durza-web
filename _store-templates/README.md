@@ -1,7 +1,9 @@
 # Durza store templates
 
-Four store templates plus a JSON document for each of your 72 custom store pages, so the custom
-folders can eventually be deleted and everything is managed through the system.
+> **Historical / superseded:** this README describes the original Phase 1 JSON-document package. The JSON files and their filesystem loader/registry have been permanently removed; store pages are now DB-only (`editorial_contents`) and tests use in-memory TS fixtures. See `PHASE2_STATUS.md` and `STORE_PAGE_EDITORIAL_CONTRACT.md` for the current state.
+
+Four store templates were originally paired with a JSON document for each custom store page, so the custom
+folders could eventually be deleted and everything managed through the system.
 
 Built against `main` as of 29 Nov 2026. Verified by applying this package to a **pristine checkout
 of `main`**: type-check clean, 80 tests pass (your full suite also passes: 95 files, 675 tests).

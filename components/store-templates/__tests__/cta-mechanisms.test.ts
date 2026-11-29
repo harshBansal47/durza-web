@@ -1,47 +1,15 @@
-import fs from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getAffiliateLink } from "@/lib/affiliate";
 import { GO_REL } from "@/lib/go";
 import type { StoreOfferCard } from "@/lib/store-offers";
-import { storePageSchema, type Cta, type StorePage } from "@/lib/store-pages/schema";
+import type { Cta } from "@/lib/store-pages/schema";
+import {
+  amazonPage,
+  guidePage as page,
+  igpPage,
+  miltonPage,
+} from "@/lib/store-pages/__tests__/fixtures";
 import { ctaHref, outbound, resolveAmazonHref } from "../util";
-
-const page: StorePage = storePageSchema.parse(
-  JSON.parse(
-    fs.readFileSync(
-      path.join(process.cwd(), "data", "store-pages", "asus.json"),
-      "utf8",
-    ),
-  ),
-);
-
-const igpPage: StorePage = storePageSchema.parse(
-  JSON.parse(
-    fs.readFileSync(
-      path.join(process.cwd(), "data", "store-pages", "igp.json"),
-      "utf8",
-    ),
-  ),
-);
-
-const amazonPage: StorePage = storePageSchema.parse(
-  JSON.parse(
-    fs.readFileSync(
-      path.join(process.cwd(), "data", "store-pages", "amazon-in.json"),
-      "utf8",
-    ),
-  ),
-);
-
-const miltonPage: StorePage = storePageSchema.parse(
-  JSON.parse(
-    fs.readFileSync(
-      path.join(process.cwd(), "data", "store-pages", "milton.json"),
-      "utf8",
-    ),
-  ),
-);
 
 function collect(node: unknown, key: string, found: string[]): void {
   if (Array.isArray(node)) {
@@ -163,17 +131,17 @@ describe("store template CTA mechanisms", () => {
     expect(ctaHref(page, cta({ via: "direct", href }))).toBe(href);
   });
 
-  it("keeps every editorial Amazon token equivalent after render-time resolution", () => {
+  it("resolves every editorial Amazon token at render time", () => {
     const hrefs: string[] = [];
     collect(amazonPage, "href", hrefs);
     const tokens = hrefs.filter((href) => href.startsWith("https://link.amazon/"));
-    expect(new Set(tokens).size).toBe(36); // the 35 curated tokens + the ShineXPro ASIN
+    expect(new Set(tokens).size).toBe(3);
     for (const token of tokens) {
       const asin = token.split("/").pop();
       const resolved = resolveAmazonHref(token);
       expect(resolved).toBe(`https://www.amazon.in/dp/${asin}?tag=durza02-21&ascsubtag=store_page`);
     }
-    // No resolved affiliate URL is stored in the document itself.
+    // No resolved affiliate URL is stored in the fixture itself.
     expect(hrefs.some((href) => /^https?:\/\/(?:www\.)?amazon\.in\/.+[?&](?:tag|linkId|ascsubtag|linkCode)=/i.test(href))).toBe(false);
   });
 

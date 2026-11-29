@@ -1,14 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { storePageToEditorialInput } from "@/lib/store-pages/adapter";
-import { storePageSchema } from "@/lib/store-pages/schema";
 import { contentBlockSchema, contentPageSchema, storeTemplateBlockSchema } from "@/lib/content/schema";
+import { guidePage } from "@/lib/store-pages/__tests__/fixtures";
 
-const page = storePageSchema.parse(
-  JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-pages", "asus.json"), "utf8")),
-);
-const block = storePageToEditorialInput(page)!.content_blocks[0];
+const block = storePageToEditorialInput(guidePage)!.content_blocks[0];
 
 describe("storeTemplate content block", () => {
   it("accepts the exact block emitted by the adapter", () => {

@@ -1,6 +1,6 @@
 # Phase 0 / Phase 1 status
 
-> **Superseded:** this is the historical Phase 1 record. The current architecture and pilot state are in `PHASE2_STATUS.md`. In particular, the editorial integration now uses `editorial_contents` (`store_page` rows), the needsReview docs are resolved, and the route patch is applied behind the pilot flag in this worktree only.
+> **Historical / superseded:** this is the Phase 1 record, kept only for history. Current architecture and pilot state are in `PHASE2_STATUS.md`. The editorial integration now uses `editorial_contents` (`store_page` rows), the needsReview docs are resolved, the route patch is applied behind the pilot flag in this worktree only, and all JSON content files plus the filesystem loader/registry described below have since been permanently removed. No JSON files exist in the repository.
 
 **Branch/worktree:** `store-templates-phase1` at `/tmp/opencode/store-templates-phase1`  
 **Main working tree:** untouched; current uncommitted catalogue fixes were carried onto this branch in commit `8a4fb3f`.  

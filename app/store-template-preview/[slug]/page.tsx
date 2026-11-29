@@ -8,8 +8,7 @@ import { loadEditorialStorePage } from "@/lib/store-pages/editorial";
  * template at /store-template-preview/{slug}, including unpublished drafts.
  * Never indexed. Disabled in production unless STORE_TEMPLATE_PREVIEW=1.
  *
- * The editorial row is the only source here — JSON files are import/export
- * data and are never read at runtime, even as a fallback.
+ * The editorial row is the only source here; there is no filesystem fallback.
  */
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";

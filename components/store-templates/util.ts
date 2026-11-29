@@ -4,7 +4,7 @@ import type { StoreOfferCard } from "@/lib/store-offers";
 import type { TrustStatsProps } from "@/components/store/TrustStats";
 import type { Cta, StorePage } from "@/lib/store-pages/schema";
 
-/** Live, API-sourced data every template receives next to the static JSON document. */
+/** Live, API-sourced data every template receives next to the editorial StorePage. */
 export interface StoreLive {
   offers: StoreOfferCard[];
   stats: TrustStatsProps;

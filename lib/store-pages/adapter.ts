@@ -4,8 +4,8 @@ import { storePageSchema, storePageStatuses, type StorePage } from "./schema";
 
 /**
  * Bridge between the editorial_contents row and the validated StorePage the
- * templates consume. JSON files in data/store-pages are import/export data
- * only; this adapter is the runtime contract.
+ * templates consume. The editorial database is the only content source; this
+ * adapter is the runtime contract.
  *
  * A malformed row is a data bug: it throws in development and during a content
  * seed, but in production it is logged and skipped so one bad editorial row
@@ -130,7 +130,7 @@ export function editorialRecordToStorePage(record: EditorialContent): StorePage 
 }
 
 /**
- * Convert an import/export JSON document into the editorial row payload.
+ * Convert a validated StorePage into an editorial row payload.
  * Operational data (offers, stats, verification, destinations) is never part
  * of this payload — only the typed storeTemplate block and editorial columns.
  */
@@ -183,7 +183,7 @@ export function storePageToEditorialInput(page: StorePage): EditorialStorePageIn
     structured_data: {
       storePageImport: {
         checksum: checksum(source),
-        source: `data/store-pages/${source.slug}.json`,
+        source: "editorial-api",
         originalSlug: source.slug,
         originalStatus: source.status,
         originalNeedsReview: source.needsReview,

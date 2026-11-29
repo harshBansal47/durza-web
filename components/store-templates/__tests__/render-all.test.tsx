@@ -4,7 +4,14 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import ToastProvider from "@/components/ui/Toast";
 import StoreTemplate from "@/components/store-templates/StoreTemplate";
-import { storePageSchema } from "@/lib/store-pages/schema";
+import type { StorePage } from "@/lib/store-pages/schema";
+import {
+  firstcryPage,
+  guidePage,
+  luxuryPage,
+  miltonPage,
+  showcasePage,
+} from "@/lib/store-pages/__tests__/fixtures";
 import type { StoreLive } from "@/components/store-templates/util";
 
 vi.mock("next/image", () => ({
@@ -21,8 +28,13 @@ vi.mock("next/image", () => ({
 vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
 vi.mock("@/components/Analytics", () => ({ RecordView: () => null }));
 
-const DIR = path.join(process.cwd(), "data", "store-pages");
-const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
+const renderCases: ReadonlyArray<[string, StorePage]> = [
+  ["guide", guidePage],
+  ["luxury", luxuryPage],
+  ["showcase", showcasePage],
+  ["milton-alias", miltonPage],
+  ["firstcry-tools", firstcryPage],
+];
 
 const live = (forced?: string): StoreLive => ({
   offers: [
@@ -36,16 +48,18 @@ const live = (forced?: string): StoreLive => ({
   forcedStoreHref: forced ?? null,
 });
 
-describe("store templates render every migrated document", () => {
-  it("has documents to test", () => expect(files.length).toBeGreaterThan(0));
+describe("store templates render each editorial fixture", () => {
+  it("has a fixture for every template", () => {
+    expect(new Set(renderCases.map(([label]) => label))).toEqual(
+      new Set(["guide", "luxury", "showcase", "milton-alias", "firstcry-tools"]),
+    );
+  });
 
-  for (const f of files) {
-    const slug = f.replace(/\.json$/, "");
-    it(`${slug}`, () => {
-      const page = storePageSchema.parse(JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")));
+  for (const [label, page] of renderCases) {
+    it(`${label}`, () => {
       const { container } = render(<ToastProvider><StoreTemplate page={page} live={live()} /></ToastProvider>);
 
-      // exactly one h1, containing the page title's brand
+      // exactly one h1, containing the page's brand
       expect(container.querySelectorAll("h1")).toHaveLength(1);
       // every outbound store link goes through /go (tracked), never a raw merchant URL
       const raw = [...container.querySelectorAll("a[href^='http']")].map((a) => a.getAttribute("href"));
@@ -56,15 +70,17 @@ describe("store templates render every migrated document", () => {
 
       if (process.env.PREVIEW_DIR) {
         fs.mkdirSync(process.env.PREVIEW_DIR, { recursive: true });
-        fs.writeFileSync(path.join(process.env.PREVIEW_DIR, `${slug}.html`), container.innerHTML);
+        fs.writeFileSync(path.join(process.env.PREVIEW_DIR, `${label}.html`), container.innerHTML);
       }
     });
   }
 
-  it("forced Admitad href replaces every /go link on a store page", () => {
-    const page = storePageSchema.parse(JSON.parse(fs.readFileSync(path.join(DIR, "asus.json"), "utf8")));
+  it("forced Admitad href replaces every /go link but not Admitad /out deep links", () => {
     const forced = "https://ad.admitad.example/click/abc";
-    const { container } = render(<ToastProvider><StoreTemplate page={page} live={live(forced)} /></ToastProvider>);
+    // No live-offer ledger here: those cards own their own /go links and are
+    // not part of the store-page forced-link override.
+    const withForcedStore = { ...live(forced), offers: [] };
+    const { container } = render(<ToastProvider><StoreTemplate page={guidePage} live={withForcedStore} /></ToastProvider>);
     expect(container.querySelectorAll("a[href^='/go/']")).toHaveLength(0);
     expect(container.querySelectorAll(`a[href='${forced}']`).length).toBeGreaterThan(3);
     // Admitad /out deep links (deals, Adobe bundle) are NOT overridden, same as the original page

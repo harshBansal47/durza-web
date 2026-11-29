@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -26,7 +24,7 @@ import { customStoreMetadata, storeIndexability } from "@/lib/custom-store-metad
 import { shardEntries } from "@/lib/sitemap-entries";
 import { SITE_URL } from "@/lib/site";
 import { storePageMetadata } from "@/lib/store-pages/metadata";
-import { storePageSchema } from "@/lib/store-pages/schema";
+import { miltonPage } from "./fixtures";
 
 const empty = { items: [], total: 0, skip: 0, limit: 0 };
 const store = (slug: string, id: string, offerCount: number) => ({
@@ -126,9 +124,7 @@ describe("store metadata / sitemap parity", () => {
   });
 
   it("uses the canonical DB apiSlug for a store-page alias and keeps its canonical URL", async () => {
-    const milton = storePageSchema.parse(
-      JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-pages", "milton.json"), "utf8")),
-    );
+    const milton = miltonPage;
     expect(milton.slug).toBe("milton");
     expect(milton.brand.apiSlug).toBe("milton-in");
     const base = { title: milton.seo.title, alternates: { canonical: milton.seo.canonical } };

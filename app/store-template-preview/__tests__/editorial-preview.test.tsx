@@ -1,7 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { storePageSchema, type StorePage } from "@/lib/store-pages/schema";
+import { guidePage as page } from "@/lib/store-pages/__tests__/fixtures";
+import type { StorePage } from "@/lib/store-pages/schema";
 
 const mocks = vi.hoisted(() => ({
   loadEditorialStorePage: vi.fn(),
@@ -21,9 +20,6 @@ vi.mock("next/navigation", () => ({ notFound: mocks.notFound }));
 import { render, screen } from "@testing-library/react";
 import Preview, { dynamic, metadata } from "../[slug]/page";
 
-const page: StorePage = storePageSchema.parse(
-  JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-pages", "asus.json"), "utf8")),
-);
 const params = Promise.resolve({ slug: "asus" });
 
 beforeEach(() => {
@@ -53,7 +49,7 @@ describe("store template preview", () => {
     expect(screen.getByTestId("preview-store")).toHaveTextContent("asus");
   });
 
-  it("404s when no editorial row exists — JSON files are never a runtime fallback", async () => {
+  it("404s when no editorial row exists — there is no filesystem fallback", async () => {
     mocks.loadEditorialStorePage.mockResolvedValue(null);
 
     await expect(Preview({ params })).rejects.toThrow("NEXT_NOT_FOUND");

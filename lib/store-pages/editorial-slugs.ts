@@ -1,20 +1,19 @@
 import { cache } from "react";
 import { listEditorialForSitemap } from "@/lib/sitemap-groups";
 import { EDITORIAL_STORE_PAGES_ENABLED } from "./flags";
-import { STORE_PAGE_SLUGS } from "./registry";
 
 /**
  * Published store-page slugs from the editorial API, for sitemap/backlink
- * decisions. With the pilot flag off this never calls the API and returns the
- * legacy filesystem registry. With the flag on the API is authoritative: an
- * empty or failed response fails closed rather than reviving JSON-only URLs.
+ * decisions. With the pilot flag off this never calls the API and returns an
+ * empty set. With the flag on the API is authoritative: an empty or failed
+ * response fails closed too, since there is no filesystem fallback left.
  */
 const EDITORIAL_STORE_SLUG = /^store-([a-z0-9][a-z0-9-]*)$/;
 
 export const publishedStorePageSlugs = cache(async function publishedStorePageSlugs(): Promise<
   ReadonlySet<string>
 > {
-  if (!EDITORIAL_STORE_PAGES_ENABLED) return STORE_PAGE_SLUGS;
+  if (!EDITORIAL_STORE_PAGES_ENABLED) return new Set();
 
   try {
     const slugs = new Set<string>();
@@ -32,8 +31,8 @@ export const publishedStorePageSlugs = cache(async function publishedStorePageSl
       }
       if ((page.items ?? []).length < 100) break;
     }
-    // JSON documents are import/export data, not a runtime fallback. An empty
-    // API answer means no published store pages; fail closed.
+    // The editorial API is the only runtime source. An empty answer means no
+    // published store pages; fail closed.
     return slugs;
   } catch {
     return new Set();

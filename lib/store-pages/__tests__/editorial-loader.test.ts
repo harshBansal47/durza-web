@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -10,12 +8,9 @@ vi.mock("@/lib/api", () => ({ api: mocks }));
 
 import { loadEditorialStorePage } from "../editorial";
 import { storePageToEditorialInput } from "../adapter";
-import { storePageSchema, type StorePage } from "../schema";
 import type { EditorialContent } from "@/lib/types";
+import { guidePage as page } from "./fixtures";
 
-const page: StorePage = storePageSchema.parse(
-  JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-pages", "asus.json"), "utf8")),
-);
 const input = storePageToEditorialInput(page)!;
 
 function row(status: EditorialContent["status"] = "published"): EditorialContent {

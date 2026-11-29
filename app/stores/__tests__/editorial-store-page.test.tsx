@@ -1,7 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { storePageSchema, type StorePage as StorePageDoc } from "@/lib/store-pages/schema";
+import { guidePage as page, miltonPage as aliasPage } from "@/lib/store-pages/__tests__/fixtures";
 
 const mocks = vi.hoisted(() => ({
   useEditorialStorePage: vi.fn(),
@@ -43,14 +41,7 @@ vi.mock("@/lib/api", () => ({
 import { render, screen } from "@testing-library/react";
 import StorePage, { generateMetadata } from "../[slug]/page";
 
-const page: StorePageDoc = storePageSchema.parse(
-  JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-pages", "asus.json"), "utf8")),
-);
-
 /** Public slug `milton` differs from the canonical backend store slug `milton-in`. */
-const aliasPage: StorePageDoc = storePageSchema.parse(
-  JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-pages", "milton.json"), "utf8")),
-);
 
 const params = (slug: string) => Promise.resolve({ slug });
 const search = Promise.resolve({});

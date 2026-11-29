@@ -1,16 +1,16 @@
 # Store-template pilot comparison — phase 1 (current state)
 
 **Date:** 2026-11-29
-**Scope:** Read-only comparison of the current production pages in `app/stores/{slug}/` against the current template-backed pilot served from editorial content in `/tmp/opencode/store-templates-phase1`. No production route, page, tool folder, JSON or editorial row was changed.
+**Scope:** Read-only comparison of the current production pages in `app/stores/{slug}/` against the current template-backed pilot served from editorial content in `/tmp/opencode/store-templates-phase1`. No production route, page, tool folder or editorial row was changed. Store content is DB-only; no JSON files exist in this repository.
 
 **Current baseline (supersedes the earlier draft):**
 
-- All **72 docs are `status: "published"` and `needsReview: false`**; the thin pages were rewritten with store-specific content (most visibly Myntra). `needsReview: true` is no longer a pilot caveat.
-- Runtime source of truth is **`editorial_contents`**: one `store_page` row per store (`slug: store-{slug}`) with **exactly one typed `storeTemplate` content block**. JSON in `data/store-pages/*.json` is **import/export only**; `editorialRecordToStorePage()` reconstructs and validates the page. The preview route is editorial-only.
+- All **pilot editorial rows are `status: "published"` and `needsReview: false`**; the thin pages were rewritten with store-specific content (most visibly Myntra). `needsReview: true` is no longer a pilot caveat.
+- Runtime source of truth is **`editorial_contents`**: one `store_page` row per store (`slug: store-{slug}`) with **exactly one typed `storeTemplate` content block**. No JSON document files exist; `editorialRecordToStorePage()` reconstructs and validates the page. The preview route is editorial-only.
 - Pilot gate: `EDITORIAL_STORE_PAGES_ENABLED=true` **and** `EDITORIAL_STORE_PAGE_SLUGS=firstcry,amazon-in,asus,salty,myntra,milton`. With either off, `/stores/{slug}` keeps the legacy custom/ledger path (`useEditorialStorePage()`).
 - `app/stores/[slug]/page.tsx` gates the editorial loader on both paths; preview (`/store-template-preview/[slug]`) is `force-dynamic`, `noindex,nofollow`, prod-gated by `STORE_TEMPLATE_PREVIEW=1`.
 - Store existence/active checks and live data use **`brand.apiSlug`** (`milton-in`, `salty`; canonicals stay `/stores/milton`, `/stores/salty`). `storeIndexability()` is shared by metadata and sitemap: noindex pages are excluded from the sitemap, and the noindex lookup uses the canonical API slug for aliases. `firstcry`/`havells` stay indexable via `SUBSTANTIVE_TOOL_SLUGS`.
-- Amazon resolved Associates URLs are gone from JSON/editorial content; `link.amazon/{ASIN}` tokens are resolved at render time by `resolveAmazonHref()` → `getAmazonProductLink()`, preserving `tag=durza02-21` and a placement `ascsubtag` (`cta.sub`, default `store_page`).
+- Amazon resolved Associates URLs are gone from editorial content; `link.amazon/{ASIN}` tokens are resolved at render time by `resolveAmazonHref()` → `getAmazonProductLink()`, preserving `tag=durza02-21` and a placement `ascsubtag` (`cta.sub`, default `store_page`).
 - Verification: frontend Vitest suite, typecheck, lint and build pass; backend suite passes.
 
 **Verdicts**
@@ -40,7 +40,7 @@
 
 ### Runtime and route
 
-`loadEditorialStorePage()` reads `store-{slug}` fresh (React-cached across metadata + page), rejects `needs_review: true` and non-published rows unless preview explicitly asks. `publishedStorePageSlugs()` is the sitemap's source of truth and **fails closed** when the pilot flag is on but the API is empty/unavailable — JSON files are not a runtime fallback. Production custom folders remain intact; tool subroutes are untouched.
+`loadEditorialStorePage()` reads `store-{slug}` fresh (React-cached across metadata + page), rejects `needs_review: true` and non-published rows unless preview explicitly asks. `publishedStorePageSlugs()` is the sitemap's source of truth and **fails closed** when the API is empty/unavailable (and returns an empty set with the flag off) — there is no filesystem fallback. Production custom folders remain intact; tool subroutes are untouched.
 
 ### Document inventory
 
@@ -84,17 +84,17 @@ Editorial copy/CTA labels belong in the document; destination URLs, live offers,
 
 - **No pilot document defines `mobileCta`.** Every template renders the generic sticky bar (`Shop {brand}`, `src=mobile-sticky`); production has no sticky bar on FirstCry/Salty, a `topOffer` bar on Amazon/Milton, `asus-india-mobile` on ASUS and a coded `api.goUrl` bar on Myntra.
 - `LiveOffersSection` uses `offer.targetUrl || storeGoHref(goSlug, "offer-card")`; it is **not** forced-aware and does not wrap offers in the store's vCommission resolver.
-- Amazon: 35 unique `link.amazon/{ASIN}` tokens (70 strings) and 36 `via: "direct"` CTAs now resolve at render time; zero resolved Associates URLs remain in JSON. `cta.sub` supplies `ascsubtag`, with `store_page` as default for plain `LinkList` chips.
+- Amazon: 35 unique `link.amazon/{ASIN}` tokens (70 strings) and 36 `via: "direct"` CTAs now resolve at render time; zero resolved Associates URLs remain in editorial content. `cta.sub` supplies `ascsubtag`, with `store_page` as default for plain `LinkList` chips.
 
 ### Navigation / interaction
 
-Block IDs emitted by renderers are only `#deals` (`dealCards`), `#edit` (luxury) and the matcher section ID. JSON contains dead anchors: `#categories` (FirstCry), `#collections` (Salty), `#featured` (Milton) and seven Amazon section anchors. Tool cards, advisor selection, product tabs, comparison “Live price” columns and spec tables are not represented by the shared `Lineup`/`Comparison` blocks.
+Block IDs emitted by renderers are only `#deals` (`dealCards`), `#edit` (luxury) and the matcher section ID. Editorial content contains dead anchors: `#categories` (FirstCry), `#collections` (Salty), `#featured` (Milton) and seven Amazon section anchors. Tool cards, advisor selection, product tabs, comparison “Live price” columns and spec tables are not represented by the shared `Lineup`/`Comparison` blocks.
 
 ---
 
 ## 1. FirstCry — `guide` — **Needs fix**
 
-**Content parity.** The rewritten document has 15 blocks and 5 FAQs (production has 3). Category copy, tips, related-guide copy, closing CTA and all three tool links are present: `club-calculator`, `diaper-cost-tracker` **and `baby-gear-finder`**. Keep the third tool; it was deliberately restored and its folder must not be touched. Production's gradient `for Every Stage` and the hero “Smart shopping tip” overlay are plain prose in JSON; the five tabbed category panels (image/detail/points/tracked CTA) are flattened into static `lineup` cards with no `id="categories"`; tool cards become text links; the production related-link set (`StoreGuideLink`, official store link) is replaced by generic `RelatedGuides`.
+**Content parity.** The rewritten document has 15 blocks and 5 FAQs (production has 3). Category copy, tips, related-guide copy, closing CTA and all three tool links are present: `club-calculator`, `diaper-cost-tracker` **and `baby-gear-finder`**. Keep the third tool; it was deliberately restored and its folder must not be touched. Production's gradient `for Every Stage` and the hero “Smart shopping tip” overlay are plain editorial prose; the five tabbed category panels (image/detail/points/tracked CTA) are flattened into static `lineup` cards with no `id="categories"`; tool cards become text links; the production related-link set (`StoreGuideLink`, official store link) is replaced by generic `RelatedGuides`.
 
 **Visual / mobile.** Production is a light pink/rose hero with a 4:3 nursery photo and frosted tip; `GuideTemplate` is a dark hero with three highlight cards and **no hero image** (`hero.image` empty, `highlights` non-empty). Category images render as 16:10 static cards. No mobile sticky CTA exists in production; the template adds a generic dark bar.
 
@@ -224,7 +224,7 @@ With the flags off, confirm `/stores/{pilot}` still renders the existing custom 
 - `content_type: "store_page"`, `slug: "store-{slug}"`, `status: "published"`, `needs_review: false`.
 - `title = hero.title`, `summary = seo.description`, `seo_title`, `meta_description`, `canonical_url = /stores/{slug}`; FAQs with `sort_order`.
 - `content_blocks`: exactly one `storeTemplate` block (`schemaVersion: 1`) generated from `storePageToEditorialInput()`; hero title, SEO and FAQs live only in editorial columns.
-- Verify each row round-trips through `editorialRecordToStorePage()` and that no resolved affiliate URL, campaign ID or live offer data was seeded. Keep JSON as the export/checksum reference.
+- Verify each row round-trips through `editorialRecordToStorePage()` and that no resolved affiliate URL, campaign ID or live offer data was seeded. Keep the API payload/checksum as the reference; no JSON files are used.
 - Confirm `brand.apiSlug` values (`firstcry`, `amazon-in`, `asus`, `salty`, `myntra`, `milton-in`) resolve to active store rows and `isHomepageIndiaRelevant` is true; confirm `goSlug` for Salty remains the tracked `salty-co-in-ecommerce-cps-india`.
 - **Do not delete** `app/stores/firstcry/{club-calculator,baby-gear-finder,diaper-cost-tracker}`, `app/stores/havells/bldc-calculator`, or their parent tool folders.
 

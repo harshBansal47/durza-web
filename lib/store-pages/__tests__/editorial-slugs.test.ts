@@ -21,13 +21,12 @@ afterEach(() => {
 });
 
 describe("API-backed published store-page slugs", () => {
-  it("uses the filesystem registry without an API call when the flag is off", async () => {
+  it("returns no published slugs without an API call when the flag is off", async () => {
     vi.stubEnv("EDITORIAL_STORE_PAGES_ENABLED", "");
     const { publishedStorePageSlugs, hasPublishedStorePageDoc } = await load();
     const slugs = await publishedStorePageSlugs();
-    expect(slugs.has("asus")).toBe(true);
-    expect(slugs.size).toBe(72);
-    expect(await hasPublishedStorePageDoc("asus")).toBe(true);
+    expect(slugs.size).toBe(0);
+    expect(await hasPublishedStorePageDoc("asus")).toBe(false);
     expect(mocks.listEditorialForSitemap).not.toHaveBeenCalled();
   });
 
@@ -60,7 +59,7 @@ describe("API-backed published store-page slugs", () => {
     expect(await hasPublishedStorePageDoc("asus")).toBe(false);
   });
 
-  it("fails closed on an empty API response instead of reviving JSON-only slugs", async () => {
+  it("fails closed on an empty API response instead of reviving stale slugs", async () => {
     vi.stubEnv("EDITORIAL_STORE_PAGES_ENABLED", "true");
     mocks.listEditorialForSitemap.mockResolvedValue({ items: [], total: 0 });
     const { publishedStorePageSlugs } = await load();

@@ -1,5 +1,7 @@
 # Phase 1 Review — Store Templates
 
+> **Historical / superseded:** this review describes the original Phase 1 JSON-era audit. The JSON documents and filesystem loader it references have been permanently removed; the runtime is DB-only (`editorial_contents`) with in-memory TS test fixtures. See `PHASE2_STATUS.md` and `STORE_PAGE_EDITORIAL_CONTRACT.md` for the current state.
+
 **Scope:** read-only review in `/tmp/opencode/store-templates-phase1`. No production routes/pages modified, no route patch applied, no commit.
 
 ## Resolution status (after Phase 1 fixes)

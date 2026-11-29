@@ -1,3 +1,6 @@
+# HISTORICAL / SUPERSEDED: unapplied Phase 1 patch kept for reference only.
+# It references the removed `loadStorePage` filesystem loader; the current
+# route is editorial/DB-backed with no JSON files or filesystem fallback.
 diff --git a/app/stores/[slug]/page.tsx b/app/stores/[slug]/page.tsx
 index 5f15932..dd9833c 100644
 --- a/app/stores/[slug]/page.tsx

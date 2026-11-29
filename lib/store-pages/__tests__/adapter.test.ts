@@ -1,17 +1,11 @@
-import fs from "node:fs";
-import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   editorialRecordToStorePage,
   storePageToEditorialInput,
   type EditorialStorePageInput,
 } from "../adapter";
-import { storePageSchema, type StorePage } from "../schema";
 import type { EditorialContent } from "@/lib/types";
-
-const page: StorePage = storePageSchema.parse(
-  JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-pages", "asus.json"), "utf8")),
-);
+import { fixturePages, guidePage as page } from "./fixtures";
 
 function recordFor(input: EditorialStorePageInput): EditorialContent {
   return {
@@ -52,6 +46,14 @@ describe("editorial <-> store page adapter", () => {
     const input = storePageToEditorialInput(page)!;
     const restored = editorialRecordToStorePage(recordFor(input));
     expect(restored).toEqual(page);
+  });
+
+  it("round-trips every fixture template through an editorial row", () => {
+    for (const fixture of fixturePages) {
+      const input = storePageToEditorialInput(fixture)!;
+      expect(input.slug).toBe(`store-${fixture.slug}`);
+      expect(editorialRecordToStorePage(recordFor(input))).toEqual(fixture);
+    }
   });
 
   it("strips the store- prefix and injects editorial title, SEO, FAQs, status and review flag", () => {
@@ -97,7 +99,7 @@ describe("editorial <-> store page adapter", () => {
     const input = storePageToEditorialInput(page)!;
     expect(Object.keys(input.structured_data)).toEqual(["storePageImport"]);
     expect(input.structured_data.storePageImport).toMatchObject({
-      source: "data/store-pages/asus.json",
+      source: "editorial-api",
       originalSlug: "asus",
       originalStatus: "published",
       originalNeedsReview: false,

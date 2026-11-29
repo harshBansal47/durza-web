@@ -1,5 +1,7 @@
 # Store Template DB Migration Plan
 
+> **Historical / superseded research document:** this plan was written before the editorial migration. The dedicated `store_pages` table was deliberately **not** built; the implemented design uses `editorial_contents` (`store_page` rows). All JSON documents and the `loadStorePage`/registry filesystem path described below have been permanently removed, and no JSON files exist in the repository. See `PHASE2_STATUS.md` and `STORE_PAGE_EDITORIAL_CONTRACT.md` for the current state.
+
 ## Scope
 
 This plan covers migrating the 72 custom store-page JSON documents in `data/store-pages/*.json` into PostgreSQL-backed editorial infrastructure, while keeping live offers, campaign metadata, affiliate redirects, and store stats in the existing domain/API models. It is a research/design document only; no production routes, store pages, or route patch should be applied as part of this phase.

@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 /**
- * Store pages — one JSON document per store, rendered by one of four templates.
+ * Store pages — editorial records in the database, rendered by one of four templates.
+ * There are no JSON document files: this Zod schema is the shared contract for
+ * the validated StorePage reconstructed from `editorial_contents` rows.
  *
  * What lives here: the *editorial* layer of a store page (hero copy, guide blocks, FAQs,
  * curated links, design hints). What does NOT live here: live offers, coupons, counts and
