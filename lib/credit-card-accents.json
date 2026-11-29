@@ -1,0 +1,627 @@
+{
+  "airtel-axis-bank-credit-card": {
+    "hex": "#c89d9e",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "au-altura-credit-card": {
+    "hex": "#cd98a9",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "au-altura-plus-credit-card": {
+    "hex": "#98aecd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "au-ananta-credit-card": {
+    "hex": "#c6c29f",
+    "tone": "dark",
+    "orientation": "portrait"
+  },
+  "au-bank-lit-credit-card": {
+    "hex": "#e4d9d2",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "au-business-cashback-rupay-credit-card": {
+    "hex": "#98b7cd",
+    "tone": "dark",
+    "orientation": "portrait"
+  },
+  "au-laksya-credit-card": {
+    "hex": "#a5a8c0",
+    "tone": "dark",
+    "orientation": "portrait"
+  },
+  "au-nomo-credit-card": {
+    "hex": "#bb98cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "au-prathama-credit-card": {
+    "hex": "#ca9ba4",
+    "tone": "dark",
+    "orientation": "portrait"
+  },
+  "au-spont-credit-card": {
+    "hex": "#cdaa98",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "au-tejas-credit-card": {
+    "hex": "#cdaa98",
+    "tone": "light",
+    "orientation": "portrait"
+  },
+  "au-vetta-credit-card": {
+    "hex": "#cd9899",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "au-zaggle-credit-card": {
+    "hex": "#cd989a",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "au-zenith-credit-card": {
+    "hex": "#98cda6",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "au-zenithplus-credit-card": {
+    "hex": "#98cda6",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-ace-credit-card": {
+    "hex": "#cd98b6",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-cashback-credit-card": {
+    "hex": "#cd98aa",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-horizon-credit-card": {
+    "hex": "#cd98b2",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-magnus-credit-card": {
+    "hex": "#cd98af",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-neo-credit-card": {
+    "hex": "#cd98a9",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-rewards-credit-card": {
+    "hex": "#cd98aa",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-select-credit-card": {
+    "hex": "#cd98a5",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-bank-shoppers-stop-credit-card": {
+    "hex": "#cd98a7",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-my-zone-credit-card": {
+    "hex": "#cd98ae",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "axis-privilege-amex-credit-card": {
+    "hex": "#cd98b0",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bob-cashback-credit-card": {
+    "hex": "#cdae98",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bob-etihad-guest-credit-card": {
+    "hex": "#cdb598",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "bob-etihad-guest-premium-credit-card": {
+    "hex": "#6b7280",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bobcard-easy-credit-card": {
+    "hex": "#98b5cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bobcard-eterna-credit-card": {
+    "hex": "#98c0cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bobcard-premier-credit-card": {
+    "hex": "#cd9a98",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bobcard-select-credit-card": {
+    "hex": "#cbc09a",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bobcard-tiara-credit-card": {
+    "hex": "#cd98c2",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bookmyshow-rbl-bank-play-credit-card": {
+    "hex": "#cda598",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bpcl-sbi-credit-card": {
+    "hex": "#c5bfa0",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "bpcl-sbi-octane-credit-card": {
+    "hex": "#ccb799",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "cheq-au-credit-card": {
+    "hex": "#9bcaae",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "cub-salaryse-level-up-credit-card": {
+    "hex": "#989acd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "dcb-novio-credit-card": {
+    "hex": "#c99cbc",
+    "tone": "dark",
+    "orientation": "portrait"
+  },
+  "eazydiner-indusind-bank-credit-card": {
+    "hex": "#ccad99",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "eazydiner-indusind-platinum-credit-card": {
+    "hex": "#cda498",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "equitas-bank-powermiles-credit-card": {
+    "hex": "#c7bb9e",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "equitas-bank-selfe-credit-card": {
+    "hex": "#cdac98",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "equitas-bank-tiga-credit-card": {
+    "hex": "#98c1cd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "flipkart-axis-bank-credit-card": {
+    "hex": "#bda8ba",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "flipkart-sbi-credit-card": {
+    "hex": "#a0bcc5",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-diners-club-black-metal-edition-credit-card": {
+    "hex": "#b5abba",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-diners-club-privilege-credit-card": {
+    "hex": "#c3a2b7",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-freedom-credit-card": {
+    "hex": "#98b6cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-millennia-credit-card": {
+    "hex": "#98b2cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-moneyback-plus-credit-card": {
+    "hex": "#98bdcd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-pixel-go-credit-card": {
+    "hex": "#98c0cd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-pixel-play-credit-card": {
+    "hex": "#cdc998",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-regalia-gold-credit-card": {
+    "hex": "#cdb598",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-rupay-irctc-credit-card": {
+    "hex": "#98b7cd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "hdfc-bank-upi-rupay-credit-card": {
+    "hex": "#b098cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bizblack-credit-card": {
+    "hex": "#b8baab",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bizfirst-credit-card": {
+    "hex": "#98bbcd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "hdfc-bizgrow-credit-card": {
+    "hex": "#98b9cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-bizpower-credit-card": {
+    "hex": "#9d9dc8",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hdfc-giga-business-credit-card": {
+    "hex": "#98c7cd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "hsbc-travelone-credit-card": {
+    "hex": "#baabb3",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "hsbc-visa-platinum-credit-card": {
+    "hex": "#cf9ea3",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "idfc-bank-first-swyp-credit-card": {
+    "hex": "#cdb998",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "idfc-first-bank-ashva-metal-credit-card": {
+    "hex": "#ca9b9f",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-bank-mayura-credit-card": {
+    "hex": "#aaa1c4",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-classic-credit-card": {
+    "hex": "#a9b5bc",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "idfc-first-earn-credit-card": {
+    "hex": "#cd9c98",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-hello-cashback-credit-card": {
+    "hex": "#a498cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-millennia-credit-card": {
+    "hex": "#a2b1c3",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-select-credit-card": {
+    "hex": "#cd98a3",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-wealth-credit-card": {
+    "hex": "#98b2cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-wow-black-credit-card": {
+    "hex": "#6b7280",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-first-wow-credit-card": {
+    "hex": "#cd989b",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "idfc-hpcl-first-power-plus-credit-card": {
+    "hex": "#abbab9",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indianoil-axis-bank-rupay-credit-card": {
+    "hex": "#c69fb2",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indianoil-hdfc-bank-credit-card": {
+    "hex": "#cdb698",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "indianoil-rbl-bank-credit-card": {
+    "hex": "#cd98b9",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indianoil-rbl-bank-xtra-credit-card": {
+    "hex": "#cd98b9",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indigo-axis-etcc-credit-card": {
+    "hex": "#cd98c2",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indigo-axis-premium-credit-card": {
+    "hex": "#cd98ac",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indigo-axis-rupay-credit-card": {
+    "hex": "#cd98c2",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indusind-bank-avios-visa-infinite-credit-card": {
+    "hex": "#c7b19e",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indusind-bank-pinnacle-world-credit-card": {
+    "hex": "#dcc1b8",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "indusind-bank-platinum-aura-edge-credit-card": {
+    "hex": "#ab9dc8",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indusind-bank-platinum-rupay-credit-card": {
+    "hex": "#98b7cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indusind-bank-tiger-credit-card": {
+    "hex": "#6b7280",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indusind-legend-credit-card": {
+    "hex": "#baafab",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "indusind-nexxt-credit-card": {
+    "hex": "#98b9cd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "iob-zet-credit-card": {
+    "hex": "#ba98cd",
+    "tone": "dark",
+    "orientation": "portrait"
+  },
+  "irctc-rbl-bank-credit-card": {
+    "hex": "#6b7280",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "irctc-sbi-rupay-credit-card": {
+    "hex": "#cdc098",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "jupiter-edge-plus-rupay-credit-card": {
+    "hex": "#cd989c",
+    "tone": "light",
+    "orientation": "portrait"
+  },
+  "kiwi-upi-credit-card": {
+    "hex": "#b9cd98",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "kotak-air-credit-card": {
+    "hex": "#cb9c9a",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "kotak-airplus-credit-card": {
+    "hex": "#cb9c9a",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "kotak-league-platinum-credit-card": {
+    "hex": "#abbaad",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "lic-axis-bank-platinum-credit-card": {
+    "hex": "#c4bca1",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "lic-axis-bank-signature-credit-card": {
+    "hex": "#cd98c0",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "marriott-bonvoy-hdfc-bank-credit-card": {
+    "hex": "#cbbd9a",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "pnb-zaggle-credit-card": {
+    "hex": "#cd989a",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "rbl-bank-cookies-credit-card": {
+    "hex": "#cdb298",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "rbl-bank-shoprite-credit-card": {
+    "hex": "#98aacd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "rbl-world-safari-credit-card": {
+    "hex": "#bfb1a6",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "roarbank-rupay-credit-card": {
+    "hex": "#6b7280",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "sbi-cashback-credit-card": {
+    "hex": "#b19acb",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "sbi-elite-credit-card": {
+    "hex": "#bab2ab",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "sbi-miles-credit-card": {
+    "hex": "#bbaab3",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "sbi-miles-elite-credit-card": {
+    "hex": "#cdb898",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "sbi-miles-prime-credit-card": {
+    "hex": "#98cacd",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "sbi-prime-credit-card": {
+    "hex": "#a8babd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "sbi-simplyclick-credit-card": {
+    "hex": "#98cdb3",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "sbi-simplysave-credit-card": {
+    "hex": "#98b0cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "sbm-zet-credit-card": {
+    "hex": "#bc98cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "scapia-credit-card": {
+    "hex": "#cda498",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "shoppers-stop-black-hdfc-bank-credit-card": {
+    "hex": "#baabaf",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "shoppers-stop-hdfc-bank-credit-card": {
+    "hex": "#98afcd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "swiggy-hdfc-bank-credit-card": {
+    "hex": "#cda398",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "tata-neu-hdfc-etcc-credit-card": {
+    "hex": "#98adcd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "tata-neu-infinity-hdfc-bank-credit-card": {
+    "hex": "#b398cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "tata-neu-infinity-sbi-credit-card": {
+    "hex": "#af98cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "tata-neu-plus-hdfc-bank-credit-card": {
+    "hex": "#98adcd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "tata-neu-plus-sbi-credit-card": {
+    "hex": "#98b2cd",
+    "tone": "dark",
+    "orientation": "landscape"
+  },
+  "uni-goldx-credit-card": {
+    "hex": "#d1dde0",
+    "tone": "light",
+    "orientation": "landscape"
+  },
+  "yes-bank-pop-club-credit-card": {
+    "hex": "#a1a5c4",
+    "tone": "dark",
+    "orientation": "portrait"
+  }
+}

@@ -17,6 +17,7 @@
     "run:ios": "npx cap run ios",
     "check:collections": "sh scripts/check-collections.sh",
     "logos:sync": "node scripts/sync-store-logos.mjs",
+    "cards:accents": "node scripts/credit-cards/build-accents.mjs",
     "logos:sync:missing": "node scripts/sync-store-logos.mjs --if-missing",
     "content:check-links": "node scripts/check-links-collections.mjs"
   },

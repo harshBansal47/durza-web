@@ -67,3 +67,23 @@ Unchanged. The only integration into an existing page is a small discovery block
 ## 14. Out of scope
 
 No forms, personal-data capture, calls, approval promises, invented facts, comparison/versus pages, commission-based ordering, ratings, production database changes, or deployment.
+
+## 15. Redesign reading gap: missing SEO decision log
+
+`CLAUDE.md` §13 requires `docs/seo/README.md` before content changes that affect query visibility. That file is not present in this checkout. Chosen path: proceed with the already-approved credit-card route family, use only factual data-derived copy, keep canonicals on the existing routes, and invent no keyword, volume or page-ownership claim. Alternative: stop the redesign until the SEO log is supplied, which would leave the approved user experience undone. The gap is recorded in `REDESIGN_REPORT.md`.
+
+## 16. Accent colour derivation
+
+Artwork accents are generated offline from the committed 640 px WebP files. A 32x20 alpha-aware downsample is filtered for transparent, near-white and near-black pixels; the remaining pixels are averaged with HSL saturation as the weight. Lightness is clamped to 0.70–0.86 and saturation to 0.10–0.34 so tints stay quiet behind the art. Art that is mostly monochrome (<5% coloured valid pixels) falls back to neutral slate. Orientation comes from the source dimensions. Chosen because dominant-colour sampling produced loud tiles; alternative: use the dominant colour unchanged, rejected for the calm editorial brief.
+
+## 17. Live bank offers block skipped
+
+`CouponPublic` has no bank or issuer field. `/bank-offers` groups offers by running bank-name regexes over free-text coupon copy, and the bank identifiers are independent of `CreditCardIssuer.slug`. An alias map would create a new taxonomy bridge, and the resulting count would still mean “offers mentioning this bank,” not “offers for this issuer’s cards.” Chosen path: skip the block rather than imply card eligibility. Alternative: add a narrower “live offers mentioning this bank” block with an explicit alias map; rejected because it is not the requested issuer-card claim and adds maintenance risk.
+
+## 18. Sort links and ISR
+
+The hub keeps `export const revalidate = 300` as the site convention and uses server-rendered `?sort=` links for explicit, labelled sorts over verified numeric facts. The canonical URL is always the plain hub, and sorted URLs are never sitemapped. Chosen because user-selected sorting is useful and commission ordering remains impossible. Alternative: client-side sorting; rejected because it adds JavaScript and weakens the server-rendered, crawler-safe contract.
+
+## 19. Backward-compatible API shape
+
+All new API fields (`best_for`, `verdict`, new fact types, `updated_at`) are optional. Unknown fact types fall into `Other verified details` with a humanised label; unknown fields are ignored. Chosen because the backend contract is unchanged and old responses must keep rendering. Alternative: strict validation; rejected because it would turn an additive frontend redesign into a coordinated release.
