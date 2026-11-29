@@ -163,8 +163,15 @@ describe("needs", () => {
 
   it("builds the need index only from authored best_for data", () => {
     expect(needsIndex([untagged])).toEqual([]);
-    expect(needsIndex([tagged, untagged])).toEqual([{ slug: need.slug, label: need.label, count: 1 }]);
-    expect(needFor([tagged], need.slug)).toEqual({ slug: need.slug, label: need.label, count: 1 });
+    expect(needsIndex([tagged, untagged])).toEqual([
+      { slug: need.slug, label: need.label, criterion: need.criterion, count: 1 },
+    ]);
+    expect(needFor([tagged], need.slug)).toEqual({
+      slug: need.slug,
+      label: need.label,
+      criterion: need.criterion,
+      count: 1,
+    });
     expect(cardsForNeed([tagged, untagged], need.slug).map((item) => item.name)).toEqual([tagged.name]);
   });
 });

@@ -387,6 +387,7 @@ export function sortCards(cards: CreditCard[], mode: CardSortMode = "az"): Credi
 export interface NeedEntry {
   slug: string;
   label: string;
+  criterion: string;
   count: number;
 }
 
@@ -414,7 +415,7 @@ export function needsIndex(cards: CreditCard[]): NeedEntry[] {
       seen.add(need.slug);
       const existing = index.get(need.slug);
       if (existing) existing.count += 1;
-      else index.set(need.slug, { slug: need.slug, label: need.label, count: 1 });
+      else index.set(need.slug, { slug: need.slug, label: need.label, criterion: need.criterion, count: 1 });
     }
   }
   return [...index.values()].sort(

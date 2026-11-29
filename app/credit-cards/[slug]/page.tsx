@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import CreditCardDetail from "@/components/credit-cards/CreditCardDetail";
 import { api } from "@/lib/api";
-import { cardDescription } from "@/lib/credit-cards";
+import { listAllCreditCards } from "@/lib/credit-card-catalog";
+import { cardDescription, bestForTags, sortCards } from "@/lib/credit-cards";
 import { creditCardOrNotFound, requireCreditCardsFlag } from "@/lib/credit-card-pages";
 import { absoluteUrl, faqPageJsonLd } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,6 +53,18 @@ export default async function CreditCardPage({ params }: Props) {
   requireCreditCardsFlag();
   const { slug } = await params;
   const card = await loadCard(slug);
+  const all = await listAllCreditCards().catch(() => ({ items: [], total: 0 }));
+  const others = all.items.filter((item) => item.id !== card.id);
+  const needSlugs = new Set(bestForTags(card).map((need) => need.slug));
+  const sameIssuer = sortCards(others.filter((item) => item.issuer.slug === card.issuer.slug));
+  const sameNeed = sortCards(
+    others.filter(
+      (item) =>
+        needSlugs.size > 0 &&
+        bestForTags(item).some((need) => needSlugs.has(need.slug)) &&
+        !sameIssuer.some((related) => related.id === item.id),
+    ),
+  );
   const path = `/credit-cards/${card.slug}`;
   const description = cardDescription(card);
   const webPage = {
@@ -70,7 +83,7 @@ export default async function CreditCardPage({ params }: Props) {
     <>
       <JsonLd data={webPage} />
       {faqs.length > 0 && <JsonLd data={faqPageJsonLd(faqs)} />}
-      <CreditCardDetail card={card} />
+      <CreditCardDetail card={card} sameIssuer={sameIssuer} sameNeed={sameNeed} />
     </>
   );
 }
