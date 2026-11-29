@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 
 const mocks = vi.hoisted(() => ({ getStoreDestination: vi.fn() }));
 vi.mock("@/lib/api", () => ({ lookup: mocks, api: {}, resilient: {} }));
+vi.mock("@/lib/store-pages/editorial", () => ({ loadEditorialStorePage: async () => null }));
 
 import StorePage from "../[slug]/page";
 

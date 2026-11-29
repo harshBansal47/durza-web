@@ -16,7 +16,6 @@ import { cleanStoreDescription } from "@/lib/seo";
 import type { CouponPublic, EditorialContent, EditorialType } from "@/lib/types";
 import { editorialPath } from "@/lib/editorial-path";
 import { TOPICS } from "@/lib/topics";
-import { CUSTOM_STORE_SLUGS } from "@/lib/custom-store-pages";
 import { storeIndexability } from "@/lib/custom-store-metadata";
 import { publishedStorePageSlugs } from "@/lib/store-pages/editorial-slugs";
 
@@ -267,32 +266,30 @@ async function shardEntriesUnfiltered(
       skip,
       SITEMAP_CHUNK_SIZE,
     );
-    // Use the SAME verdict as each store page's generateMetadata: a custom or
-    // template-backed page with no live offers is `noindex,follow` and must not
-    // be submitted here. The generic template keeps its thin-page predicate.
-    // Published store-page slugs come from the editorial API when the pilot is
-    // enabled (fail-closed); with it off, the legacy registry is used as before.
+    // Use the SAME verdict as each store page's generateMetadata: an editorial
+    // store page with no live offers is `noindex,follow` and must not be
+    // submitted here. The generic template keeps its thin-page predicate.
+    // Published slugs come from the editorial API and fail closed.
     const editorialSlugs = await publishedStorePageSlugs();
     const entries = await Promise.all(
       stores.map(async (store) => {
         if (REDIRECTED_STORE_ALIAS_SLUGS.has(store.slug)) return null;
         if (!isHomepageIndiaRelevant(store.slug)) return null;
-        const handWritten = store.slug !== "hok-makeup" && CUSTOM_STORE_SLUGS.has(store.slug);
         const templated = editorialSlugs.has(store.slug);
-        if (!handWritten && !templated) {
+        if (!templated) {
           const description = cleanStoreDescription(store.description);
           if (!isIndexableStore(store.offer_count, description)) return null;
         }
-        if ((handWritten || templated) && !(await storeIndexability(store.slug, { storeId: store.id }))) {
+        if (templated && !(await storeIndexability(store.slug, { storeId: store.id }))) {
           return null;
         }
         return {
           url: `${SITE_URL}/stores/${store.slug}`,
           // No honest per-page "last changed" signal exists for stores — so no lastmod.
           changeFrequency: "weekly" as const,
-          // Curated brand pages — hand-written or template-backed — carry unique
-          // tools and FAQs; give them the same weight as editorial pages.
-          priority: handWritten || templated ? 0.8 : 0.6,
+          // Curated brand pages carry unique tools and FAQs; give them the
+          // same weight as editorial pages.
+          priority: templated ? 0.8 : 0.6,
         };
       }),
     );

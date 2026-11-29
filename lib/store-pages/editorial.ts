@@ -6,10 +6,10 @@ import type { StorePage } from "./schema";
 /**
  * Runtime read for a store page stored as an editorial_contents row.
  *
- * The flag/allowlist check lives in ./flags and is deliberately NOT here: a
- * caller can fetch a draft explicitly (preview route) without enabling the
- * public pilot. Reads are fresh by default; react cache dedupes the call
- * between generateMetadata and the page component in one request.
+ * The public route calls this for every store slug; a missing/unpublished row
+ * simply falls back to the live-ledger page. A caller can also fetch a draft
+ * explicitly (preview route). Reads are fresh by default; react cache dedupes
+ * the call between generateMetadata and the page component in one request.
  */
 
 export interface LoadEditorialStorePageOptions {

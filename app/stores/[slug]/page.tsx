@@ -19,10 +19,8 @@ import { EditorialCard } from "@/components/editorial/EditorialComponents";
 import JsonLd from "@/components/JsonLd";
 import StoreGuideLink from "@/components/stores/StoreGuideLink";
 import StoreBannerAds from "@/components/store/StoreBannerAds";
-import { hasCustomStorePage } from "@/lib/custom-store-pages";
 import StoreTemplatePage from "@/components/store-templates/StoreTemplatePage";
 import { loadEditorialStorePage } from "@/lib/store-pages/editorial";
-import { useEditorialStorePage } from "@/lib/store-pages/flags";
 import { storePageMetadata } from "@/lib/store-pages/metadata";
 
 // Pagination reads request-time searchParams, so the page itself cannot be ISR-cached.
@@ -106,24 +104,16 @@ function withOffTargetNoindex(metadata: Metadata): Metadata {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  // Pilot only: an editorial-backed store page owns both its content and its
-  // metadata. Everything else keeps the existing guard and live-ledger logic.
-  // Not a React hook — a plain env/allowlist predicate named for its intent.
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  if (useEditorialStorePage(slug)) {
-    const editorialPage = await loadEditorialStorePage(slug);
-    if (editorialPage) {
-      const { unavailable, offTarget } = await editorialStoreVerdict(
-        editorialPage.brand.apiSlug,
-      );
-      if (unavailable) return unavailableMetadata(slug);
-      const metadata = await storePageMetadata(editorialPage);
-      return offTarget ? withOffTargetNoindex(metadata) : metadata;
-    }
-  }
-  // Never serve the generic template for a brand that has a designed custom store page.
-  if (hasCustomStorePage(slug)) {
-    notFound();
+  // A published editorial row owns both content and metadata for its store.
+  // Stores without an editorial row keep the live-ledger path below.
+  const editorialPage = await loadEditorialStorePage(slug);
+  if (editorialPage) {
+    const { unavailable, offTarget } = await editorialStoreVerdict(
+      editorialPage.brand.apiSlug,
+    );
+    if (unavailable) return unavailableMetadata(slug);
+    const metadata = await storePageMetadata(editorialPage);
+    return offTarget ? withOffTargetNoindex(metadata) : metadata;
   }
   // Use the same lookup the page uses: a real 404 from the API throws ApiError(404)
   // which orNotFound converts to null. Any other failure also throws and surfaces as
@@ -190,19 +180,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StorePage({ params, searchParams }: Props) {
   const { slug } = await params;
-  // Not a React hook — a plain env/allowlist predicate named for its intent.
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  if (useEditorialStorePage(slug)) {
-    const editorialPage = await loadEditorialStorePage(slug);
-    if (editorialPage) {
-      const { unavailable } = await editorialStoreVerdict(editorialPage.brand.apiSlug);
-      if (unavailable) return <StoreUnavailable slug={slug} />;
-      return <StoreTemplatePage page={editorialPage} />;
-    }
-  }
-  // Never serve the generic template for a brand that has a designed custom store page.
-  if (hasCustomStorePage(slug)) {
-    notFound();
+  const editorialPage = await loadEditorialStorePage(slug);
+  if (editorialPage) {
+    const { unavailable } = await editorialStoreVerdict(editorialPage.brand.apiSlug);
+    if (unavailable) return <StoreUnavailable slug={slug} />;
+    return <StoreTemplatePage page={editorialPage} />;
   }
   const sp = await searchParams;
   const pageParam = Array.isArray(sp.page) ? sp.page[0] : sp.page;

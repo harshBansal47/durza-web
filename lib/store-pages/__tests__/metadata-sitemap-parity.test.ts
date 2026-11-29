@@ -20,6 +20,11 @@ vi.mock("@/lib/api", () => ({
   api: mocks,
 }));
 
+const publishedStorePageSlugs = vi.hoisted(() => vi.fn(() => Promise.resolve(new Set<string>())));
+vi.mock("@/lib/store-pages/editorial-slugs", () => ({
+  publishedStorePageSlugs: () => publishedStorePageSlugs(),
+}));
+
 import { customStoreMetadata, storeIndexability } from "@/lib/custom-store-metadata";
 import { shardEntries } from "@/lib/sitemap-entries";
 import { SITE_URL } from "@/lib/site";
@@ -60,10 +65,12 @@ beforeEach(() => {
   mocks.listCategories.mockResolvedValue(empty);
   mocks.listEditorial.mockResolvedValue(empty);
   mocks.listEditorialFresh.mockResolvedValue(empty);
+  publishedStorePageSlugs.mockResolvedValue(new Set());
 });
 
 describe("store metadata / sitemap parity", () => {
   it("omits a templated store whose metadata is noindex", async () => {
+    publishedStorePageSlugs.mockResolvedValue(new Set(["lavie-world"]));
     const metadata = await customStoreMetadata("lavie-world", { title: "Lavie guide" });
     expect(metadata.robots).toEqual({ index: false, follow: true });
     expect(await storeIndexability("lavie-world")).toBe(false);
@@ -87,6 +94,7 @@ describe("store metadata / sitemap parity", () => {
   });
 
   it("preserves 0.8 priority for an indexable curated template", async () => {
+    publishedStorePageSlugs.mockResolvedValue(new Set(["lavie-world"]));
     mocks.listCoupons.mockResolvedValue({ ...empty, total: 2, items: [{}, {}] });
     const entries = await shardEntries({ id: "stores-0", kind: "stores", chunk: 0 });
     const entry = entries.find((item) => item.url === `${SITE_URL}/stores/lavie-world`);
@@ -111,6 +119,7 @@ describe("store metadata / sitemap parity", () => {
   });
 
   it("does not re-add a noindex static store from the dynamic stores shard", async () => {
+    publishedStorePageSlugs.mockResolvedValue(new Set(["asus"]));
     mocks.listStores.mockResolvedValue({
       ...empty,
       items: [store("asus", "s-asus", 0)],

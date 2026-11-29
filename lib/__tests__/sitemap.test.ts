@@ -29,6 +29,11 @@ vi.mock("@/lib/api", () => ({
   },
 }));
 
+const publishedStorePageSlugs = vi.hoisted(() => vi.fn(() => Promise.resolve(new Set<string>())));
+vi.mock("@/lib/store-pages/editorial-slugs", () => ({
+  publishedStorePageSlugs: () => publishedStorePageSlugs(),
+}));
+
 const listCoupons = vi.mocked(api.listCoupons);
 const listStores = vi.mocked(api.listStores);
 const listCategories = vi.mocked(api.listCategories);
@@ -90,6 +95,7 @@ describe("sitemap shards (D1)", () => {
     listStores.mockResolvedValue(emptyPage);
     listCategories.mockResolvedValue(emptyPage);
     listEditorialFresh.mockResolvedValue(emptyPage);
+    publishedStorePageSlugs.mockResolvedValue(new Set());
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -257,9 +263,10 @@ describe("sitemap shards (D1)", () => {
     expect(body).not.toContain("/stores/unknown-count");
   });
 
-  it("keeps custom priority for template-backed store pages", async () => {
+  it("keeps curated priority for editorial-backed store pages", async () => {
     // Parity with the page's metadata: a curated page only belongs in the
     // sitemap when its store has live offers.
+    publishedStorePageSlugs.mockResolvedValue(new Set(["lavie-world"]));
     listCoupons.mockResolvedValue({ ...emptyPage, total: 1, items: [makeCoupons(1)[0]] });
     listStores.mockResolvedValue({
       items: [{

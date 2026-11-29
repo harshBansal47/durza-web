@@ -10,6 +10,7 @@ vi.mock("@/lib/api", () => ({
   resilient: {},
   api: {},
 }));
+vi.mock("@/lib/store-pages/editorial", () => ({ loadEditorialStorePage: async () => null }));
 
 // notFound() throws a special Next.js error that the runtime catches to render
 // the 404 page. We track calls via the module mock.

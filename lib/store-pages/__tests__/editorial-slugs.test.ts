@@ -16,22 +16,11 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  vi.unstubAllEnvs();
   vi.resetModules();
 });
 
 describe("API-backed published store-page slugs", () => {
-  it("returns no published slugs without an API call when the flag is off", async () => {
-    vi.stubEnv("EDITORIAL_STORE_PAGES_ENABLED", "");
-    const { publishedStorePageSlugs, hasPublishedStorePageDoc } = await load();
-    const slugs = await publishedStorePageSlugs();
-    expect(slugs.size).toBe(0);
-    expect(await hasPublishedStorePageDoc("asus")).toBe(false);
-    expect(mocks.listEditorialForSitemap).not.toHaveBeenCalled();
-  });
-
   it("reads published, reviewed store_page rows and strips the editorial prefix", async () => {
-    vi.stubEnv("EDITORIAL_STORE_PAGES_ENABLED", "true");
     mocks.listEditorialForSitemap.mockResolvedValue({
       items: [
         { content_type: "store_page", status: "published", slug: "store-asus" },
@@ -41,9 +30,11 @@ describe("API-backed published store-page slugs", () => {
       ],
       total: 4,
     });
-    const { publishedStorePageSlugs } = await load();
+    const { publishedStorePageSlugs, hasPublishedStorePageDoc } = await load();
     const slugs = await publishedStorePageSlugs();
     expect([...slugs]).toEqual(["asus"]);
+    expect(await hasPublishedStorePageDoc("asus")).toBe(true);
+    expect(await hasPublishedStorePageDoc("milton")).toBe(false);
     expect(mocks.listEditorialForSitemap).toHaveBeenCalledWith({
       content_type: "store_page",
       skip: 0,
@@ -52,7 +43,6 @@ describe("API-backed published store-page slugs", () => {
   });
 
   it("fails closed when the API is unavailable", async () => {
-    vi.stubEnv("EDITORIAL_STORE_PAGES_ENABLED", "true");
     mocks.listEditorialForSitemap.mockRejectedValue(new Error("down"));
     const { publishedStorePageSlugs, hasPublishedStorePageDoc } = await load();
     expect(await publishedStorePageSlugs()).toEqual(new Set());
@@ -60,7 +50,6 @@ describe("API-backed published store-page slugs", () => {
   });
 
   it("fails closed on an empty API response instead of reviving stale slugs", async () => {
-    vi.stubEnv("EDITORIAL_STORE_PAGES_ENABLED", "true");
     mocks.listEditorialForSitemap.mockResolvedValue({ items: [], total: 0 });
     const { publishedStorePageSlugs } = await load();
     expect(await publishedStorePageSlugs()).toEqual(new Set());
