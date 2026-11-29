@@ -7,3 +7,5 @@ next-env.d.ts
 
 # generated brand assets
 scripts/brand/out/
+# Cloudflare OpenNext build output
+.open-next/
