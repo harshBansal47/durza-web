@@ -8,6 +8,9 @@ const TYPE_LABELS: Record<EditorialType, string> = {
   review: "Review",
   comparison: "Comparison",
   collection: "Collection",
+  // A store_page row lives in editorial_contents for storage only; it is never
+  // rendered as an editorial card. The label exists solely for exhaustiveness.
+  store_page: "Store page",
 };
 
 /** Rough reading time from a guide's own content blocks (real data). */
@@ -28,6 +31,9 @@ function guideReadMinutes(content: EditorialContent): number {
 }
 
 export function EditorialCard({ content, wide = false }: { content: EditorialContent; wide?: boolean }) {
+  // Defensive: store pages have their own template and must never appear as a
+  // generic editorial card (wrong URL, wrong layout, wrong structured data).
+  if (content.content_type === "store_page") return null;
   const isGuide = content.content_type === "guide";
   const readTime = guideReadMinutes(content);
   const updated = content.updated_at ? new Date(content.updated_at).toLocaleDateString("en-IN") : null;

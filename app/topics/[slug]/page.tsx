@@ -30,6 +30,7 @@ const HUB_BY_TYPE: Record<EditorialType, string> = {
   guide: "/guides",
   review: "/reviews",
   collection: "/collections",
+  store_page: "/stores",
 };
 
 export function generateStaticParams() {

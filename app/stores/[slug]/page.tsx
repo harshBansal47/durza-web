@@ -20,6 +20,10 @@ import JsonLd from "@/components/JsonLd";
 import StoreGuideLink from "@/components/stores/StoreGuideLink";
 import StoreBannerAds from "@/components/store/StoreBannerAds";
 import { hasCustomStorePage } from "@/lib/custom-store-pages";
+import StoreTemplatePage from "@/components/store-templates/StoreTemplatePage";
+import { loadEditorialStorePage } from "@/lib/store-pages/editorial";
+import { useEditorialStorePage } from "@/lib/store-pages/flags";
+import { storePageMetadata } from "@/lib/store-pages/metadata";
 
 // Pagination reads request-time searchParams, so the page itself cannot be ISR-cached.
 // The API reads remain cached independently by apiFetch.
@@ -49,8 +53,74 @@ async function loadStoreSafe(slug: string, skip: number) {
   }
 }
 
+/** Same fail-soft metadata for a backend outage on either content path. */
+function unavailableMetadata(slug: string): Metadata {
+  return {
+    title: `${formatStoreDisplayName({ slug, name: slug })} — Durza`,
+    description: "Browse curated shopping collections and current offers on Durza.",
+    alternates: { canonical: `/stores/${slug}` },
+  };
+}
+
+/** Same fail-soft page for a backend outage on either content path. */
+function StoreUnavailable({ slug }: { slug: string }) {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10">
+      <h1 className="font-serif text-2xl font-bold text-ink">{formatStoreDisplayName({ slug, name: slug })}</h1>
+      <p className="mt-3 text-sm text-ink-soft">
+        We could not load live offers for this store right now. Try again shortly, or browse our
+        curated collections while we reconnect.
+      </p>
+      <p className="mt-4 flex flex-wrap gap-3 text-sm">
+        <Link href="/collections" className="text-inkblue underline">Curated collections</Link>
+        <Link href={`/stores/${slug}`} className="text-inkblue underline">Retry this store</Link>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * An editorial template still needs a real, active store behind its URL. The
+ * editorial page's `apiSlug` is the canonical backend slug: a public URL such as
+ * `/stores/milton` resolves to the `milton-in` store row, so the lookup must use
+ * apiSlug rather than the URL segment. An API outage keeps the shared fail-soft
+ * path, and an off-target brand gets `noindex,follow`.
+ */
+async function editorialStoreVerdict(apiSlug: string) {
+  const { destination, unavailable } = await loadStoreSafe(apiSlug, 0);
+  if (unavailable) return { unavailable: true as const, offTarget: false };
+  if (!destination || !destination.store.is_active) notFound();
+  // The non-pilot metadata path checks the backend store slug, not the URL
+  // segment. Use the canonical DB slug here too so an alias route gets the
+  // same India-relevance verdict as the live-ledger page for that store.
+  const offTarget = [apiSlug, destination.store.slug].some(
+    (value) => !isHomepageIndiaRelevant(value),
+  );
+  return { unavailable: false as const, offTarget };
+}
+
+/** Off-target editorial pages keep links count without entering search results. */
+function withOffTargetNoindex(metadata: Metadata): Metadata {
+  return { ...metadata, robots: { index: false, follow: true } };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  // Pilot only: an editorial-backed store page owns both its content and its
+  // metadata. Everything else keeps the existing guard and live-ledger logic.
+  // Not a React hook — a plain env/allowlist predicate named for its intent.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  if (useEditorialStorePage(slug)) {
+    const editorialPage = await loadEditorialStorePage(slug);
+    if (editorialPage) {
+      const { unavailable, offTarget } = await editorialStoreVerdict(
+        editorialPage.brand.apiSlug,
+      );
+      if (unavailable) return unavailableMetadata(slug);
+      const metadata = await storePageMetadata(editorialPage);
+      return offTarget ? withOffTargetNoindex(metadata) : metadata;
+    }
+  }
   // Never serve the generic template for a brand that has a designed custom store page.
   if (hasCustomStorePage(slug)) {
     notFound();
@@ -62,11 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { destination, unavailable } = await loadStoreSafe(slug, 0);
   if (unavailable) {
     // Backend outage is not a missing store: keep the page indexable and useful.
-    return {
-      title: `${formatStoreDisplayName({ slug, name: slug })} — Durza`,
-      description: "Browse curated shopping collections and current offers on Durza.",
-      alternates: { canonical: `/stores/${slug}` },
-    };
+    return unavailableMetadata(slug);
   }
   // Same test the page uses to 404, so a store the page refuses to show is never indexable.
   if (!destination || !destination.store.is_active) {
@@ -124,6 +190,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StorePage({ params, searchParams }: Props) {
   const { slug } = await params;
+  // Not a React hook — a plain env/allowlist predicate named for its intent.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  if (useEditorialStorePage(slug)) {
+    const editorialPage = await loadEditorialStorePage(slug);
+    if (editorialPage) {
+      const { unavailable } = await editorialStoreVerdict(editorialPage.brand.apiSlug);
+      if (unavailable) return <StoreUnavailable slug={slug} />;
+      return <StoreTemplatePage page={editorialPage} />;
+    }
+  }
   // Never serve the generic template for a brand that has a designed custom store page.
   if (hasCustomStorePage(slug)) {
     notFound();
@@ -135,21 +211,7 @@ export default async function StorePage({ params, searchParams }: Props) {
   const skip = (page - 1) * PAGE_SIZE;
 
   const { destination, unavailable } = await loadStoreSafe(slug, skip);
-  if (unavailable) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <h1 className="font-serif text-2xl font-bold text-ink">{formatStoreDisplayName({ slug, name: slug })}</h1>
-        <p className="mt-3 text-sm text-ink-soft">
-          We could not load live offers for this store right now. Try again shortly, or browse our
-          curated collections while we reconnect.
-        </p>
-        <p className="mt-4 flex flex-wrap gap-3 text-sm">
-          <Link href="/collections" className="text-inkblue underline">Curated collections</Link>
-          <Link href={`/stores/${slug}`} className="text-inkblue underline">Retry this store</Link>
-        </p>
-      </div>
-    );
-  }
+  if (unavailable) return <StoreUnavailable slug={slug} />;
   if (!destination || !destination.store.is_active) notFound();
   const store = destination.store;
   const storeName = formatStoreDisplayName(store);

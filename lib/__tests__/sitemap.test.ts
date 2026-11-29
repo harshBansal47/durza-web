@@ -257,6 +257,33 @@ describe("sitemap shards (D1)", () => {
     expect(body).not.toContain("/stores/unknown-count");
   });
 
+  it("keeps custom priority for template-backed store pages", async () => {
+    // Parity with the page's metadata: a curated page only belongs in the
+    // sitemap when its store has live offers.
+    listCoupons.mockResolvedValue({ ...emptyPage, total: 1, items: [makeCoupons(1)[0]] });
+    listStores.mockResolvedValue({
+      items: [{
+        id: "lavie-world",
+        name: "Lavie",
+        slug: "lavie-world",
+        offer_count: 2,
+        description: null,
+        logo_url: null,
+        website_url: null,
+        pricing_summary: null,
+        pricing_checked_at: null,
+        is_active: true,
+      }] as never,
+      total: 1,
+      skip: 0,
+      limit: 100,
+    });
+
+    const body = await (await shardRequest("stores-0")).text();
+    const entry = body.split("<url>").find((chunk) => chunk.includes("/stores/lavie-world"));
+    expect(entry).toContain("<priority>0.8</priority>");
+  });
+
   it("store and category shards contain URLs", async () => {
     listCoupons.mockResolvedValue(emptyPage);
     listStores.mockResolvedValue({

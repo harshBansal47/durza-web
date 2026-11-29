@@ -1,0 +1,73 @@
+slug,template,confidence,reason,legacy_family,could_also_be,why_borderline,needs_human_review,blocks,faqs,has_images
+acer,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),bespoke-acer,,,,2,0,yes
+adguard-many-geos,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+adidas,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+ajio-com-ecommerce-cps-india,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,2,5,
+aldo-shoes,luxury,medium,Footwear/bags; has ALDO luxury image slots defined in lib/luxury-images,matcher,,,,1,2,
+alpino,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+amazon-in,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),bespoke-amazon-in,,,yes,26,5,yes
+asus,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),bespoke-asus,,,yes,9,6,yes
+bath-and-body-works,luxury,high,Already built on luxury components (fragrance/home spa edit),lux-bespoke,,,,3,3,yes
+beast-life,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+blissclub,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,luxury,activewear: kept showcase,,1,2,
+boldfit,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+boult,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+brillare,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+bytepe,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+charles-and-keith,luxury,high,Named by you; bags & footwear house,matcher,,,,1,2,
+croma,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,guide,"electronics retailer, short page",,1,2,
+digihaat,showcase,medium,Hero + short lineup/CTA: CTA and content only,hero-only,,,yes,1,3,
+dot-and-key,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,guide,skincare with a rich matcher,,1,2,
+firstcry,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),bespoke-firstcry,,,yes,14,3,yes
+fitspire,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+fuelone,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+gritzo,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+guvi,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+hacoo,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,luxury,streetwear marketplace,,1,2,
+havells,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+healthkart,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+hirafragrance,luxury,medium,Attars & oils; fragrance is image/mood-led,matcher,,,,1,2,
+hkvitals,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+hokmakeup,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),matcher,luxury,makeup with image cards,yes,10,2,yes
+iba-cosmetics,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,4,3,
+igp,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,showcase,gifting; stacking maths - review for richer visual/occasion layout,yes,5,4,
+indus-valley,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+invideo,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,6,3,
+italiarail-many-geos,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+italojewerly,luxury,medium,Moissanite & 925 silver jewellery,matcher,,,,1,2,
+kama-ayurveda,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+kapiva,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+lavie-world,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,luxury,handbags: could be image-led,yes,4,3,
+lenovo,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),bespoke-lenovo,,,yes,12,4,yes
+lenskart,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,5,5,
+levis,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,luxury,"denim: mass-market, kept showcase",,1,2,
+life-changing-astro,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+milton,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),bespoke-milton,,,yes,12,4,yes
+moglix,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+mymuse,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,luxury,intimate wellness,,1,2,
+myntra,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,2,5,
+neesh-perfumes,luxury,medium,Extrait de parfum; fragrance is image/mood-led,matcher,,,,1,2,
+nilkamalfurniture,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+nordpass,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,3,3,
+nourish-mantra,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+nykaa,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,2,7,
+palmonas,luxury,high,Named by you; 18K demi-fine jewellery; already has a bespoke luxury page,lux-bespoke,,,,3,3,yes
+perfora-care,showcase,medium,Hero + short lineup/CTA: CTA and content only,hero-only,,,yes,2,3,
+purevpn,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),hero-only,,,yes,4,4,
+r-for-rabbit,showcase,medium,Hero + short lineup/CTA: CTA and content only,hero-only,,,yes,2,3,
+reliance-digital,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,guide,"electronics retailer, short page",,1,2,
+salty,luxury,medium,Anti-tarnish jewellery; collections-led page,bespoke-salty,,,yes,10,3,yes
+sanskruti-homes,showcase,medium,Hero + short lineup/CTA: CTA and content only,hero-only,,,yes,2,3,
+shop-tupperware,showcase,medium,Hero + short lineup/CTA: CTA and content only,hero-only,,,yes,2,3,
+sirona,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+tatacliq-com-ecommerce-cps-india,showcase,medium,Offer cards + stacking maths + tips: commerce-first,offer-card,,,yes,2,5,
+the-bear-house,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,luxury,premium menswear,,1,2,
+the-man-company,guide,high,Uses the shared StoreGuidePage: advantages + matcher + lineup + FAQs,guide-kit,,,,2,5,
+the-natural-wash,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+truebasics,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+vero-moda,luxury,high,Already uses LuxuryStoreClient (editorial fashion),lux-component,,,,1,3,
+victorias-secret,luxury,high,Already uses LuxuryStoreClient with real image slots,lux-component,,,,1,3,yes
+wearyourwords,guide,high,Long-form descriptive page (lineup/matcher/comparison/prose),matcher,luxury,embellished denim with editorial images,yes,10,2,yes
+wonderchef,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+zeroharm,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,
+zoff-foods,showcase,medium,"Hero + 4-option matcher + links + live offers: commerce-first, short copy",matcher,,,,1,2,

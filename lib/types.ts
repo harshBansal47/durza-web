@@ -248,7 +248,7 @@ export interface StoreCreative {
   image_url: string;
 }
 
-export type EditorialType = "guide" | "review" | "comparison" | "collection";
+export type EditorialType = "guide" | "review" | "comparison" | "collection" | "store_page";
 export type EditorialStatus = "draft" | "in_review" | "published" | "archived";
 
 export interface EditorialRelation {
@@ -297,6 +297,8 @@ export interface EditorialContent {
   entity_links: EditorialEntityLink[];
   faqs: EditorialFAQ[];
   adsense_eligible: boolean;
+  /** Store-page rows carry the migration document's needsReview flag here. */
+  needs_review?: boolean;
 }
 
 export interface EditorialHomepage {

@@ -244,11 +244,14 @@ export function freshnessDays(iso: string | null | undefined, now: Date = new Da
   return Math.max(0, Math.floor((now.getTime() - parsed) / 86_400_000));
 }
 
-const TYPE_WEIGHT: Record<EditorialType, number> = {
+export const TYPE_WEIGHT: Record<EditorialType, number> = {
   comparison: 4,
   guide: 3,
   review: 2,
   collection: 1,
+  // Store pages are routed by /stores/[slug], not by the editorial hubs. They
+  // are never passed to scoreContent, but the map stays exhaustive.
+  store_page: 0,
 };
 
 /**

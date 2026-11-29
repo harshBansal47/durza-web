@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { storePageSchema } from "@/lib/store-pages/schema";
 
 /**
  * Content system — Phase 1 data layer: Zod schemas.
@@ -287,6 +288,37 @@ export const kitTrayBlockSchema = z
   })
   .passthrough();
 
+/**
+ * Store-page editorial rows keep exactly one `storeTemplate` block. Its fields
+ * are borrowed from the store-page schema (the two formats must not drift);
+ * `hero.title`, SEO, FAQs, status and needsReview deliberately stay on the
+ * editorial record instead of being duplicated here.
+ *
+ * This block is NOT a renderer block for ContentPage: store pages are rendered
+ * by components/store-templates. It is in the union so generic content readers
+ * can recognise the type and reject it rather than treating it as an article.
+ */
+export const storeTemplateBlockSchema = z.object({
+  type: z.literal("storeTemplate"),
+  schemaVersion: z.literal(1),
+  template: storePageSchema.shape.template,
+  brand: storePageSchema.shape.brand,
+  hero: storePageSchema.shape.hero.omit({ title: true }),
+  highlights: storePageSchema.shape.highlights,
+  blocks: storePageSchema.shape.blocks,
+  faqEyebrow: storePageSchema.shape.faqEyebrow,
+  faqNote: storePageSchema.shape.faqNote,
+  disclosure: storePageSchema.shape.disclosure,
+  mobileCta: storePageSchema.shape.mobileCta,
+  exploreCta: storePageSchema.shape.exploreCta,
+  links: storePageSchema.shape.links,
+  linksHeading: storePageSchema.shape.linksHeading,
+  linksEyebrow: storePageSchema.shape.linksEyebrow,
+  live: storePageSchema.shape.live,
+  design: storePageSchema.shape.design,
+  legacy: storePageSchema.shape.legacy,
+});
+
 const blocks = [
   audienceBlockSchema,
   verdictBlockSchema,
@@ -316,6 +348,7 @@ const blocks = [
   collectionGroupBlockSchema,
   quickPicksBlockSchema,
   kitTrayBlockSchema,
+  storeTemplateBlockSchema,
 ];
 
 export const contentBlockSchema = z.union(blocks);
@@ -344,7 +377,18 @@ export const contentPageSchema = z
     stickyCta: ctaSchema.optional(),
     faqs: z.array(z.object({ question: z.string(), answer: z.string(), sort_order: z.number().optional() })).default([]),
   })
-  .passthrough();
+  .passthrough()
+  .superRefine((page, ctx) => {
+    // A storeTemplate block belongs to a store_page editorial row, never to a
+    // guide/review/comparison/collection article. Keep the two render paths apart.
+    if (page.content_blocks.some((block) => block.type === "storeTemplate")) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["content_blocks"],
+        message: "storeTemplate blocks are only valid on store_page editorial records",
+      });
+    }
+  });
 
 export type ContentBlock = z.infer<typeof contentBlockSchema>;
 export type ContentPage = z.infer<typeof contentPageSchema>;

@@ -23,6 +23,8 @@ export const CONTENT_TYPE_PRESENTATION: Record<
   guide: { singular: "Buying guide", plural: "Buying guides", action: "Read guide" },
   review: { singular: "Review", plural: "Reviews", action: "Read review" },
   collection: { singular: "Collection", plural: "Collections", action: "Explore collection" },
+  // Never added to CONTENT_TYPE_ORDER: store pages are /stores/[slug] pages.
+  store_page: { singular: "Store page", plural: "Store pages", action: "Visit store" },
 };
 
 export const CONTENT_TYPE_ORDER: EditorialType[] = [
