@@ -38,20 +38,8 @@ export default function CollectionsHub({ items }: { items: CollectionHubItem[] }
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
-      <header className="max-w-3xl">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a4b12]">
-          Curated Buying Kits
-        </p>
-        <h1 className="mt-3 font-serif text-3xl font-extrabold tracking-tight text-[#141413] sm:text-5xl">
-          Collections Built Around Real Goals
-        </h1>
-        <p className="mt-4 text-base leading-7 text-[#4a463f] sm:text-lg">
-          Complete multi-brand kits researched for Indian homes, wardrobes, desks, and wellness—every item vetted for real utility and linked straight to official stores.
-        </p>
-      </header>
-
-      <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Collection categories">
+    <div>
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Collection categories">
         {filters.map((f) => {
           const selected = active === f.value;
           return (
