@@ -99,3 +99,11 @@ All new API fields (`best_for`, `verdict`, new fact types, `updated_at`) are opt
 ## 22. Disclosure placement
 
 `DisclosureInline` gives a single factual one-line note at the Apply action and links to the methodology page. `CardDisclosure` still renders the full existing statement once, lower on the page. Chosen because the brief allows condensing near the button but forbids removing or weakening any existing statement. Alternative: duplicate the full block beside every CTA; rejected as the original wall-of-disclosure problem.
+
+## 23. Test-facing claim lint, not runtime validation
+
+The expanded claim checks live in `lib/credit-card-claim-lint.ts` as a pure helper used only by tests. It scans rendered text with phrase lists and word-boundary checks: banned approval/urgency/endorsement/popularity language is rejected, while `best for`, `best among`, `best within` and `best suited` remain allowed because they state a criterion. Chosen because the copy rules need an enforceable regression guard without adding a new production dependency or regex validator. Alternative: validate at runtime; rejected because it would make editorial copy depend on a string matcher and could silently drop legitimate criterion-qualified comparisons.
+
+## 24. Sourced links are guarded at presentation
+
+`lib/credit-card-urls.ts` exposes a single `safeHttpUrl` helper so source links render only for `http:` or `https:` values. It never sees application links: those remain internal `/go/card/{slug}?src=...` redirect URLs resolved server-side. Chosen because `source_url` is optional API data and malformed values must render as nothing rather than a broken or unsafe href. Alternative: trust the API value directly; rejected because older or edited records could contain empty or non-web values.
