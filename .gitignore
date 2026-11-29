@@ -9,3 +9,6 @@ next-env.d.ts
 scripts/brand/out/
 # Cloudflare OpenNext build output
 .open-next/
+
+# Wrangler local state
+.wrangler/

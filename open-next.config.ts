@@ -1,7 +1,7 @@
 // OpenNext Cloudflare adapter configuration.
+//
+// R2 incremental caching is intentionally disabled here because the Cloudflare
+// account has not enabled R2. Next.js can run on the default cache instead.
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
 
-export default defineCloudflareConfig({
-  incrementalCache: r2IncrementalCache,
-});
+export default defineCloudflareConfig({});

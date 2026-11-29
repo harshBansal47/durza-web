@@ -15,7 +15,7 @@ export const revalidate = 300;
 type Props = { params: Promise<{ need: string }> };
 
 async function load(slug: string) {
-  const list = await listAllCreditCards();
+  const list = await listAllCreditCards().catch(() => ({ items: [], total: 0 }));
   const need = needFor(list.items, slug);
   if (!need) return { list, need: null, cards: [] };
   return { list, need, cards: cardsForNeed(list.items, slug) };

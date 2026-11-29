@@ -44,7 +44,7 @@ export default async function CreditCardIssuerPage({ params }: Props) {
   const { issuer: slug } = await params;
   const [issuer, allCards] = await Promise.all([
     loadIssuer(slug),
-    listAllCreditCards(),
+    listAllCreditCards().catch(() => ({ items: [], total: 0 })),
   ]);
   if (!issuer) notFound();
   const cards = sortCards(allCards.items.filter((card) => card.issuer.slug === issuer.slug));

@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CreditCardsPage({ searchParams }: Props) {
-  const cards = (await listAllCreditCards()).items;
+  const cards = (await listAllCreditCards().catch(() => ({ items: [], total: 0 }))).items;
   const mode = parseCardSort((await searchParams).sort);
   const ordered = sortCards(cards, mode);
   const needs = needsIndex(cards);

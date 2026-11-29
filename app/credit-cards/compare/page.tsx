@@ -27,7 +27,7 @@ function requestedSlugs(value: string | string[] | undefined): string[] {
 
 export default async function CompareCreditCardsPage({ searchParams }: Props) {
   const slugs = requestedSlugs((await searchParams).cards);
-  const list = await listAllCreditCards();
+  const list = await listAllCreditCards().catch(() => ({ items: [], total: 0 }));
   const bySlug = new Map(list.items.map((card) => [card.slug, card]));
   const cards = slugs.map((slug) => bySlug.get(slug));
   const valid = slugs.length >= 2 && slugs.length <= 3 && cards.every(Boolean);
