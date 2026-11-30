@@ -16,3 +16,4 @@ binding = "IMAGES"
 
 [vars]
 NEXT_PUBLIC_API_URL = "https://api.durza.in/api/v1"
+API_INTERNAL_URL = "https://api.durza.in/api/v1"
