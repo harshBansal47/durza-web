@@ -3,7 +3,7 @@ import nextTypescript from "eslint-config-next/typescript";
 
 /** @type {import('eslint').Linter.Config[]} */
 const eslintConfig = [
-  { ignores: [".next/**", "node_modules/**", "_store-templates/_tooling/**"] },
+  { ignores: [".next/**", ".open-next/**", "node_modules/**", "_store-templates/_tooling/**"] },
   ...nextCoreWebVitals,
   ...nextTypescript,
 ];

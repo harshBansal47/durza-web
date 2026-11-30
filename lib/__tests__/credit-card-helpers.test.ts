@@ -78,7 +78,7 @@ describe("parseInrAmount", () => {
 });
 
 describe("keyNumbers", () => {
-  it("keeps only existing joining, annual and income facts, in that order", () => {
+  it("keeps only existing annual fee facts", () => {
     const subject = card(
       "Test Bank Sample Card",
       "Test Bank",
@@ -90,9 +90,7 @@ describe("keyNumbers", () => {
       ],
     );
     expect(keyNumbers(subject).map((item) => [item.label, item.value])).toEqual([
-      ["Joining fee", "Nil"],
       ["Annual fee", "₹500"],
-      ["Min. income", "₹6,00,000"],
     ]);
   });
 });
@@ -106,14 +104,14 @@ describe("factsByGroup", () => {
       fact("custom_sample_fact", "Sample"),
     ]);
     const groups = factsByGroup(subject);
-    expect(groups.map((group) => group.id)).toEqual(["costs", "eligibility", "benefits", "other"]);
-    expect(groups[3].label).toBe("Other verified details");
-    expect(groups[3].facts[0].fact_type).toBe("custom_sample_fact");
+    expect(groups.map((group) => group.id)).toEqual(["costs", "benefits", "other"]);
+    expect(groups[2].label).toBe("Other verified details");
+    expect(groups[2].facts[0].fact_type).toBe("custom_sample_fact");
   });
 
   it("omits empty groups", () => {
     expect(factsByGroup(card("Test Bank Empty Card", "Test Bank", [fact("network", "Sample")])).map((group) => group.id)).toEqual([
-      "eligibility",
+      "other",
     ]);
   });
 });

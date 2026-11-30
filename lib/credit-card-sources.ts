@@ -4,7 +4,7 @@ export interface SourceEntry {
   key: string;
   label: string;
   href: string | null;
-  sourceType: string;
+  sourceType: string | null;
   verifiedAt: string | null;
 }
 

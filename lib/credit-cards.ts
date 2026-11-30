@@ -16,26 +16,21 @@ export type CreditCardFactType =
   | "network"
   | "reward_rate"
   | "lounge_access"
+  | "fuel_benefits"
   | "fuel_surcharge"
   | "welcome_benefit";
 
 /** Kept for the existing metadata description and compact fact rendering. */
 export const FACT_ORDER: CreditCardFactType[] = [
-  "joining_fee",
   "annual_fee",
-  "fee_waiver",
-  "interest_rate",
-  "minimum_income",
-  "minimum_age",
-  "network",
   "reward_rate",
   "lounge_access",
+  "fuel_benefits",
   "fuel_surcharge",
   "welcome_benefit",
 ];
 
 export const FACT_LABELS: Record<string, string> = {
-  joining_fee: "Joining fee",
   annual_fee: "Annual fee",
   fee_waiver: "Fee waiver",
   interest_rate: "Interest rate",
@@ -44,17 +39,17 @@ export const FACT_LABELS: Record<string, string> = {
   network: "Network",
   reward_rate: "Reward rate",
   lounge_access: "Lounge access",
+  fuel_benefits: "Fuel benefits",
   fuel_surcharge: "Fuel surcharge",
   welcome_benefit: "Welcome benefit",
 };
 
 export const FACT_GROUPS = [
-  { id: "costs", label: "Costs", fact_types: ["joining_fee", "annual_fee", "fee_waiver", "interest_rate"] },
-  { id: "eligibility", label: "Eligibility", fact_types: ["minimum_income", "minimum_age", "network"] },
+  { id: "costs", label: "Costs", fact_types: ["annual_fee"] },
   {
     id: "benefits",
     label: "Benefits",
-    fact_types: ["reward_rate", "lounge_access", "fuel_surcharge", "welcome_benefit"],
+    fact_types: ["reward_rate", "lounge_access", "fuel_benefits", "fuel_surcharge", "welcome_benefit"],
   },
 ] as const;
 
@@ -72,9 +67,9 @@ export interface CreditCardIssuer {
 export interface CreditCardFact {
   fact_type: string;
   value: string;
-  source_url: string;
-  source_type: "issuer-official" | "mitc";
-  verified_at: string;
+  source_url: string | null;
+  source_type: "issuer-official" | "mitc" | null;
+  verified_at: string | null;
   updated_at?: string | null;
 }
 
@@ -253,11 +248,9 @@ export interface KeyNumber {
   fact_type: CreditCardFactType;
 }
 
-const KEY_NUMBER_TYPES: CreditCardFactType[] = ["joining_fee", "annual_fee", "minimum_income"];
+const KEY_NUMBER_TYPES: CreditCardFactType[] = ["annual_fee"];
 const KEY_NUMBER_LABELS: Record<string, string> = {
-  joining_fee: "Joining fee",
   annual_fee: "Annual fee",
-  minimum_income: "Min. income",
 };
 
 /** Up to three verified identity numbers; missing facts render as nothing. */

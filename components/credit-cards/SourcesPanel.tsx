@@ -16,7 +16,8 @@ export default function SourcesPanel({ card }: { card: CreditCard }) {
     .filter(Boolean)
     .join(", ");
 
-  if (!summaryText && !entries.length && !editorial?.review_date) return null;
+  const hasSource = entries.some((entry) => safeHttpUrl(entry.href));
+  if (!hasSource && !reviewer && !editorial?.review_date) return null;
 
   return (
     <section className="border-t border-ledger-line pt-8" aria-labelledby="sources-heading">
@@ -39,16 +40,12 @@ export default function SourcesPanel({ card }: { card: CreditCard }) {
                       <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-inkblue hover:underline">
                         {entry.sourceType === "mitc" ? "MITC document" : "Official source"}
                       </a>
-                    ) : (
-                      <span className="text-ink-soft">Source unavailable</span>
-                    )}
+                    ) : null}
                   </li>
                 );
               })}
             </ul>
-          ) : (
-            <p className="py-2 text-sm text-ink-soft">Not verified yet.</p>
-          )}
+          ) : null}
           {editorial?.review_date && (
             <p className="mt-3 text-xs text-ink-soft">Review date {editorial.review_date}.</p>
           )}

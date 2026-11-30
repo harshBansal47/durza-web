@@ -27,9 +27,12 @@ type Props = {
 };
 
 function latestVerification(cards: Awaited<ReturnType<typeof listAllCreditCards>>["items"]): string | null {
-  const dates = cards.flatMap((card) => card.facts.map((fact) => Date.parse(fact.verified_at)))
+  const dates = cards.flatMap((card) =>
+    card.facts.map((fact) => (fact.verified_at ? Date.parse(fact.verified_at) : Number.NaN)),
+  )
     .filter((value) => Number.isFinite(value));
-  return dates.length ? formattedDate(new Date(Math.max(...dates)).toISOString()) : null;
+  const latest = dates.length ? new Date(Math.max(...dates)).toISOString() : null;
+  return latest ? formattedDate(latest) : null;
 }
 
 export async function generateMetadata(): Promise<Metadata> {

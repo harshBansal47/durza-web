@@ -34,7 +34,7 @@ export function FactRow({
           <a href={safeHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-inkblue hover:underline">
             Source
           </a>
-          <span>{verifiedAt ? `Verified ${verifiedAt}` : "Verified date unavailable"}</span>
+          {verifiedAt && <span>Verified {verifiedAt}</span>}
         </dd>
       )}
     </div>
