@@ -34,6 +34,7 @@ jobs:
       - name: Build for Cloudflare
         env:
           NODE_OPTIONS: --max-old-space-size=4096
+          NEXT_PUBLIC_API_URL: https://api.durza.in/api/v1
         run: npm run build:cloudflare
 
       - name: Deploy to Cloudflare

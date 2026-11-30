@@ -13,3 +13,6 @@ service = "couponza-web"
 
 [images]
 binding = "IMAGES"
+
+[vars]
+NEXT_PUBLIC_API_URL = "https://api.durza.in/api/v1"
