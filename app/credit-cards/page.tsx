@@ -1,140 +1,49 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CardDisclosure from "@/components/credit-cards/CardDisclosure";
-import CardFan from "@/components/credit-cards/CardFan";
-import ComparePicker from "@/components/credit-cards/ComparePicker";
 import CreditCardTile from "@/components/credit-cards/CreditCardTile";
-import { IssuerChips, NeedChips, issuerChipItems } from "@/components/credit-cards/ChipLinks";
-import SortBar from "@/components/credit-cards/SortBar";
 import PageTitle from "@/components/ui/PageTitle";
 import { listAllCreditCards } from "@/lib/credit-card-catalog";
-
-import {
-  formattedDate,
-  needsIndex,
-  parseCardSort,
-  sortCards,
-} from "@/lib/credit-cards";
+import { sortCards } from "@/lib/credit-cards";
 import { absoluteUrl } from "@/lib/seo";
 
 export const revalidate = 300;
 
-const DESCRIPTION =
-  "Informational credit-card details in India: sourced fees, eligibility and network facts, with no approval promises.";
-
-type Props = {
-  searchParams: Promise<{ sort?: string | string[] }>;
-};
-
-function latestVerification(cards: Awaited<ReturnType<typeof listAllCreditCards>>["items"]): string | null {
-  const dates = cards.flatMap((card) =>
-    card.facts.map((fact) => (fact.verified_at ? Date.parse(fact.verified_at) : Number.NaN)),
-  )
-    .filter((value) => Number.isFinite(value));
-  const latest = dates.length ? new Date(Math.max(...dates)).toISOString() : null;
-  return latest ? formattedDate(latest) : null;
-}
+const DESCRIPTION = "Informational credit-card details in India.";
 
 export async function generateMetadata(): Promise<Metadata> {
-  await listAllCreditCards().catch(() => ({ items: [], total: 0 }));
   return {
-    title: "Credit Cards: Verified Fees & Eligibility | Durza",
+    title: "Credit Cards | Durza",
     description: DESCRIPTION,
     alternates: { canonical: "/credit-cards" },
-    openGraph: {
-      title: "Credit Cards: Verified Fees & Eligibility | Durza",
-      description: DESCRIPTION,
-      url: absoluteUrl("/credit-cards"),
-      type: "website",
-    },
+    openGraph: { title: "Credit Cards | Durza", description: DESCRIPTION, url: absoluteUrl("/credit-cards"), type: "website" },
   };
 }
 
-export default async function CreditCardsPage({ searchParams }: Props) {
+export default async function CreditCardsPage() {
   const cards = (await listAllCreditCards().catch(() => ({ items: [], total: 0 }))).items;
-  const mode = parseCardSort((await searchParams).sort);
-  const ordered = sortCards(cards, mode);
-  const needs = needsIndex(cards);
-  const issuerCounts = new Map<string, number>();
-  for (const card of cards) {
-    issuerCounts.set(card.issuer.slug, (issuerCounts.get(card.issuer.slug) ?? 0) + 1);
-  }
-  const issuers = issuerChipItems(
-    cards.map((card) => card.issuer),
-    issuerCounts,
-  );
-  const stats = [
-    { value: String(cards.length), label: "cards" },
-    { value: String(issuerCounts.size), label: "issuers" },
-  ];
-  const verified = latestVerification(cards);
-  if (verified) stats.push({ value: verified, label: "last updated" });
-
+  const ordered = sortCards(cards);
   return (
     <div className="hx-portal lx mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
-      <section className="relative overflow-hidden rounded-[2rem] border border-ledger-line bg-[#faf7f2] px-5 py-8 sm:px-10 sm:py-12">
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="min-w-0 text-center lg:text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-inkblue">Credit cards · India</p>
-            <PageTitle className="mt-3 text-4xl sm:text-5xl">Credit cards, clearly explained.</PageTitle>
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-ink-soft lg:mx-0 sm:text-base">
-              Sourced fees, eligibility and network facts, with no approval promises. The default order
-              is alphabetical unless you choose a labelled sort.
-            </p>
-            <Link
-              href="/credit-cards/methodology"
-              className="mt-6 inline-flex min-h-11 items-center rounded-full border border-ledger-line bg-paper-raised px-5 text-sm font-semibold text-ink hover:border-ink/40"
-            >
-              How we verify
-            </Link>
-          </div>
-          <CardFan cards={cards.filter((card) => card.image?.status === "ready" && card.image.asset_640_path)} />
-        </div>
-        <dl className="mt-10 grid gap-px overflow-hidden rounded-xl border border-ledger-line bg-ledger-line sm:grid-cols-3">
-          {stats.map((stat) => (
-            <div key={stat.label} className="bg-paper-raised px-4 py-3 text-center">
-              <dt className="text-[11px] font-semibold uppercase tracking-wide text-ink-soft">{stat.label}</dt>
-              <dd className="mt-1 font-serif text-xl text-ink">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
+      <section className="rounded-[2rem] border border-ledger-line bg-[#faf7f2] px-5 py-8 sm:px-10 sm:py-12">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-inkblue">Credit cards · India</p>
+        <PageTitle className="mt-3 text-4xl sm:text-5xl">Credit cards, clearly explained.</PageTitle>
+        <p className="mt-5 max-w-2xl text-sm leading-7 text-ink-soft sm:text-base">
+          Sourced fees and benefits. No approval promises.
+        </p>
       </section>
-
       {cards.length === 0 ? (
         <p className="mt-10 rounded-2xl border border-dashed border-ledger-line bg-paper-raised p-10 text-center text-sm leading-7 text-ink-soft">
           No cards are available yet.
         </p>
       ) : (
-        <>
-          {needs.length > 0 && (
-            <section className="mt-12" aria-labelledby="shop-need-heading">
-              <h2 id="shop-need-heading" className="font-serif text-2xl font-medium text-ink">Shop by need</h2>
-              <div className="mt-4"><NeedChips needs={needs} /></div>
-            </section>
-          )}
-          <section className="mt-10" aria-labelledby="shop-issuer-heading">
-            <h2 id="shop-issuer-heading" className="font-serif text-2xl font-medium text-ink">Shop by issuer</h2>
-            <div className="mt-4"><IssuerChips issuers={issuers} /></div>
-          </section>
-          <section className="mt-12" aria-labelledby="all-cards-heading">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="all-cards-heading" className="font-serif text-2xl font-medium text-ink">All credit cards</h2>
-              <SortBar active={mode} basePath="/credit-cards" />
-            </div>
-            <div className="mt-6">
-              <ComparePicker cards={ordered.map((card) => ({ slug: card.slug, name: card.name }))}>
-                {ordered.map((card, index) => (
-                  <CreditCardTile key={card.id} card={card} src="hub-grid" priority={index === 0} />
-                ))}
-              </ComparePicker>
-            </div>
-          </section>
-        </>
+        <section className="mt-12">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {ordered.map((card, index) => (
+              <CreditCardTile key={card.id} card={card} src="hub-grid" priority={index === 0} />
+            ))}
+          </div>
+        </section>
       )}
-
-      <div className="mt-12 max-w-3xl">
-        <CardDisclosure />
-      </div>
     </div>
   );
 }

@@ -569,20 +569,6 @@ describe("sitemap shards (D1)", () => {
       review_reason: null,
       image: null,
       facts: [],
-      editorial: {
-        summary: null,
-        who_it_may_suit: null,
-        who_should_skip: null,
-        reviewer_name: null,
-        reviewer_role: null,
-        review_date: null,
-        faqs: [],
-        best_for: needs.map((need) => ({
-          slug: need,
-          label: need.replaceAll("-", " "),
-          criterion: `Sample criterion for ${need}`,
-        })),
-      },
     });
     const cards = [
       syntheticCard("test-bank-alpha-card", ["sample-need", "thin-need"]),
@@ -597,10 +583,7 @@ describe("sitemap shards (D1)", () => {
 
     expect(response.status).toBe(200);
     expect(body).toContain("http://localhost:3000/credit-cards");
-    expect(body).toContain("http://localhost:3000/credit-cards/issuer/test-bank");
-    expect(body).toContain("http://localhost:3000/credit-cards/need/sample-need");
     expect(body).toContain("http://localhost:3000/credit-cards/test-bank-alpha-card");
-    expect(body).toContain("http://localhost:3000/credit-cards/need/thin-need");
     expect(body).not.toContain("/credit-cards/compare");
     expect(body).not.toContain("?sort=");
   });

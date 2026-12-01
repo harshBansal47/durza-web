@@ -2,7 +2,6 @@ import { unstable_cache } from "next/cache";
 import type { MetadataRoute } from "next";
 import { api } from "@/lib/api";
 import { ApiError } from "@/lib/api-error";
-import { needsIndex } from "@/lib/credit-cards";
 import { SITE_URL } from "@/lib/site";
 import {
   EDITORIAL_SITEMAP_TYPES,
@@ -299,33 +298,13 @@ async function shardEntriesUnfiltered(
   }
   if (kind === "credit-cards") {
     try {
-      const [cards, issuers] = await Promise.all([
-        fetchBatch((s, l) => api.listCreditCards({ skip: s, limit: l }), skip, SITEMAP_CHUNK_SIZE),
-        api.listCreditCardIssuers(),
-      ]);
+      const cards = await fetchBatch((s, l) => api.listCreditCards({ skip: s, limit: l }), skip, SITEMAP_CHUNK_SIZE);
       const entries: MetadataRoute.Sitemap = [];
       entries.push({ url: `${SITE_URL}/credit-cards`, changeFrequency: "weekly", priority: 0.7 });
-      for (const issuer of issuers.items) {
-        entries.push({
-          url: `${SITE_URL}/credit-cards/issuer/${issuer.slug}`,
-          changeFrequency: "weekly",
-          priority: 0.65,
-        });
-      }
       for (const card of cards) {
         entries.push({
           url: `${SITE_URL}/credit-cards/${card.slug}`,
-          lastModified: card.editorial?.review_date ?? undefined,
           changeFrequency: "monthly",
-          priority: 0.65,
-        });
-      }
-      // Need hubs are editor-authored only. Compare pages and ?sort= URLs are
-      // deliberately absent.
-      for (const need of needsIndex(cards)) {
-        entries.push({
-          url: `${SITE_URL}/credit-cards/need/${need.slug}`,
-          changeFrequency: "weekly",
           priority: 0.65,
         });
       }

@@ -7,17 +7,10 @@
  */
 
 export type CreditCardFactType =
-  | "joining_fee"
   | "annual_fee"
-  | "fee_waiver"
-  | "interest_rate"
-  | "minimum_income"
-  | "minimum_age"
-  | "network"
   | "reward_rate"
   | "lounge_access"
   | "fuel_benefits"
-  | "fuel_surcharge"
   | "welcome_benefit";
 
 /** Kept for the existing metadata description and compact fact rendering. */
@@ -26,7 +19,6 @@ export const FACT_ORDER: CreditCardFactType[] = [
   "reward_rate",
   "lounge_access",
   "fuel_benefits",
-  "fuel_surcharge",
   "welcome_benefit",
 ];
 
@@ -49,7 +41,7 @@ export const FACT_GROUPS = [
   {
     id: "benefits",
     label: "Benefits",
-    fact_types: ["reward_rate", "lounge_access", "fuel_benefits", "fuel_surcharge", "welcome_benefit"],
+    fact_types: ["reward_rate", "lounge_access", "fuel_benefits", "welcome_benefit"],
   },
 ] as const;
 
@@ -81,30 +73,8 @@ export interface CreditCardImage {
   height: number | null;
 }
 
-export interface CreditCardFAQ {
-  question: string;
-  answer: string;
-  sort_order: number;
-}
 
-export interface CreditCardNeed {
-  slug: string;
-  label: string;
-  /** Editor-authored criterion; rendered verbatim wherever a need tag appears. */
-  criterion: string;
-}
 
-export interface CreditCardEditorial {
-  summary: string | null;
-  who_it_may_suit: string | null;
-  who_should_skip: string | null;
-  reviewer_name: string | null;
-  reviewer_role: string | null;
-  review_date: string | null;
-  faqs: CreditCardFAQ[];
-  best_for?: CreditCardNeed[];
-  verdict?: string | null;
-}
 
 export interface CreditCard {
   id: string;
@@ -116,7 +86,6 @@ export interface CreditCard {
   review_reason: string | null;
   image: CreditCardImage | null;
   facts: CreditCardFact[];
-  editorial: CreditCardEditorial | null;
   updated_at?: string | null;
 }
 
@@ -248,7 +217,7 @@ export interface KeyNumber {
   fact_type: CreditCardFactType;
 }
 
-const KEY_NUMBER_TYPES: CreditCardFactType[] = ["annual_fee"];
+const KEY_NUMBER_TYPES: CreditCardFactType[] = ["annual_fee", "reward_rate", "lounge_access", "fuel_benefits", "welcome_benefit"];
 const KEY_NUMBER_LABELS: Record<string, string> = {
   annual_fee: "Annual fee",
 };
@@ -259,7 +228,7 @@ export function keyNumbers(card: CreditCard): KeyNumber[] {
   return KEY_NUMBER_TYPES.flatMap((type) => {
     const fact = facts.find((item) => item?.fact_type === type && typeof item.value === "string");
     return fact ? [{ label: KEY_NUMBER_LABELS[type], value: fact.value, fact_type: type }] : [];
-  }).slice(0, 3);
+  }).slice(0, 5);
 }
 
 export interface FactGroup {
@@ -294,12 +263,10 @@ export function factsByGroup(card: CreditCard): FactGroup[] {
   return groups;
 }
 
-export type CardSortMode = "az" | "annual-fee-asc" | "joining-fee-asc";
+export type CardSortMode = "az";
 
 export const CARD_SORT_MODES: { mode: CardSortMode; label: string; query: string | null }[] = [
   { mode: "az", label: "A–Z", query: null },
-  { mode: "annual-fee-asc", label: "Lowest annual fee", query: "annual-fee-asc" },
-  { mode: "joining-fee-asc", label: "Lowest joining fee", query: "joining-fee-asc" },
 ];
 
 export function parseCardSort(value: string | string[] | undefined): CardSortMode {
@@ -307,82 +274,19 @@ export function parseCardSort(value: string | string[] | undefined): CardSortMod
   return CARD_SORT_MODES.find((item) => item.query === raw)?.mode ?? "az";
 }
 
-function firstFactValue(card: CreditCard, type: string): string | null {
-  const fact = factsOf(card).find((item) => item?.fact_type === type && typeof item.value === "string");
-  return fact?.value ?? null;
-}
 
 /** Stable sorting over verified numeric facts; unknown values always sort last. */
-export function sortCards(cards: CreditCard[], mode: CardSortMode = "az"): CreditCard[] {
-  const indexed = cards.map((card, index) => ({ card, index }));
-  if (mode === "az") {
-    return indexed
-      .sort(
-        (a, b) =>
-          a.card.issuer.name.localeCompare(b.card.issuer.name, "en", { sensitivity: "base" }) ||
-          a.card.name.localeCompare(b.card.name, "en", { sensitivity: "base" }) ||
-          a.index - b.index,
-      )
-      .map((entry) => entry.card);
-  }
-
-  const type = mode === "annual-fee-asc" ? "annual_fee" : "joining_fee";
-  return indexed
-    .map((entry) => ({ ...entry, amount: parseInrAmount(firstFactValue(entry.card, type))?.max ?? null }))
-    .sort((a, b) => {
-      if (a.amount === null && b.amount === null) return a.index - b.index;
-      if (a.amount === null) return 1;
-      if (b.amount === null) return -1;
-      return a.amount - b.amount || a.index - b.index;
-    })
-    .map((entry) => entry.card);
-}
-
-export interface NeedEntry {
-  slug: string;
-  label: string;
-  criterion: string;
-  count: number;
-}
-
-const NEED_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-export function bestForTags(card: CreditCard): CreditCardNeed[] {
-  if (!Array.isArray(card?.editorial?.best_for)) return [];
-  return card.editorial.best_for.filter(
-    (need): need is CreditCardNeed =>
-      Boolean(need) &&
-      NEED_SLUG_RE.test(need.slug) &&
-      typeof need.label === "string" &&
-      need.label.length > 0 &&
-      typeof need.criterion === "string",
+export function sortCards(cards: CreditCard[]): CreditCard[] {
+  return [...cards].sort(
+    (a, b) =>
+      a.issuer.name.localeCompare(b.issuer.name, "en", { sensitivity: "base" }) ||
+      a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
   );
 }
+
+
+
 
 /** Needs are authored only; no keyword, payout or card fact can create one. */
-export function needsIndex(cards: CreditCard[]): NeedEntry[] {
-  const index = new Map<string, NeedEntry>();
-  for (const card of cards) {
-    const seen = new Set<string>();
-    for (const need of bestForTags(card)) {
-      if (seen.has(need.slug)) continue;
-      seen.add(need.slug);
-      const existing = index.get(need.slug);
-      if (existing) existing.count += 1;
-      else index.set(need.slug, { slug: need.slug, label: need.label, criterion: need.criterion, count: 1 });
-    }
-  }
-  return [...index.values()].sort(
-    (a, b) => a.label.localeCompare(b.label, "en", { sensitivity: "base" }) || a.slug.localeCompare(b.slug),
-  );
-}
 
-export function cardsForNeed(cards: CreditCard[], slug: string): CreditCard[] {
-  return sortCards(
-    cards.filter((card) => bestForTags(card).some((need) => need.slug === slug)),
-  );
-}
 
-export function needFor(cards: CreditCard[], slug: string): NeedEntry | null {
-  return needsIndex(cards).find((need) => need.slug === slug) ?? null;
-}

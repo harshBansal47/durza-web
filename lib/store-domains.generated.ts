@@ -105,6 +105,7 @@ export const STORE_DOMAINS: Record<string, string> = {
   "turbovpn": "turbovpn.com",
   "veromoda": "veromoda.in",
   "victorias-secret": "victoriassecret.in",
+  "wearyourwords": "wearyourwords.in",
   "wonderchef": "wonderchef.com",
   "wondershare": "wondershare.com",
   "zeroharm": "zeroharm.in",

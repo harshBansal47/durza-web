@@ -1,7 +1,6 @@
 import Link from "next/link";
 import CardArt from "@/components/credit-cards/CardArt";
 import CreditCardCta from "@/components/credit-cards/CreditCardCta";
-import NeedTags from "@/components/credit-cards/NeedTags";
 import { keyNumbers, type CardSrc, type CreditCard } from "@/lib/credit-cards";
 
 /** Art-first discovery tile. Both actions are always visible and clearly separate. */
@@ -33,7 +32,6 @@ export default function CreditCardTile({
         <div className="mt-4 min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{card.issuer.name}</p>
           <h3 className="mt-1 break-words font-serif text-xl leading-tight text-ink">{card.name}</h3>
-          <NeedTags card={card} compact={compact} asLinks={false} />
           {numbers.length > 0 && (
             <ul className="mt-3 flex flex-wrap gap-2">
               {numbers.map((item) => (

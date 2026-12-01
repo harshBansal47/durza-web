@@ -41,7 +41,6 @@ function fakeCard(): CreditCard {
         verified_at: "2026-11-01T00:00:00Z",
       },
     ],
-    editorial: null,
   };
 }
 
