@@ -290,3 +290,16 @@ export function sortCards(cards: CreditCard[]): CreditCard[] {
 /** Needs are authored only; no keyword, payout or card fact can create one. */
 
 
+export function slugify(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function groupByIssuer(cards: CreditCard[]): [string, CreditCard[]][] {
+  const m = new Map<string, CreditCard[]>();
+  for (const c of sortCards(cards)) {
+    const k = c.issuer.name;
+    if (!m.has(k)) m.set(k, []);
+    m.get(k)!.push(c);
+  }
+  return [...m];
+}

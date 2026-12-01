@@ -2,7 +2,6 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import CardDisclosure from "@/components/credit-cards/CardDisclosure";
 import CardArt from "@/components/credit-cards/CardArt";
 import CreditCardCta from "@/components/credit-cards/CreditCardCta";
-import DisclosureInline from "@/components/credit-cards/DisclosureInline";
 import FactGroups from "@/components/credit-cards/FactGroups";
 import KeyNumbers from "@/components/credit-cards/KeyNumbers";
 import StickyApplyBar from "@/components/credit-cards/StickyApplyBar";
@@ -31,7 +30,6 @@ export default function CreditCardDetail({ card }: { card: CreditCard }) {
             <KeyNumbers card={card} />
             <div className="mt-6">
               <CreditCardCta card={card} placement="card-page-hero" />
-              <DisclosureInline />
             </div>
           </div>
         </div>

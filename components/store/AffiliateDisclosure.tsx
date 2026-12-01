@@ -5,8 +5,7 @@
 export default function AffiliateDisclosure() {
   return (
     <p className="text-[11px] leading-4 text-ink-soft">
-      Durza may earn a commission when you shop through some of our links. This
-      never changes your price or the offers shown to you.
+      Durza is an affiliate site, our links does not incur any extra cost to you.
     </p>
   );
 }

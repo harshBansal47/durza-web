@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import CreditCardTile from "@/components/credit-cards/CreditCardTile";
+import IssuerRail from "@/components/credit-cards/IssuerRail";
+import SectionGrid from "@/components/credit-cards/SectionGrid";
 import PageTitle from "@/components/ui/PageTitle";
 import { listAllCreditCards } from "@/lib/credit-card-catalog";
-import { sortCards } from "@/lib/credit-cards";
+import { groupByIssuer, slugify, sortCards } from "@/lib/credit-cards";
 import { absoluteUrl } from "@/lib/seo";
 
 export const revalidate = 300;
 
-const DESCRIPTION = "Informational credit-card details in India.";
+type Props = { searchParams: Promise<{ issuer?: string }> };
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Credit Cards | Durza",
-    description: DESCRIPTION,
+    description: "Informational credit-card details in India.",
     alternates: { canonical: "/credit-cards" },
-    openGraph: { title: "Credit Cards | Durza", description: DESCRIPTION, url: absoluteUrl("/credit-cards"), type: "website" },
+    openGraph: { title: "Credit Cards | Durza", description: "Informational credit-card details in India.", url: absoluteUrl("/credit-cards"), type: "website" },
   };
 }
 
-export default async function CreditCardsPage() {
-  const cards = (await listAllCreditCards().catch(() => ({ items: [], total: 0 }))).items;
-  const ordered = sortCards(cards);
+export default async function CreditCardsPage({ searchParams }: Props) {
+  const q = await searchParams;
+  let cards = (await listAllCreditCards().catch(() => ({ items: [], total: 0 }))).items;
+  if (q.issuer) cards = cards.filter((c) => slugify(c.issuer.name) === q.issuer);
+  const sections = groupByIssuer(cards);
   return (
     <div className="hx-portal lx mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
       <section className="rounded-[2rem] border border-ledger-line bg-[#faf7f2] px-5 py-8 sm:px-10 sm:py-12">
@@ -36,13 +38,17 @@ export default async function CreditCardsPage() {
           No cards are available yet.
         </p>
       ) : (
-        <section className="mt-12">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ordered.map((card, index) => (
-              <CreditCardTile key={card.id} card={card} src="hub-grid" priority={index === 0} />
-            ))}
-          </div>
-        </section>
+        <>
+          <IssuerRail sections={sections.map(([name, cs]) => ({ name, count: cs.length }))} />
+          {sections.map(([issuer, cs]) => (
+            <section key={issuer} id={`issuer-${slugify(issuer)}`} className="mt-12 scroll-mt-32">
+              <h2 className="font-serif text-2xl text-ink">
+                {issuer} <span className="ml-2 text-sm text-ink-soft">{cs.length} cards</span>
+              </h2>
+              <SectionGrid cards={cs} initial={6} />
+            </section>
+          ))}
+        </>
       )}
     </div>
   );
