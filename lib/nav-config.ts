@@ -27,14 +27,6 @@ export const SITE_NAV: readonly SiteNavItem[] = [
   { label: "Collections", href: "/collections", tier: 3 },
   { label: "Bank & card offers", href: "/bank-offers", tier: 3 },
   { label: "Credit cards", href: "/credit-cards", tier: 3 },
-  {
-    label: "Black Friday 2026",
-    href: "/black-friday",
-    tier: 3,
-    icon: "sparkles",
-    badge: "Seasonal",
-    seasonal: true,
-  },
   { label: "How we research", href: "/methodology", tier: 3, icon: "shield" },
   { label: "Saved", href: "/saved", tier: 3, icon: "bookmark" },
 ] as const;
