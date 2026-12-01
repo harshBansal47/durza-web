@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import CreditCardDetail from "@/components/credit-cards/CreditCardDetail";
 import { api } from "@/lib/api";
+import { listAllCreditCards } from "@/lib/credit-card-catalog";
 import { cardDescription } from "@/lib/credit-cards";
 import { creditCardOrNotFound } from "@/lib/credit-card-pages";
 import { absoluteUrl } from "@/lib/seo";
@@ -39,13 +40,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CreditCardPage({ params }: Props) {
   const { slug } = await params;
   const card = await loadCard(slug);
+  const all = await listAllCreditCards().catch(() => ({ items: [], total: 0 }));
+  const related = all.items.filter((item) => item.id !== card.id && item.issuer.slug === card.issuer.slug).slice(0, 6);
   const path = `/credit-cards/${card.slug}`;
   const description = cardDescription(card) ?? undefined;
   const webPage = { "@context": "https://schema.org", "@type": "WebPage", "@id": absoluteUrl(path), url: absoluteUrl(path), name: card.name, description };
   return (
     <>
       <JsonLd data={webPage} />
-      <CreditCardDetail card={card} />
+      <CreditCardDetail card={card} related={related} />
     </>
   );
 }

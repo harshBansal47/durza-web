@@ -2,13 +2,14 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import CardDisclosure from "@/components/credit-cards/CardDisclosure";
 import CardArt from "@/components/credit-cards/CardArt";
 import CreditCardCta from "@/components/credit-cards/CreditCardCta";
+import CreditCardTile from "@/components/credit-cards/CreditCardTile";
 import FactGroups from "@/components/credit-cards/FactGroups";
 import KeyNumbers from "@/components/credit-cards/KeyNumbers";
 import StickyApplyBar from "@/components/credit-cards/StickyApplyBar";
 import PageTitle from "@/components/ui/PageTitle";
 import { summarySentence, type CreditCard } from "@/lib/credit-cards";
 
-export default function CreditCardDetail({ card }: { card: CreditCard }) {
+export default function CreditCardDetail({ card, related = [] }: { card: CreditCard; related?: CreditCard[] }) {
   const sentence = summarySentence(card);
   return (
     <>
@@ -36,6 +37,17 @@ export default function CreditCardDetail({ card }: { card: CreditCard }) {
         <div className="mt-10">
           <FactGroups card={card} />
         </div>
+        {related.length > 0 && (
+          <section className="mt-12">
+            <h2 className="font-serif text-2xl font-medium text-ink">Other {card.issuer.name} cards</h2>
+            <p className="mt-2 text-xs text-ink-soft">Listed by name, not a recommendation.</p>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <CreditCardTile key={item.id} card={item} src="card-page-hero" />
+              ))}
+            </div>
+          </section>
+        )}
         <div className="mt-10 max-w-3xl">
           <CardDisclosure />
         </div>
