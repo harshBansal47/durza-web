@@ -173,7 +173,7 @@ export default async function DealsFeedSection({
       <FilterLayout mobileDrawer mobileTrigger="none" panel={filterPanel}>
         <div className="lx-results-head mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-ledger-line pb-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+            <p className="eyebrow text-ink-soft">
               {total} deal{total === 1 ? "" : "s"}
               {total > 0 ? (
                 <span className="hidden md:inline">{` · page ${page} of ${pages}`}</span>
@@ -197,8 +197,8 @@ export default async function DealsFeedSection({
             {showcaseFallbackStores.length > 0 && (
               <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {showcaseFallbackStores.map((s) => (
-                  <Link key={s.id} href={`/stores/${s.slug}`} className="rounded-2xl border border-ledger-line bg-white p-4 shadow-sm transition hover:border-inkblue/30 hover:shadow-md">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-durza-deep">Official Store Guide</p>
+                  <Link key={s.id} href={`/stores/${s.slug}`} className="surface p-4 transition hover:border-inkblue/30 hover:shadow-md">
+                    <p className="eyebrow">Official Store Guide</p>
                     <p className="mt-2 font-serif text-lg font-extrabold text-ink">{formatStoreDisplayName(s)} Buying Guide &amp; Perks</p>
                     <p className="mt-1 text-sm text-ink-soft">This brand uses an editorial store page instead of coupon-feed rows. Browse its live perks, buying advice, and tracked store links.</p>
                     <span className="mt-3 inline-block text-sm font-semibold text-inkblue">Open store guide →</span>

@@ -25,7 +25,7 @@ export default function EditorialByline({
   const checked = formatDate(checkedAt);
 
   return (
-    <div className="mt-5 rounded-2xl border border-ledger-line bg-white p-4">
+    <div className="surface mt-5 p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-soft">
         <span className="inline-flex items-center gap-2 font-semibold text-ink">
           {author.avatarUrl && (

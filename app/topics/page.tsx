@@ -85,7 +85,7 @@ export default async function TopicsIndexPage() {
       <section aria-labelledby="topic-grid-heading" className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-durza-deep">
+            <p className="eyebrow">
               By decision
             </p>
             <h2 id="topic-grid-heading" className="mt-1 font-serif text-2xl font-extrabold text-ink sm:text-3xl">
@@ -106,7 +106,7 @@ export default async function TopicsIndexPage() {
       <section aria-labelledby="topic-picks-heading" className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-durza-deep">
+            <p className="eyebrow">
               Across every topic
             </p>
             <h2 id="topic-picks-heading" className="mt-1 font-serif text-2xl font-extrabold text-ink sm:text-3xl">

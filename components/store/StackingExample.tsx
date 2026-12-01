@@ -27,22 +27,22 @@ export default function StackingExample({
   note: string;
 }) {
   return (
-    <div className="rounded-2xl border border-ledger-line bg-white p-5 sm:p-6">
+    <div className="surface p-5 sm:p-6">
       <div className="flex items-center gap-2">
         <Sparkles aria-hidden="true" className="h-5 w-5 text-accent" strokeWidth={2} />
         <h2 className="text-lg font-bold text-ink">{title}</h2>
       </div>
       <p className="mt-2 text-sm leading-6 text-ink-soft">{lead}</p>
-      <div className="mt-4 overflow-hidden rounded-xl border border-slate-100">
+      <div className="mt-4 overflow-hidden rounded-xl border border-ledger-line">
         <table className="w-full text-sm">
           <tbody>
             {lines.map((line) => (
-              <tr key={line.label} className="border-b border-slate-100 last:border-b-0">
+              <tr key={line.label} className="border-b border-ledger-line last:border-b-0">
                 <th scope="row" className="px-3 py-2 text-left font-normal text-ink-soft sm:px-4">{line.label}</th>
                 <td className="px-3 py-2 text-right font-medium text-ink sm:px-4">{line.value}</td>
               </tr>
             ))}
-            <tr className="bg-slate-50">
+            <tr className="bg-paper-alt">
               <th scope="row" className="px-3 py-2 text-left font-semibold text-ink sm:px-4">{total.label}</th>
               <td className="px-3 py-2 text-right font-bold text-ink sm:px-4">{total.value}</td>
             </tr>

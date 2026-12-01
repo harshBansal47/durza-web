@@ -106,7 +106,7 @@ export async function RelatedOffers({
       <div className="space-y-3">
         {related.map((c) => (
           <Link key={c.id} href={`/coupons/${c.slug}`} className="block">
-            <div className="lift flex items-start gap-3 rounded-2xl border border-ledger-line bg-white p-3">
+            <div className="surface lift flex items-start gap-3 p-3">
               {storeLogo ? (
                 <Image
                   src={storeLogo}

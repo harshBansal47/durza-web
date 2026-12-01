@@ -22,7 +22,7 @@ export default function BabyGearFinderPage() {
             key={f}
             type="button"
             onClick={() => setFilter(f)}
-            className={`rounded-full px-4 py-2 text-sm font-medium ${filter === f ? "bg-accent text-white" : "bg-gray-100 text-ink-soft"}`}
+            className={`rounded-full px-4 py-2 text-sm font-medium ${filter === f ? "bg-accent text-white" : "bg-paper-alt text-ink-soft"}`}
           >
             {f}
           </button>

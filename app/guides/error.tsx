@@ -10,11 +10,11 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <div className="mx-auto max-w-lg rounded-3xl border border-[#141413]/10 bg-white p-8 text-center">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8a4b12]">
+      <div className="mx-auto max-w-lg rounded-3xl border border-ink/10 bg-white p-8 text-center">
+        <p className="eyebrow text-[#8a4b12]">
           Guides unavailable
         </p>
-        <h1 className="mt-2 font-serif text-2xl font-extrabold text-[#141413]">
+        <h1 className="mt-2 font-display text-2xl font-extrabold text-ink">
           We couldn&apos;t load the guide list
         </h1>
         <p className="mt-2 text-sm leading-6 text-[#5a564f]">
@@ -24,13 +24,13 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           <button
             type="button"
             onClick={reset}
-            className="rounded-full bg-[#141413] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3f3b35]"
+            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3f3b35]"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="rounded-full border border-[#141413]/15 px-5 py-2.5 text-sm font-semibold text-[#141413] transition hover:bg-[#f3efe8]"
+            className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-[#f3efe8]"
           >
             Go home
           </Link>

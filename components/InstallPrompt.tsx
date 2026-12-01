@@ -83,7 +83,7 @@ export default function InstallPrompt() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 z-50 sm:left-auto sm:right-4 sm:max-w-sm">
-      <div className="rounded-2xl border border-ledger-line bg-white p-4 shadow-[var(--shadow-overlay)]">
+      <div className="surface p-4 shadow-[var(--shadow-overlay)]">
         <div className="flex items-start gap-3">
           <LogoMark size={40} />
           <div className="flex-1">

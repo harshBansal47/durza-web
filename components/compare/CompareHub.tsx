@@ -77,8 +77,8 @@ export default function CompareHub({ items }: { items: ContentPage[] }) {
               className={[
                 "rounded-full border px-4 py-2 text-sm font-medium transition",
                 selected
-                  ? "border-[#141413] bg-[#141413] text-white"
-                  : "border-[#141413]/15 bg-white text-[#141413] hover:border-[#141413]/35 hover:bg-[#f3efe8]",
+                  ? "border-ink bg-ink text-white"
+                  : "border-ink/15 bg-white text-ink hover:border-ink/35 hover:bg-[#f3efe8]",
               ].join(" ")}
             >
               {category}
@@ -88,30 +88,30 @@ export default function CompareHub({ items }: { items: ContentPage[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-[#141413]/10 bg-white p-6 text-sm text-[#5a564f]">
+        <p className="mt-8 rounded-2xl border border-ink/10 bg-white p-6 text-sm text-[#5a564f]">
           No comparisons are available in this category yet.
         </p>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {filtered.map((item) => (
-            <article key={item.slug} className="group overflow-hidden rounded-3xl border border-[#141413]/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <article key={item.slug} className="group overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
               <Link href={`/compare/${item.slug}`} className="block">
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#f3efe8]">
                   <Image src={item.heroImage} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover transition duration-300 group-hover:scale-[1.02]" />
                 </div>
                 <div className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full bg-[#f3efe8] px-2.5 py-1 font-semibold text-[#141413]">{item.category}</span>
+                    <span className="rounded-full bg-[#f3efe8] px-2.5 py-1 font-semibold text-ink">{item.category}</span>
                     {item.updatedLabel ? (
-                      <span className="rounded-full border border-[#141413]/10 px-2.5 py-1 font-medium text-[#5a564f]">{item.updatedLabel}</span>
+                      <span className="rounded-full border border-ink/10 px-2.5 py-1 font-medium text-[#5a564f]">{item.updatedLabel}</span>
                     ) : null}
                   </div>
                   {item.vsLabel ? (
-                    <div className="mt-3 inline-flex items-center rounded-md border border-[#141413]/10 bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#141413]">
+                    <div className="mt-3 inline-flex items-center rounded-md border border-ink/10 bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ink">
                       VS · {item.vsLabel}
                     </div>
                   ) : null}
-                  <h2 className="mt-3 text-lg font-semibold leading-snug text-[#141413]">
+                  <h2 className="mt-3 text-lg font-semibold leading-snug text-ink">
                     {item.title}
                   </h2>
                   <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#5a564f] sm:text-base">{item.summary}</p>

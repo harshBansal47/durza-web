@@ -39,7 +39,7 @@ function Intro({ narrow = false }: { narrow?: boolean }) {
 
 function Card() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-ledger-line bg-white">
+    <div className="surface overflow-hidden">
       <Skeleton className="h-36 w-full !rounded-none" />
       <div className="space-y-3 p-4">
         <Skeleton className="h-5 w-4/5" />
@@ -71,7 +71,7 @@ export function TileGridSkeleton({ label = "Loading categories", tiles = 12 }: {
       <Intro narrow />
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {Array.from({ length: tiles }).map((_, i) => (
-          <div key={i} className="flex items-center gap-3 rounded-2xl border border-ledger-line bg-white p-4">
+          <div key={i} className="surface flex items-center gap-3 p-4">
             <Skeleton className="h-10 w-10 shrink-0 !rounded-xl" />
             <Skeleton className="h-4 w-24" />
           </div>
@@ -117,7 +117,7 @@ export function ResultsSkeleton({ label = "Loading results", rows = 6 }: { label
       </div>
       <div className="mt-6 grid gap-3 lg:grid-cols-2">
         {Array.from({ length: rows }).map((_, i) => (
-          <div key={i} className="flex gap-3 rounded-2xl border border-ledger-line bg-white p-4">
+          <div key={i} className="surface flex gap-3 p-4">
             <Skeleton className="h-16 w-16 shrink-0" />
             <div className="min-w-0 flex-1 space-y-2">
               <Skeleton className="h-5 w-4/5" />

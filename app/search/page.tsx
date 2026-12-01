@@ -102,7 +102,7 @@ function SuggestedSearches({
     <div className="mt-10 grid gap-8 sm:grid-cols-2">
       {storeSuggestions.length > 0 && (
         <section aria-label="Popular stores">
-          <h2 className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">Popular stores</h2>
+          <h2 className="eyebrow text-ink-soft">Popular stores</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {storeSuggestions.map((s) => (
               <li key={s.href}>
@@ -116,7 +116,7 @@ function SuggestedSearches({
       )}
       {categorySuggestions.length > 0 && (
         <section aria-label="Popular categories">
-          <h2 className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">Popular categories</h2>
+          <h2 className="eyebrow text-ink-soft">Popular categories</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {categorySuggestions.map((s) => (
               <li key={s.href}>
@@ -237,7 +237,7 @@ async function Results({ sp, filters, stores, categories }: ResultsProps) {
     >
       <div className="border-b border-ledger-line pb-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <h1 className="font-serif text-2xl text-ink">
+          <h1 className="font-display text-2xl text-ink">
             {total} result{total === 1 ? "" : "s"} for “{query}”
           </h1>
           <SortControl />

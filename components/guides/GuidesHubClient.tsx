@@ -93,8 +93,8 @@ export default function GuidesHubClient({ items }: { items: GuideHubItem[] }) {
                   className={[
                     "rounded-full border px-4 py-2 text-sm font-medium transition",
                     selected
-                      ? "border-[#141413] bg-[#141413] text-white"
-                      : "border-[#141413]/15 bg-white text-[#141413] hover:border-[#141413]/35 hover:bg-[#f3efe8]",
+                      ? "border-ink bg-ink text-white"
+                      : "border-ink/15 bg-white text-ink hover:border-ink/35 hover:bg-[#f3efe8]",
                   ].join(" ")}
                 >
                   {label}
@@ -107,16 +107,16 @@ export default function GuidesHubClient({ items }: { items: GuideHubItem[] }) {
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => (
-            <article key={item.slug} className="group overflow-hidden rounded-3xl border border-[#141413]/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <article key={item.slug} className="group overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
               <Link href={item.href} className="block">
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#f3efe8]">
                   <Image src={item.coverImage} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-300 group-hover:scale-[1.02]" />
                 </div>
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full bg-[#f3efe8] px-2.5 py-1 font-semibold text-[#141413]">{item.categoryLabel}</span>
+                    <span className="rounded-full bg-[#f3efe8] px-2.5 py-1 font-semibold text-ink">{item.categoryLabel}</span>
                     {item.updatedLabel && (
-                      <span className="rounded-full border border-[#141413]/10 px-2.5 py-1 font-medium text-[#5a564f]">Updated {item.updatedLabel}</span>
+                      <span className="rounded-full border border-ink/10 px-2.5 py-1 font-medium text-[#5a564f]">Updated {item.updatedLabel}</span>
                     )}
                     {item.checkedLabel && (
                       <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-medium text-emerald-800">Facts checked {item.checkedLabel}</span>
@@ -138,19 +138,19 @@ export default function GuidesHubClient({ items }: { items: GuideHubItem[] }) {
       <section aria-labelledby="featured-guides-heading" className="mt-6">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-durza-deep">Featured</p>
+            <p className="eyebrow">Featured</p>
             <h2 id="featured-guides-heading" className="mt-1 font-serif text-2xl font-extrabold text-ink">Featured Must-Read Guides</h2>
           </div>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {featured.map((item) => (
-            <article key={item.slug} className="group overflow-hidden rounded-3xl border border-[#141413]/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <article key={item.slug} className="group overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
               <Link href={item.href} className="block">
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#f3efe8]">
                   <Image src={item.coverImage} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-300 group-hover:scale-[1.02]" />
                 </div>
                 <div className="p-4 sm:p-5">
-                  <span className="inline-flex rounded-full bg-[#f3efe8] px-2.5 py-1 text-[11px] font-semibold text-[#141413]">{item.categoryLabel}</span>
+                  <span className="inline-flex rounded-full bg-[#f3efe8] px-2.5 py-1 text-[11px] font-semibold text-ink">{item.categoryLabel}</span>
                   <h3 className="mt-3 line-clamp-2 font-serif text-lg font-extrabold leading-snug text-ink">{item.title}</h3>
                   <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink-soft">{item.summary}</p>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#8a4b12]">Read guide <ArrowRight aria-hidden="true" className="h-4 w-4" /></span>

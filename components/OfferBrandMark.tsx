@@ -27,14 +27,14 @@ export default function OfferBrandMark({ brand }: { brand: OfferBrand }) {
   return (
     <Link
       href={`/stores/${brand.slug}`}
-      className="group/brand mb-2 flex w-fit min-w-0 items-center gap-2.5 rounded-xl py-0.5 pr-1 transition-colors hover:bg-slate-50"
+      className="group/brand mb-2 flex w-fit min-w-0 items-center gap-2.5 rounded-xl py-0.5 pr-1 transition-colors hover:bg-paper-alt"
       aria-label={`${brand.name} store hub`}
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-ledger-line bg-white">
         {!logo || failed ? (
           <span
             aria-hidden="true"
-            className="flex h-full w-full items-center justify-center rounded-lg bg-slate-900 text-sm font-bold tracking-tight text-white"
+            className="flex h-full w-full items-center justify-center rounded-lg bg-ink text-sm font-bold tracking-tight text-white"
           >
             {storeInitials(brand.name)}
           </span>
@@ -50,12 +50,12 @@ export default function OfferBrandMark({ brand }: { brand: OfferBrand }) {
         )}
       </span>
 
-      <span className="truncate text-xs font-semibold text-slate-700 transition-colors group-hover/brand:text-indigo-600">
+      <span className="truncate text-xs font-semibold text-ink-soft transition-colors group-hover/brand:text-indigo-600">
         {brand.name}
       </span>
       <ArrowRight
         aria-hidden="true"
-        className="h-3 w-3 shrink-0 text-slate-400 transition-transform duration-150 group-hover/brand:translate-x-0.5 group-hover/brand:text-indigo-600"
+        className="h-3 w-3 shrink-0 text-ink-soft/70 transition-transform duration-150 group-hover/brand:translate-x-0.5 group-hover/brand:text-indigo-600"
         strokeWidth={2}
       />
     </Link>

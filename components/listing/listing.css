@@ -8,18 +8,9 @@
   touching their markup or behaviour; the rules below then change shape and type.
   Nothing here applies outside a `.lx` wrapper, so other pages are unchanged.
 */
-.lx {
-  --color-ink: #1c1610;
-  --color-ink-soft: #5c5347;
-  --color-ledger-line: rgba(28, 22, 16, 0.1);
-  --color-paper: #fffdfa;
-  --color-warm-paper: #fffdfa;
-  --color-paper-alt: #fff3e6;
-  --color-accent: #c2410c;
-  --color-inkblue: #c2410c;
-  --color-accent-faint: #fff1e8;
-  --color-accent-soft: #fdba74;
-}
+/* .lx used to re-point the tokens at the warm palette. That palette is now the site default, so
+   this is intentionally empty; the class is kept so existing page roots keep working. */
+.lx {}
 
 /* ---------- hero header ---------- */
 .lx-hero { margin-bottom: 28px; }

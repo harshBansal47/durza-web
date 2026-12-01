@@ -39,8 +39,8 @@ function headingId(label: string): string {
 export function AudienceBlock({ forWho, skipIf }: { forWho: string[]; skipIf?: string[] }) {
   return (
     <section className="my-8 grid gap-4 sm:grid-cols-2">
-      <div className="rounded-2xl border border-ledger-line bg-paper-raised p-5">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-verified">Best for</p>
+      <div className="surface p-5">
+        <p className="eyebrow text-verified">Best for</p>
         <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-soft">
           {asStringArray(forWho).map((item, i) => (
             <li key={i}>{renderInline(item)}</li>
@@ -48,8 +48,8 @@ export function AudienceBlock({ forWho, skipIf }: { forWho: string[]; skipIf?: s
         </ul>
       </div>
       {asStringArray(skipIf).length ? (
-        <div className="rounded-2xl border border-ledger-line bg-paper-raised p-5">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-durza-deep">Skip if</p>
+        <div className="surface p-5">
+          <p className="eyebrow">Skip if</p>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-soft">
             {asStringArray(skipIf).map((item, i) => (
               <li key={i}>{renderInline(item)}</li>
@@ -75,7 +75,7 @@ export function VerdictBlock({
   const label = variant === "answer10s" ? "Answer in 10 seconds" : "The short answer";
   return (
     <aside className="my-8 rounded-2xl border border-verified/20 bg-verified-soft p-5">
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-verified">{label}</p>
+      <p className="eyebrow text-verified">{label}</p>
       {heading ? <p className="mt-2 font-serif text-lg font-semibold text-ink">{renderInline(heading)}</p> : null}
       {body ? <p className="mt-2 text-base leading-7 text-ink">{renderInline(body)}</p> : null}
       {ctas && ctas.length ? (
@@ -110,7 +110,7 @@ export function ProseBlock({
       {heading ? (
         <Heading className={level === "3" ? "mt-6 font-sans text-lg font-semibold text-ink" : "mt-8 font-serif text-2xl font-extrabold text-ink"}>
           {renderInline(heading)}
-          {badge ? <span className="ml-2 rounded-full bg-accent-faint px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-durza-deep">{badge}</span> : null}
+          {badge ? <span className="eyebrow ml-2 rounded-full bg-accent-faint px-2 py-0.5">{badge}</span> : null}
         </Heading>
       ) : null}
       {asStringArray(paragraphs).map((p, i) => (
@@ -142,7 +142,7 @@ export function CalloutBlock({ tone, title, text, body }: { tone?: string; title
   const cls = CALLOUT_TONE[tone ?? "info"] ?? CALLOUT_TONE.info;
   return (
     <aside className={`my-6 rounded-xl border px-4 py-3 ${cls}`}>
-      {title ? <p className="font-mono text-[10px] font-bold uppercase tracking-widest">{title}</p> : null}
+      {title ? <p className="eyebrow">{title}</p> : null}
       <p className="mt-1 text-sm leading-6">{renderInline(body ?? text ?? "")}</p>
     </aside>
   );
@@ -167,7 +167,7 @@ export function TableBlock({
     <figure className="my-6" id={id ?? undefined}>
       <div className="overflow-x-auto rounded-xl border border-ledger-line bg-paper-raised">
         <table className="w-full border-collapse text-sm text-ink-soft" data-table>
-          {caption ? <caption className="px-4 py-3 text-left font-mono text-[10px] font-bold uppercase tracking-widest text-ink-soft">{renderInline(caption)}</caption> : null}
+          {caption ? <caption className="eyebrow px-4 py-3 text-left text-ink-soft">{renderInline(caption)}</caption> : null}
           {cols.length ? (
             <thead>
               <tr className="border-b border-ledger-line bg-paper-alt text-left">
@@ -201,7 +201,7 @@ export function KeyValueBlock({ items }: { items: { label: string; value: string
     <dl className="my-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-ledger-line bg-paper-raised p-4 text-sm">
       {items.map((item, i) => (
         <div key={i} className="contents">
-          <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink-soft">{item.label}</dt>
+          <dt className="eyebrow text-ink-soft">{item.label}</dt>
           <dd className="text-ink">{renderInline(item.value)}</dd>
         </div>
       ))}
@@ -213,11 +213,11 @@ export function ProsConsBlock({ pros, cons }: { pros: string[]; cons: string[] }
   return (
     <section className="my-8 grid gap-4 sm:grid-cols-2">
       <div className="rounded-2xl border border-verified/20 bg-verified-soft p-5">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-verified">Pros</p>
+        <p className="eyebrow text-verified">Pros</p>
         <ul className="mt-3 space-y-2 text-sm leading-6 text-ink">{asStringArray(pros).map((p, i) => <li key={i}>{renderInline(p)}</li>)}</ul>
       </div>
       <div className="rounded-2xl border border-accent/30 bg-accent-faint p-5">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-durza-deep">Cons</p>
+        <p className="eyebrow">Cons</p>
         <ul className="mt-3 space-y-2 text-sm leading-6 text-ink">{asStringArray(cons).map((c, i) => <li key={i}>{renderInline(c)}</li>)}</ul>
       </div>
     </section>
@@ -259,7 +259,7 @@ export function StatusLedgerBlock({
         <tbody>
           {rows.map((row, i) => (
             <tr key={i} className="border-t border-ledger-line align-top first:border-t-0">
-              <th className="px-4 py-3 text-left font-mono text-[11px] font-semibold uppercase tracking-wide text-ink">{row.label}</th>
+              <th className="eyebrow px-4 py-3 text-left text-ink">{row.label}</th>
               <td className="px-4 py-3 text-ink">{renderInline(row.value)}</td>
               {row.status ? (
                 <td className="px-4 py-3">
@@ -312,7 +312,7 @@ export function OfferCardsBlock({
       {heading ? <h2 className="mt-8 font-serif text-2xl font-extrabold text-ink">{renderInline(heading)}</h2> : null}
       <div className="my-4 grid gap-4 sm:grid-cols-2">
         {items.map((item, i) => (
-          <div key={i} className="rounded-2xl border border-ledger-line bg-paper-raised p-5">
+          <div key={i} className="surface p-5">
             <p className="font-serif text-lg font-semibold text-ink">{item.store}</p>
             <ul className="mt-3 space-y-1 text-sm leading-6 text-ink-soft">{asStringArray(item.points).map((p, j) => <li key={j}>{renderInline(p)}</li>)}</ul>
             <a href={item.href} {...(item.href.startsWith("/go/") ? { target: "_blank", rel: "sponsored nofollow noopener noreferrer" } : {})} className="mt-4 inline-block rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-paper-raised hover:bg-ink-soft">{item.ctaLabel}</a>
@@ -325,7 +325,7 @@ export function OfferCardsBlock({
 
 export function ProductLinksBlock({ items }: { items: { label: string; href: string; note?: string }[] }) {
   return (
-    <div className="my-6 rounded-2xl border border-ledger-line bg-paper-raised p-5">
+    <div className="surface my-6 p-5">
       <ul className="space-y-2 text-sm leading-6 text-ink-soft">
         {items.map((item, i) => (
           <li key={i}>
@@ -357,16 +357,16 @@ export function VerificationBlock({
     return <li key={key}>{String(v)}</li>;
   };
   return (
-    <section className="my-8 rounded-2xl border border-ledger-line bg-paper-raised p-5">
+    <section className="surface my-8 p-5">
       <h2 className="font-serif text-xl font-semibold text-ink">What we verified, and what we did not</h2>
       {checkedAt ? <p className="mt-1 font-mono text-xs text-ink-soft">Checked {checkedAt}</p> : null}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-verified">Verified</p>
+          <p className="eyebrow text-verified">Verified</p>
           <ul className="mt-2 space-y-1 text-sm leading-6 text-ink-soft">{asStringArray(verified).length ? verified.map(renderItem) : <li>—</li>}</ul>
         </div>
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-durza-deep">Not verified</p>
+          <p className="eyebrow">Not verified</p>
           <ul className="mt-2 space-y-1 text-sm leading-6 text-ink-soft">{asStringArray(notVerified).length ? notVerified.map(renderItem) : <li>—</li>}</ul>
         </div>
       </div>
@@ -378,7 +378,7 @@ export function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
   return (
     <section className="my-8" aria-labelledby="faq-heading">
       <h2 id="faq-heading" className="font-serif text-2xl font-extrabold text-ink">Frequently asked questions</h2>
-      <div className="mt-4 divide-y divide-ledger-line rounded-2xl border border-ledger-line bg-paper-raised">
+      <div className="surface mt-4 divide-y divide-ledger-line">
         {items.map((item, i) => (
           <details key={i} className="group px-5 py-4" open={i === 0}>
             <summary className="cursor-pointer list-none font-semibold text-ink">{renderInline(item.q)}</summary>
@@ -418,7 +418,7 @@ export function RelatedBlock({ groups }: { groups: { label: string; links: { tit
       <div className="mt-4 grid gap-6 sm:grid-cols-2">
         {groups.map((group, i) => (
           <div key={i}>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-durza-deep">{group.label}</p>
+            <p className="eyebrow">{group.label}</p>
             <ul className="mt-2 space-y-1 text-sm leading-6 text-ink-soft">
               {group.links.map((link, j) => <li key={j}><a href={link.href} className="text-inkblue underline">{link.title}</a></li>)}
             </ul>

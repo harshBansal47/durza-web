@@ -30,7 +30,7 @@ describe("page skeletons", () => {
 
   it("draws the requested number of cards", () => {
     const { container } = render(<ListingSkeleton cards={4} />);
-    expect(container.querySelectorAll(".rounded-2xl.border")).toHaveLength(4);
+    expect(container.querySelectorAll(".surface")).toHaveLength(4);
   });
 });
 

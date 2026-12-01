@@ -33,7 +33,7 @@ export default function SectionHead({
         >
           {title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:text-base">
           {description}
         </p>
       </div>

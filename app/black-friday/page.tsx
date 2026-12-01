@@ -187,7 +187,7 @@ export default async function BlackFridayPage() {
       <Breadcrumbs items={crumbs} />
 
       <header className="mt-6">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">
+        <p className="eyebrow">
           Black Friday in India
         </p>
         <PageTitle className="mt-2 leading-tight">
@@ -232,7 +232,7 @@ export default async function BlackFridayPage() {
         <p className="mt-2 text-sm leading-6 text-ink-soft">
           Calendar facts are fixed; retailer windows below are <strong>expected</strong> based on typical India sale patterns unless officially announced. Always verify dates and offers on the live store page.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-ledger-line bg-white shadow-sm">
+        <div className="surface mt-4 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
             <thead className="bg-paper text-ink">
               <tr>
@@ -282,7 +282,7 @@ export default async function BlackFridayPage() {
       </div>
 
       <section className="mt-8 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6" aria-labelledby="bf-verdicts-heading">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-800">Side-by-Side Black Friday Verdicts</p>
+        <p className="eyebrow text-amber-800">Side-by-Side Black Friday Verdicts</p>
         <h2 id="bf-verdicts-heading" className="mt-2 font-serif text-xl font-bold text-ink">Compare the real trade-offs before checkout</h2>
         <ul className="mt-4 space-y-3 text-sm sm:text-base">
           <li>
@@ -302,7 +302,7 @@ export default async function BlackFridayPage() {
 
       <section className="mt-10" aria-labelledby="bf-categories-heading">
         <div className="mb-5">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">What to watch</p>
+          <p className="eyebrow">What to watch</p>
           <h2 id="bf-categories-heading" className="mt-1 font-serif text-2xl font-bold text-ink">Categories worth your time</h2>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -326,7 +326,7 @@ export default async function BlackFridayPage() {
       {dedupedOffers.length > 0 && (
         <section className="mt-10" aria-labelledby="bf-live-heading">
           <div className="mb-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">Live right now</p>
+            <p className="eyebrow">Live right now</p>
             <h2 id="bf-live-heading" className="mt-1 font-serif text-2xl font-bold text-ink">Current offers on tracked stores</h2>
             <p className="mt-1 text-sm text-ink-soft">
               One top live offer per store (up to 8 unique stores). Each card shows the offer type, a check date when available, and the store.
@@ -391,7 +391,7 @@ export default async function BlackFridayPage() {
       {featuredStores.length > 0 && (
         <section className="mt-10" aria-labelledby="bf-stores-heading">
           <div className="mb-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">Stores to bookmark</p>
+            <p className="eyebrow">Stores to bookmark</p>
             <h2 id="bf-stores-heading" className="mt-1 font-serif text-2xl font-bold text-ink">Stores that run Black Friday deals</h2>
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
@@ -419,7 +419,7 @@ export default async function BlackFridayPage() {
         </section>
       )}
 
-      <section className="mt-10 rounded-2xl border border-ledger-line bg-paper-raised p-5 sm:p-6" aria-labelledby="bf-stacking-heading">
+      <section className="surface mt-10 p-5 sm:p-6" aria-labelledby="bf-stacking-heading">
         <div className="flex items-start gap-4">
           <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-inkblue/10 text-inkblue">
             <IndianRupee className="h-5 w-5" aria-hidden="true" />
@@ -458,7 +458,7 @@ export default async function BlackFridayPage() {
 
       <section className="mt-10" aria-labelledby="bf-faq-heading">
         <h2 id="bf-faq-heading" className="font-serif text-2xl font-bold text-ink">Frequently asked questions</h2>
-        <dl className="mt-4 divide-y divide-ledger-line rounded-2xl border border-ledger-line bg-white px-5">
+        <dl className="surface mt-4 divide-y divide-ledger-line px-5">
           {FAQS.map((faq) => (
             <div key={faq.question} className="py-4">
               <dt className="font-semibold text-ink">{faq.question}</dt>

@@ -20,7 +20,7 @@ function FeaturedStoreCard({ store }: { store: Store }) {
   return (
     <Link
       href={`/stores/${store.slug}`}
-      className="group flex items-center gap-3 rounded-2xl border border-ledger-line bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-inkblue/30 hover:shadow-md"
+      className="surface group flex items-center gap-3 p-4 transition hover:-translate-y-0.5 hover:border-inkblue/30 hover:shadow-md"
     >
       <span className="relative flex h-12 w-12 shrink-0 items-center justify-center">
         <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full border border-ledger-line bg-paper font-serif text-sm text-ink-soft">
@@ -116,7 +116,7 @@ export default function StoresDirectoryClient({ stores }: { stores: Store[] }) {
       {query.trim() === "" && featured.length > 0 && (
         <section aria-labelledby="featured-stores-heading" className="mb-10">
           <div className="mb-4">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-durza-deep">Spotlight</p>
+            <p className="eyebrow">Spotlight</p>
             <h2 id="featured-stores-heading" className="mt-1 font-serif text-2xl font-extrabold text-ink">Featured Official Stores</h2>
             <p className="mt-1 text-sm text-ink-soft">Flagship brand hubs and official storefront guides on Durza.</p>
           </div>
@@ -152,7 +152,7 @@ export default function StoresDirectoryClient({ stores }: { stores: Store[] }) {
           {letters.map((letter) => (
             <section key={letter} id={`letter-${letter}`} className="scroll-mt-28">
               <h2 className="mb-4 flex items-baseline gap-2.5">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-ink">
+                <span className="eyebrow text-ink">
                   {letter === "#" ? "Others" : letter}
                 </span>
                 <span className="text-[11px] text-ink-soft">

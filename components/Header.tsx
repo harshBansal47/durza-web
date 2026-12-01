@@ -98,12 +98,12 @@ export default function Header() {
       <header className="no-print">
         <div
           ref={stickyRef}
-          className={`sticky top-0 z-40 border-b border-ledger-line bg-white transition-shadow duration-300 ${
-            scrolled ? "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)]" : ""
+          className={`sticky top-0 z-40 border-b border-ledger-line bg-paper/90 backdrop-blur-md transition-shadow duration-300 ${
+            scrolled ? "shadow-[0_1px_2px_rgba(60,35,10,0.05),0_8px_24px_rgba(60,35,10,0.07)]" : ""
           }`}
         >
           {/* ROW 1 — brand, search, saved shortcut, account */}
-          <div className="mx-auto flex h-[56px] max-w-[1280px] items-center gap-2 px-4 sm:h-[60px] sm:gap-4 sm:px-6 lg:px-12">
+          <div className="mx-auto flex h-[56px] max-w-6xl items-center gap-2 px-4 sm:h-[60px] sm:gap-4 sm:px-6">
             <Link href="/" className="group flex shrink-0 items-center" aria-label="Durza home">
               <Logo
                 size={32}
@@ -147,7 +147,7 @@ export default function Header() {
           {/* ROW 2 — primary nav + the single rotating trust message */}
           <nav
             aria-label="Primary"
-            className="mx-auto flex h-[40px] max-w-[1280px] items-center justify-between border-t border-ledger-line/70 px-4 sm:px-6 lg:px-8"
+            className="mx-auto flex h-[40px] max-w-6xl items-center justify-between border-t border-ledger-line/70 px-4 sm:px-6"
           >
             <NavScrollStrip>
               {PRIMARY_NAV.map((item) => renderLink(item, "primary"))}
@@ -172,7 +172,7 @@ export default function Header() {
           aria-label="Secondary"
           className="h-[38px] border-b border-ledger-line bg-accent-faint"
         >
-          <div className="mx-auto flex h-full max-w-[1280px] items-center px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-full max-w-6xl items-center px-4 sm:px-6">
             <NavScrollStrip tone="cream">
               {SECONDARY_NAV.map((item) => renderLink(item, "secondary"))}
             </NavScrollStrip>

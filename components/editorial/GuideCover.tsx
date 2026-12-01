@@ -83,8 +83,8 @@ const VARIANTS: Record<
     label: "BUYING GUIDE",
     background:
       "bg-[radial-gradient(ellipse_at_top_left,#e2e8f0,transparent_60%),radial-gradient(ellipse_at_bottom_right,#cbd5e1,transparent_55%),linear-gradient(135deg,#f8fafc,#e2e8f0)]",
-    glyphColor: "text-slate-600",
-    chip: "bg-slate-200/80 text-slate-800",
+    glyphColor: "text-ink-soft",
+    chip: "bg-ledger-line text-ink",
   },
 };
 

@@ -23,7 +23,7 @@ export default async function StoreBannerAds({ slug }: { slug: string }) {
   const contentRef = `${top.campaign_id}:${top.id}`.slice(0, 80);
   return (
     <figure className="mb-2 mt-8 flex flex-col items-center">
-      <p className="font-mono text-[9px] font-semibold uppercase tracking-widest text-ink-soft">
+      <p className="eyebrow text-[9px] text-ink-soft">
         Sponsored
       </p>
       <a

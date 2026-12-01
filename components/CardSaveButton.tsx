@@ -96,10 +96,10 @@ export function CardSaveButton({ couponId, compact = false }: { couponId: string
           compact ? "h-8 w-8" : "h-9 w-9"
         } ${
           disabled
-            ? "border-slate-200 bg-white text-slate-300 opacity-60"
+            ? "border-ledger-line bg-white text-ink-soft/50 opacity-60"
             : saved
-              ? "border-slate-900 bg-slate-900 text-white"
-              : "border-slate-200/80 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700"
+              ? "border-ink bg-ink text-white"
+              : "border-ledger-line/80 bg-white text-ink-soft/70 hover:border-ledger-line hover:bg-paper-alt hover:text-ink-soft"
         }`}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

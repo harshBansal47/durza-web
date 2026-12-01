@@ -52,8 +52,8 @@ export default function CollectionsHub({ items }: { items: CollectionHubItem[] }
               className={[
                 "rounded-full border px-4 py-2 text-sm font-medium transition",
                 selected
-                  ? "border-[#141413] bg-[#141413] text-white"
-                  : "border-[#141413]/15 bg-white text-[#141413] hover:border-[#141413]/35 hover:bg-[#f3efe8]",
+                  ? "border-ink bg-ink text-white"
+                  : "border-ink/15 bg-white text-ink hover:border-ink/35 hover:bg-[#f3efe8]",
               ].join(" ")}
             >
               {f.label}
@@ -66,7 +66,7 @@ export default function CollectionsHub({ items }: { items: CollectionHubItem[] }
         {filtered.map((item) => (
           <article
             key={item.slug}
-            className="group overflow-hidden rounded-3xl border border-[#141413]/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
           >
             <Link href={`/collections/${item.slug}`} className="block">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#f3efe8]">
@@ -80,17 +80,17 @@ export default function CollectionsHub({ items }: { items: CollectionHubItem[] }
               </div>
               <div className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-full bg-[#f3efe8] px-2.5 py-1 font-semibold text-[#141413]">
+                  <span className="rounded-full bg-[#f3efe8] px-2.5 py-1 font-semibold text-ink">
                     {item.category}
                   </span>
-                  <span className="rounded-full border border-[#141413]/10 px-2.5 py-1 font-medium text-[#5a564f]">
+                  <span className="rounded-full border border-ink/10 px-2.5 py-1 font-medium text-[#5a564f]">
                     {item.itemCountLabel}
                   </span>
-                  <span className="rounded-full border border-[#141413]/10 px-2.5 py-1 font-medium text-[#5a564f]">
+                  <span className="rounded-full border border-ink/10 px-2.5 py-1 font-medium text-[#5a564f]">
                     {item.updatedLabel}
                   </span>
                 </div>
-                <h2 className="mt-3 text-lg font-semibold leading-snug text-[#141413] sm:text-xl">
+                <h2 className="mt-3 text-lg font-semibold leading-snug text-ink sm:text-xl">
                   {item.title}
                 </h2>
                 <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#5a564f] sm:text-base">
@@ -105,7 +105,7 @@ export default function CollectionsHub({ items }: { items: CollectionHubItem[] }
         ))}
       </div>
       {filtered.length === 0 && (
-        <p className="mt-8 rounded-2xl border border-dashed border-[#141413]/15 bg-white p-8 text-center text-[#5a564f]">
+        <p className="mt-8 rounded-2xl border border-dashed border-ink/15 bg-white p-8 text-center text-[#5a564f]">
           No collections in this category yet.
         </p>
       )}

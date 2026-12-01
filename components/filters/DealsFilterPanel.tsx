@@ -35,7 +35,7 @@ export default function DealsFilterPanel({
   return (
     <div className="flex flex-wrap items-end gap-3">
       <label className="block min-w-[12rem] flex-1">
-        <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-ink-soft">Store</span>
+        <span className="eyebrow mb-1.5 block text-ink-soft">Store</span>
         <select className="input" value={filters.stores[0] ?? ""} onChange={(e) => apply("stores", e.target.value)}>
           <option value="">All stores</option>
           {stores.map((s) => (
@@ -45,7 +45,7 @@ export default function DealsFilterPanel({
       </label>
 
       <label className="block min-w-[12rem] flex-1">
-        <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-ink-soft">Category</span>
+        <span className="eyebrow mb-1.5 block text-ink-soft">Category</span>
         <select className="input" value={filters.categories[0] ?? ""} onChange={(e) => apply("categories", e.target.value)}>
           <option value="">All categories</option>
           {categories.map((c) => (
@@ -55,7 +55,7 @@ export default function DealsFilterPanel({
       </label>
 
       <label className="block min-w-[10rem]">
-        <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-ink-soft">Verified</span>
+        <span className="eyebrow mb-1.5 block text-ink-soft">Verified</span>
         <select
           className="input"
           value={filters.verifiedWithinHours ?? ""}
@@ -67,7 +67,7 @@ export default function DealsFilterPanel({
       </label>
 
       <label className="block min-w-[10rem]">
-        <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-ink-soft">Expiring</span>
+        <span className="eyebrow mb-1.5 block text-ink-soft">Expiring</span>
         <select
           className="input"
           value={filters.expiresWithinDays ?? ""}

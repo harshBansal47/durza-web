@@ -19,7 +19,7 @@ export default function StoreGuideLink({ slug }: { slug: string }) {
     >
       <BookOpen aria-hidden="true" className="h-5 w-5 shrink-0 text-indigo-600" strokeWidth={2} />
       <span>
-        <span className="block font-mono text-[10px] font-semibold uppercase tracking-widest text-indigo-600">
+        <span className="eyebrow block text-indigo-600">
           Smart buying guide
         </span>
         <span className="mt-0.5 block font-semibold leading-snug text-ink">

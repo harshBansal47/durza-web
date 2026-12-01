@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BadgeCheck, ShieldCheck, TimerOff } from "lucide-react";
 import SponsoredCard from "@/components/SponsoredCard";
 import type { Ad } from "@/lib/types";
 import Logo from "@/components/Logo";
@@ -10,12 +11,6 @@ import TelegramChannelLink from "@/components/TelegramChannelLink";
 import WhatsAppChannelLink from "@/components/WhatsAppChannelLink";
 import InstagramChannelLink from "@/components/InstagramChannelLink";
 import FacebookChannelLink from "@/components/FacebookChannelLink";
-
-const PALETTE = {
-  dark: "var(--color-ink-warm)",
-  muted: "var(--color-ink-soft)",
-  border: "var(--color-ledger-line)",
-};
 
 function columns(hasComparisons: boolean) {
   const dealsLinks = [
@@ -33,7 +28,7 @@ function columns(hasComparisons: boolean) {
   return [
     { title: "Deals", links: dealsLinks },
     {
-      title: "Popular categories",
+      title: "Top categories",
       links: [
         { href: "/categories/fashion", label: "Fashion" },
         { href: "/categories/electronics", label: "Electronics" },
@@ -70,6 +65,12 @@ function columns(hasComparisons: boolean) {
   ];
 }
 
+const PRINCIPLES = [
+  { icon: BadgeCheck, label: "Offer type on every card" },
+  { icon: TimerOff, label: "No fake countdown timers" },
+  { icon: ShieldCheck, label: "Disclosure: It's a affiliate site" },
+];
+
 export default function Footer({
   ad,
   adSlot,
@@ -80,83 +81,101 @@ export default function Footer({
   adSlot?: ReactNode;
   hasComparisons?: boolean;
 }) {
+  const cols = columns(hasComparisons);
+  const byTitle = (t: string) => cols.find((c) => c.title === t);
+  // Four balanced columns: Deals, Popular categories, Company + Account (stacked), Trust.
+  const stacked = [byTitle("Company"), byTitle("Account")].filter(Boolean) as typeof cols;
+  const plain = [byTitle("Deals"), byTitle("Top categories")].filter(Boolean) as typeof cols;
+  const trust = byTitle("Trust");
+
+  const LinkList = ({ title, links }: { title: string; links: { href: string; label: string }[] }) => (
+    <div>
+      <p className="eyebrow">{title}</p>
+      <ul className="mt-4 space-y-2.5 text-sm">
+        {links.map((l) => (
+          <li key={l.label}>
+            <Link href={l.href} className="text-ink-soft transition-colors hover:text-accent">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+
   return (
-    <footer className="mt-16 no-print">
+    <footer className="no-print mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SocialFollowLinks links={socialFollowLinks()} placement="footer" />
       </div>
       {adSlot ??
         (ad ? (
           <div className="mx-auto mb-8 max-w-6xl px-4 sm:px-6">
-            <SponsoredCard
-              ad={ad}
-              src="ad-footer"
-              aspect="aspect-[4/1] sm:aspect-[6/1]"
-            />
+            <SponsoredCard ad={ad} src="ad-footer" aspect="aspect-[4/1] sm:aspect-[6/1]" />
           </div>
         ) : null)}
 
-      <div className="mt-14 border-t border-ledger-line pt-12 text-ink-soft">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-4 sm:grid-cols-[1fr_1fr_1.15fr_.75fr_1fr_.8fr_1.55fr] sm:gap-5 xl:gap-6">
-            <div className="col-span-2 sm:col-span-1">
-              <Link
-                href="/"
-                aria-label="Durza: Coupon & Deals — home"
-                className="inline-flex"
-              >
-                <Logo size={34} tagline />
+      <div className="border-t border-ledger-line bg-paper-alt/60">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Trust band: the promises the rest of the site already makes, restated where it ends. */}
+          <div className="surface-tint -translate-y-1/2 px-5 py-4 sm:px-7">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <ul className="flex flex-wrap gap-x-7 gap-y-2.5">
+                {PRINCIPLES.map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex items-center gap-2 text-sm font-semibold text-ink">
+                    <Icon aria-hidden="true" className="h-[18px] w-[18px] text-verified-ink" strokeWidth={2.3} />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/trust" className="btn btn-outline btn-sm shrink-0">
+                How Durza verifies offers
               </Link>
-              <p className="mt-3 text-sm text-ink-soft">
-                Save money before you buy.
+            </div>
+          </div>
+
+          <div className="grid gap-10 pb-12 lg:grid-cols-[1.25fr_2.75fr] lg:gap-14">
+            <div>
+              <Link href="/" aria-label="Durza: Coupon & Deals — home" className="inline-flex">
+                <Logo size={36} tagline />
+              </Link>
+              <p className="mt-4 max-w-xs text-sm leading-6 text-ink-soft">
+                Save money before you buy. Community-verified offers, with the commission we may earn always disclosed.
               </p>
-              <div className="mt-2 space-y-1">
+              <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-0.5 [&_a]:min-h-9 [&_a]:text-[13px]">
                 <TelegramChannelLink />
                 <WhatsAppChannelLink />
                 <InstagramChannelLink />
                 <FacebookChannelLink />
               </div>
-            </div>
-            {columns(hasComparisons).map((col) => (
-              <div key={col.title}>
-                <p className="text-sm font-medium text-ink">{col.title}</p>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {col.links.map((l) => (
-                    <li key={l.label}>
-                      <Link
-                        href={l.href}
-                        className="text-ink-soft transition-colors hover:text-accent"
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              <div className="mt-6 empty:hidden">
+                <AppDownloadLink />
               </div>
-            ))}
-            <div className="col-span-2 empty:hidden sm:col-span-1">
-              <AppDownloadLink />
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
+              {plain.map((c) => (
+                <LinkList key={c.title} title={c.title} links={c.links} />
+              ))}
+              <div className="space-y-8">
+                {stacked.map((c) => (
+                  <LinkList key={c.title} title={c.title} links={c.links} />
+                ))}
+              </div>
+              {trust && <LinkList title={trust.title} links={trust.links} />}
             </div>
           </div>
 
-          <div
-            className=" flex flex-col gap-3 pt-5 text-[11px] leading-relaxed sm:flex-row sm:items-start sm:justify-between sm:gap-10 pb-5"
-            style={{
-              borderTop: `1px solid ${PALETTE.border}`,
-              color: PALETTE.muted,
-            }}
-          >
-            <p className="shrink-0">
-              © {new Date().getFullYear()}{" "}
-              <span className="font-semibold" style={{ color: PALETTE.dark }}>
-                Durza
-              </span>
-              . Discover genuine deals. Shop smarter. Save more. Affilate links are clearly disclosed on the page.
+          <div className="flex flex-col gap-3 border-t border-ledger-line py-6 text-xs leading-relaxed text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs">
+              © {new Date().getFullYear()} <span className="font-semibold text-ink">Durza</span>. Discover genuine
+              deals. Shop smarter. Save more. Affiliate links are clearly disclosed on the page.
             </p>
-
-            <p className="sm:max-w-xl">
-              {/* We may earn a commission when you shop through our links. */}
-            </p>
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1">
+              <Link href="/privacy" className="hover:text-accent">Privacy</Link>
+              <Link href="/terms" className="hover:text-accent">Terms</Link>
+              <Link href="/affiliate-disclosure" className="hover:text-accent">Affiliate disclosure</Link>
+            </nav>
           </div>
         </div>
       </div>

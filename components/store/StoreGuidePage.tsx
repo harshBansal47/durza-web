@@ -72,14 +72,14 @@ export default function StoreGuidePage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:px-8">
-      <section className="relative overflow-hidden rounded-3xl border border-ledger-line bg-gradient-to-br from-white via-slate-50 to-amber-50/40 p-6 shadow-sm sm:p-10">
+      <section className="relative overflow-hidden rounded-3xl border border-ledger-line bg-gradient-to-br from-white via-paper-alt to-amber-50/40 p-6 shadow-sm sm:p-10">
         <div className="max-w-3xl">
           <p className="mb-3 inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-900">Official store guide</p>
-          <h1 className="font-serif text-3xl font-extrabold leading-tight text-ink sm:text-5xl">{headline}</h1>
+          <h1 className="font-display text-3xl font-extrabold leading-tight text-ink sm:text-5xl">{headline}</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">{lead}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={heroHref} target="_blank" rel={GO_REL} className="btn btn-cta inline-flex items-center gap-2">Shop {name} → <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
-            <a href={`#${slug}-matcher`} className="inline-flex items-center rounded-full border border-ledger-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:bg-slate-50">Find what fits</a>
+            <a href={`#${slug}-matcher`} className="inline-flex items-center rounded-full border border-ledger-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:bg-paper-alt">Find what fits</a>
           </div>
           <p className="mt-4 text-xs text-ink-soft">We link you to the official store to check live price, availability and current terms.</p>
         </div>
@@ -93,7 +93,7 @@ export default function StoreGuidePage({
           {advantages.map((a, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
-              <div key={a.title} className="rounded-2xl border border-ledger-line bg-white p-5 shadow-sm">
+              <div key={a.title} className="surface p-5">
                 <Icon className="h-5 w-5 text-amber-700" aria-hidden="true" />
                 <h3 className="mt-3 font-semibold text-ink">{a.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{a.desc}</p>
@@ -109,20 +109,20 @@ export default function StoreGuidePage({
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{matcherDescription}</p>
         <div role="tablist" aria-label={`${name} matcher`} className="mt-5 flex flex-wrap gap-2">
           {matchers.map((m) => (
-            <button key={m.id} type="button" role="tab" aria-selected={active === m.id} onClick={() => setActive(m.id)} className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active === m.id ? "bg-ink text-white" : "border border-ledger-line bg-white text-ink hover:bg-slate-50"}`}>
+            <button key={m.id} type="button" role="tab" aria-selected={active === m.id} onClick={() => setActive(m.id)} className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active === m.id ? "bg-ink text-white" : "border border-ledger-line bg-white text-ink hover:bg-paper-alt"}`}>
               {m.label}
             </button>
           ))}
         </div>
         {current && (
-          <div className="mt-5 grid gap-5 rounded-2xl border border-ledger-line bg-white p-5 shadow-sm lg:grid-cols-[1.2fr_1fr]">
+          <div className="surface mt-5 grid gap-5 p-5 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <h3 className="text-xl font-bold text-ink">{current.headline}</h3>
               <ul className="mt-4 space-y-2 text-sm text-ink-soft">
                 {current.bullets.map((b) => (<li key={b} className="flex gap-2"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />{b}</li>))}
               </ul>
             </div>
-            <div className="flex flex-col justify-between rounded-xl bg-slate-50 p-4">
+            <div className="flex flex-col justify-between rounded-xl bg-paper-alt p-4">
               <p className="text-sm text-ink-soft">Browse the matching range on the official {name} store to compare live options, pricing and availability.</p>
               <a href={storeGoHref(slug, current.src)} target="_blank" rel={GO_REL} className="btn btn-cta mt-4 inline-flex items-center justify-center gap-2">{current.cta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
             </div>
@@ -131,12 +131,12 @@ export default function StoreGuidePage({
       </section>
 
       <section className="mt-12">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-inkblue">{lineupEyebrow}</p>
+        <p className="eyebrow">{lineupEyebrow}</p>
         <h2 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">{lineupTitle}</h2>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lineupDescription}</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {lineup.map((item) => (
-            <a key={item.title} href={storeGoHref(slug, item.src)} target="_blank" rel={GO_REL} className="group rounded-2xl border border-ledger-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <a key={item.title} href={storeGoHref(slug, item.src)} target="_blank" rel={GO_REL} className="surface group p-5 transition hover:-translate-y-0.5 hover:shadow-md">
               <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">{item.badge}</p>
               <h3 className="mt-2 text-lg font-bold text-ink group-hover:text-inkblue">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.copy}</p>
@@ -153,7 +153,7 @@ export default function StoreGuidePage({
         <FaqSection eyebrow={`${name} FAQs`} items={faqs} />
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ledger-line bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur md:hidden">
         <a href={mobileHref} target="_blank" rel={GO_REL} className="mx-auto flex max-w-lg items-center justify-between gap-3 rounded-xl bg-ink px-4 py-3 text-white">
           <span className="min-w-0">
             <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-400">Official store</span>

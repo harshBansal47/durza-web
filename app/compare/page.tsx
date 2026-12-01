@@ -43,8 +43,8 @@ export default async function ComparisonsPage() {
         <CompareHub items={comparisons} />
       </div>
 
-        <section aria-labelledby="top-compared-stores" className="mt-12 rounded-3xl border border-[#141413]/10 bg-white p-5 shadow-sm sm:p-6">
-          <h2 id="top-compared-stores" className="text-lg font-semibold text-[#141413]">
+        <section aria-labelledby="top-compared-stores" className="mt-12 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6">
+          <h2 id="top-compared-stores" className="text-lg font-semibold text-ink">
             Jump to top compared stores
           </h2>
           <p className="mt-1 text-sm leading-6 text-[#5a564f]">
@@ -55,7 +55,7 @@ export default async function ComparisonsPage() {
               <a
                 key={store.href}
                 href={store.href}
-                className="inline-flex min-h-11 items-center rounded-full border border-[#141413]/15 bg-[#FAF8F5] px-4 py-2 text-sm font-semibold text-[#141413] transition hover:border-[#141413]/35 hover:bg-[#f3efe8]"
+                className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-[#FAF8F5] px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/35 hover:bg-[#f3efe8]"
               >
                 {store.label}
               </a>

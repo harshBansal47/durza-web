@@ -122,7 +122,7 @@ export default function StorePageClient({
       />
 
       {isGlobalMultiCurrencyStore && (
-        <section className="rounded-2xl border border-ledger-line bg-paper-raised p-4 text-sm leading-6 text-ink-soft">
+        <section className="surface p-4 text-sm leading-6 text-ink-soft">
           <p>
             <strong className="font-semibold text-ink">International checkout:</strong> pricing, currency, taxes, and payment methods for {store.name} may vary by region. Check the final amount and terms on the official checkout page before purchasing.
           </p>
@@ -132,7 +132,7 @@ export default function StorePageClient({
       <section aria-labelledby="store-coupons-heading">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-inkblue">Save on your order</p>
+            <p className="eyebrow">Save on your order</p>
             <h2 id="store-coupons-heading" className="mt-1 font-serif text-2xl font-extrabold text-ink">
               Coupons &amp; promotional offers
             </h2>
@@ -153,7 +153,7 @@ export default function StorePageClient({
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              className={`rounded-full px-3 py-1 text-xs font-medium ${filter === f ? "bg-accent text-white" : "bg-gray-100 text-ink-soft"}`}
+              className={`rounded-full px-3 py-1 text-xs font-medium ${filter === f ? "bg-accent text-white" : "bg-paper-alt text-ink-soft"}`}
             >
               {f === "all" ? "All" : "Under ₹500"}
             </button>
@@ -166,10 +166,10 @@ export default function StorePageClient({
             {tabs.best && tabs.best.items.length > 0 && (
               <Link
                 href={`/coupons/${tabs.best.items[0].slug}`}
-                className="lift mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-ledger-line bg-white px-5 py-4 shadow-sm"
+                className="surface lift mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4"
                 aria-label={`Best current offer: ${tabs.best.items[0].title}`}
               >
-                <span className="rounded-full bg-orange-50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-orange-800">
+                <span className="eyebrow rounded-full bg-orange-50 px-3 py-1 text-orange-800">
                   {hasVotes ? "Best right now" : "Top offer"}
                 </span>
                 <span className="savings-figure line-clamp-2 text-xl font-extrabold text-orange-700">{formatDiscount(tabs.best.items[0], code)}</span>
@@ -380,7 +380,7 @@ export default function StorePageClient({
               <li key={related.id}>
                 <Link
                   href={`/stores/${related.slug}`}
-                  className="lift flex items-center gap-3 rounded-2xl border border-ledger-line bg-white p-3"
+                  className="surface lift flex items-center gap-3 p-3"
                 >
                   {(() => {
                     const relatedLogo = storeLogoUrl(related);
@@ -435,7 +435,7 @@ export default function StorePageClient({
       </p>
 
       {topCoupon && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ledger-line bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur md:hidden">
           <a
             href={api.goUrl(topCoupon.id, "store-page")}
             rel="nofollow sponsored noopener noreferrer"

@@ -14,7 +14,7 @@ export default function CreditCardsDiscovery({ cards }: { cards: CreditCard[] })
     <section className="section-panel mt-8 p-6 sm:p-8" aria-labelledby="card-discovery-heading">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ledger-line pb-5">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">
+          <p className="eyebrow">
             Card details
           </p>
           <h2 id="card-discovery-heading" className="mt-2 font-serif text-2xl font-extrabold text-ink">

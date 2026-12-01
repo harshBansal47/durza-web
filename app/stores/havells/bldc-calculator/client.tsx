@@ -25,7 +25,7 @@ export default function BldcCalculatorClient() {
         home — the savings figures update live.
       </p>
 
-      <div className="space-y-5 rounded-2xl border border-ledger-line bg-white p-6">
+      <div className="surface space-y-5 p-6">
         <label className="block text-sm font-medium text-ink">
           Regular fan consumption: {regularWatts}W
           <input type="range" min={55} max={110} step={1} value={regularWatts} onChange={(e) => setRegularWatts(Number(e.target.value))} className="mt-2 w-full" />
@@ -63,7 +63,7 @@ export default function BldcCalculatorClient() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-ledger-line bg-white p-5 text-sm text-ink-soft">
+      <div className="surface p-5 text-sm text-ink-soft">
         <p className="font-semibold text-ink">Payback check</p>
         {paybackMonths !== null ? (
           <p className="mt-1">

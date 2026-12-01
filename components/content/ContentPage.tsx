@@ -133,8 +133,8 @@ export default function ContentPage({ page, kind }: { page: ContentPage; kind?: 
       </nav>
 
       <header className="mb-8">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-durza-deep">{KIND_LABEL[pageKind]}</p>
-        <h1 className="mt-2 font-serif text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{renderInline(page.title)}</h1>
+        <p className="eyebrow">{KIND_LABEL[pageKind]}</p>
+        <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{renderInline(page.title)}</h1>
         {description ? <p className="mt-3 text-lg leading-7 text-ink-soft">{renderInline(description)}</p> : null}
         {pageKind === "review" && ratingValue !== null ? (
           <div

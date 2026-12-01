@@ -61,7 +61,7 @@ function SmartImage({
   fit?: "cover" | "contain";
 }) {
   return (
-    <div className={`relative overflow-hidden rounded-lg bg-slate-100 ${className}`}>
+    <div className={`relative overflow-hidden rounded-lg bg-paper-alt ${className}`}>
       {src ? (
         fit === "contain" ? (
           <>
@@ -100,7 +100,7 @@ function SmartImage({
         <div
           role="img"
           aria-label={fallbackLabel}
-          className="flex h-full w-full items-center justify-center text-slate-400"
+          className="flex h-full w-full items-center justify-center text-ink-soft/70"
         >
           <ImageIcon className="h-6 w-6" aria-hidden="true" strokeWidth={1.5} />
         </div>
@@ -123,7 +123,7 @@ function Shell({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`${tone === "soft" ? "bg-slate-50" : "bg-white"} py-12 sm:py-16`}
+      className={`${tone === "soft" ? "bg-paper-alt" : "bg-white"} py-12 sm:py-16`}
     >
       <div className="hs-wrap">{children}</div>
     </section>
@@ -131,12 +131,12 @@ function Shell({
 }
 
 const CARD =
-  "group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-3 transition-all hover:border-slate-300 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
+  "group flex h-full flex-col rounded-xl border border-ledger-line bg-white p-3 transition-all hover:border-ledger-line hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
 
 const CARD_TITLE =
-  "text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600";
+  "text-base font-semibold leading-snug text-ink transition-colors group-hover:text-indigo-600";
 
-const CARD_TEXT = "mt-1.5 text-sm leading-relaxed text-slate-600 line-clamp-3";
+const CARD_TEXT = "mt-1.5 text-sm leading-relaxed text-ink-soft line-clamp-3";
 
 function CardCta({ children }: { children: ReactNode }) {
   return (
@@ -187,8 +187,8 @@ function GuidesSection({ guides }: { guides: DiscoverableContent[] }) {
               onClick={() => setActive(chip.id)}
               className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
                 selected
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                  ? "border-ink bg-ink text-white"
+                  : "border-ledger-line bg-white text-ink-soft hover:border-ledger-line hover:bg-paper-alt"
               }`}
             >
               {chip.label}
@@ -210,15 +210,15 @@ function GuidesSection({ guides }: { guides: DiscoverableContent[] }) {
             />
             <div className="flex flex-1 flex-col px-1 pb-1 pt-4 lg:col-span-2 lg:justify-center lg:py-3 lg:pl-0 lg:pr-3">
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-semibold text-white">
+                <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-white">
                   Featured
                 </span>
-                <span className="text-xs text-slate-500">{formatChecked(featured.updatedAt)}</span>
+                <span className="text-xs text-ink-soft">{formatChecked(featured.updatedAt)}</span>
               </div>
-              <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-indigo-600 sm:text-2xl">
+              <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo-600 sm:text-2xl">
                 {featured.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 line-clamp-4 sm:text-base">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-soft line-clamp-4 sm:text-base">
                 {featured.summary}
               </p>
               <CardCta>Read this guide</CardCta>
@@ -240,9 +240,9 @@ function GuidesSection({ guides }: { guides: DiscoverableContent[] }) {
                     sizes="144px"
                   />
                   <div className="flex min-w-0 flex-1 flex-col self-stretch py-1">
-                    <span className="text-xs text-slate-500">{formatChecked(item.updatedAt)}</span>
+                    <span className="text-xs text-ink-soft">{formatChecked(item.updatedAt)}</span>
                     <h3 className={`mt-1 line-clamp-2 ${CARD_TITLE}`}>{item.title}</h3>
-                    <p className="mt-1.5 hidden text-sm leading-relaxed text-slate-600 line-clamp-2 sm:block">
+                    <p className="mt-1.5 hidden text-sm leading-relaxed text-ink-soft line-clamp-2 sm:block">
                       {item.summary}
                     </p>
                     <CardCta>Read article</CardCta>
@@ -253,7 +253,7 @@ function GuidesSection({ guides }: { guides: DiscoverableContent[] }) {
           ) : null}
         </div>
       ) : (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <p className="rounded-xl border border-dashed border-ledger-line bg-white p-8 text-center text-sm text-ink-soft">
           No guides are published in this category yet. Try another category above.
         </p>
       )}
@@ -287,12 +287,12 @@ function ComparisonsSection({ items }: { items: DiscoverableContent[] }) {
                 fallbackLabel="Comparison cover"
                 className="aspect-[16/10]"
               />
-              <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-sm">
+              <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm">
                 Head to head
               </span>
             </div>
             <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
-              <span className="text-xs text-slate-500">{formatChecked(item.updatedAt)}</span>
+              <span className="text-xs text-ink-soft">{formatChecked(item.updatedAt)}</span>
               <h3 className={`mt-1 ${CARD_TITLE}`}>{item.title}</h3>
               <p className={CARD_TEXT}>{item.summary}</p>
               <CardCta>See the verdict</CardCta>
@@ -330,7 +330,7 @@ function ReviewsSection({ items }: { items: DiscoverableContent[] }) {
               className="aspect-[16/10]"
             />
             <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
-              <span className="text-xs text-slate-500">{formatChecked(item.updatedAt)}</span>
+              <span className="text-xs text-ink-soft">{formatChecked(item.updatedAt)}</span>
               <h3 className={`mt-1 ${CARD_TITLE}`}>{item.title}</h3>
               <p className={CARD_TEXT}>{item.summary}</p>
               <CardCta>Read review</CardCta>
@@ -353,16 +353,16 @@ function CollectionImageGrid({ images, title, fallback }: { images: string[]; ti
 
   if (isSingle) {
     return (
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-100">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-paper-alt">
         <Image src={cells[0]} alt={`Products in ${title}`} fill sizes="(min-width: 1024px) 33vw, 100vw" loading="lazy" unoptimized className="object-cover object-center" />
       </div>
     );
   }
 
   return (
-    <div className="grid aspect-[4/3] grid-cols-2 gap-1 overflow-hidden rounded-lg bg-slate-100">
+    <div className="grid aspect-[4/3] grid-cols-2 gap-1 overflow-hidden rounded-lg bg-paper-alt">
       {cells.map((src, i) => (
-        <div key={`${src}-${i}`} className="relative overflow-hidden bg-slate-100">
+        <div key={`${src}-${i}`} className="relative overflow-hidden bg-paper-alt">
           <Image
             src={src}
             alt={i === 0 ? `Products in ${title}` : ""}

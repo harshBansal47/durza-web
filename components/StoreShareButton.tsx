@@ -37,7 +37,7 @@ export default function StoreShareButton({ title, text }: { title: string; text?
       type="button"
       onClick={onShare}
       aria-label="Share this store"
-      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+      className="inline-flex items-center gap-2 rounded-xl border border-ledger-line bg-white px-3.5 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-alt"
     >
       <Share2 aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
       <span>Share</span>

@@ -31,7 +31,7 @@ export default function TopicContentCard({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition duration-300 group-hover:scale-[1.02]"
           />
-          <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-paper-raised">
+          <span className="eyebrow absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-paper-raised">
             {presentation.singular}
           </span>
         </div>

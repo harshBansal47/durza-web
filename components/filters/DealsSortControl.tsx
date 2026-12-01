@@ -21,7 +21,7 @@ export default function DealsSortControl({ sort }: { sort: DealSort }) {
 
   return (
     <label className="flex items-center gap-2">
-      <span className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">Sort</span>
+      <span className="eyebrow text-ink-soft">Sort</span>
       <select
         aria-label="Sort deals"
         className="input w-auto min-w-44"

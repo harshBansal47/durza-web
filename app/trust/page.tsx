@@ -48,13 +48,13 @@ const PROCESS = [
 
 export default function TrustPage() {
   return (
-    <div className="bg-[#FAF8F5] text-[#141413]">
+    <div className="bg-[#FAF8F5] text-ink">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <section className="max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a4b12]">
+          <p className="eyebrow text-[#8a4b12]">
             How Durza Checks Offers
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-extrabold leading-tight tracking-tight text-[#141413] sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
             How Durza checks offers.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-[#3f3b35]">
@@ -63,7 +63,7 @@ export default function TrustPage() {
           <div className="mt-7">
             <Link
               href="/deals"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#141413] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2a2a27]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2a2a27]"
             >
               Browse current deals <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
@@ -80,12 +80,12 @@ export default function TrustPage() {
               return (
                 <article
                   key={item.title}
-                  className="rounded-3xl border border-[#141413]/10 bg-white p-5 shadow-sm sm:p-6"
+                  className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#141413] text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-[#141413]">{item.title}</h3>
+                  <h3 className="mt-4 text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-7 text-[#3f3b35] sm:text-base">{item.description}</p>
                 </article>
               );
@@ -95,19 +95,19 @@ export default function TrustPage() {
 
         <div className="mt-10"><VerifiedResearchPanel kind="general" /></div>
 
-        <section aria-labelledby="votes-sources" className="mt-10 rounded-3xl border border-[#141413]/10 bg-white p-5 shadow-sm sm:p-7">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a4b12]">
+        <section aria-labelledby="votes-sources" className="mt-10 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-7">
+          <p className="eyebrow text-[#8a4b12]">
             How votes &amp; sources work
           </p>
-          <h2 id="votes-sources" className="mt-2 font-serif text-2xl font-extrabold text-[#141413]">
+          <h2 id="votes-sources" className="mt-2 font-serif text-2xl font-extrabold text-ink">
             Clear signals, no made-up numbers
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-7 text-[#3f3b35] sm:text-base">
             <p>
-              Each offer can be marked <strong className="font-medium text-[#141413]">worked</strong> or{" "}
-              <strong className="font-medium text-[#141413]">didn&apos;t work</strong>. The success rate is calculated as{" "}
-              <strong className="font-medium text-[#141413]">worked / total votes</strong>. Until real votes exist, we show{" "}
-              <strong className="font-medium text-[#141413]">&ldquo;No votes yet&rdquo;</strong> instead of a percentage.
+              Each offer can be marked <strong className="font-medium text-ink">worked</strong> or{" "}
+              <strong className="font-medium text-ink">didn&apos;t work</strong>. The success rate is calculated as{" "}
+              <strong className="font-medium text-ink">worked / total votes</strong>. Until real votes exist, we show{" "}
+              <strong className="font-medium text-ink">&ldquo;No votes yet&rdquo;</strong> instead of a percentage.
             </p>
             <p>
               Votes are limited to one per visitor per offer per day using a salted IP hash to reduce spam without storing raw identities.
@@ -120,25 +120,25 @@ export default function TrustPage() {
         </section>
 
         <nav className="mt-12" aria-label="Keep reading">
-          <h2 className="font-serif text-xl font-bold text-[#141413]">Keep reading</h2>
+          <h2 className="font-serif text-xl font-bold text-ink">Keep reading</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             <li>
-              <Link href="/guides/how-durza-verifies-offers-methodology-2026" className="inline-flex min-h-11 items-center rounded-full border border-[#141413]/15 bg-white px-4 text-sm font-semibold text-[#141413] transition-colors hover:border-[#141413]/40">
+              <Link href="/guides/how-durza-verifies-offers-methodology-2026" className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink/40">
                 Crawl, restore &amp; audit methodology (2026)
               </Link>
             </li>
             <li>
-              <Link href="/affiliate-disclosure" className="inline-flex min-h-11 items-center rounded-full border border-[#141413]/15 bg-white px-4 text-sm font-semibold text-[#141413] transition-colors hover:border-[#141413]/40">
+              <Link href="/affiliate-disclosure" className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink/40">
                 Affiliate disclosure
               </Link>
             </li>
             <li>
-              <Link href="/about" className="inline-flex min-h-11 items-center rounded-full border border-[#141413]/15 bg-white px-4 text-sm font-semibold text-[#141413] transition-colors hover:border-[#141413]/40">
+              <Link href="/about" className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink/40">
                 About Durza
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full border border-[#141413]/15 bg-white px-4 text-sm font-semibold text-[#141413] transition-colors hover:border-[#141413]/40">
+              <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink/40">
                 Contact &amp; report a broken code
               </Link>
             </li>

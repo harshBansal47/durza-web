@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Display face for route titles (Latin subset; ₹ falls through to the site sans). */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-700.woff2") format("woff2");
+}
+
 /*
   Design concept: "premium marketplace, quiet confidence." A light, refined
   storefront: generous whitespace, soft shadows, and precise typography. The
@@ -12,26 +21,26 @@
   reduced-motion and print overrides) intentionally wins over everything.
 */
 @theme {
-  --color-paper: #f9fafb;
-  --color-warm-paper: #f9fafb;
+  --color-paper: #fffdfa;
+  --color-warm-paper: #fffdfa;
   --color-paper-raised: #ffffff;
-  --color-paper-alt: #f3f4f6;
-  --color-ink: #111827;
-  --color-ink-soft: #4b5563;
-  --color-accent: #ea580c;
+  --color-paper-alt: #f8f1e7;
+  --color-ink: #1c1610;
+  --color-ink-soft: #5c5347;
+  --color-accent: #c2410c;
   --color-accent-soft: #fdba74;
-  --color-accent-faint: #fff7ed;
+  --color-accent-faint: #fff1e8;
   --color-verified: #16a34a;
     --color-verified-ink: #15803d;
   --color-verified-soft: #dcfce7;
-  --color-rust: #ea580c;
-  --color-vermilion: #ea580c;
+  --color-rust: #c2410c;
+  --color-vermilion: #c2410c;
   --color-rust-soft: #fff7ed;
   --color-durza: #ee5a0b;
   --color-durza-deep: #c2410c;
   --color-durza-soft: #fff1e8;
-  --color-ledger-line: rgba(0, 0, 0, 0.08);
-  --color-inkblue: #ea580c;
+  --color-ledger-line: rgba(28, 22, 16, 0.1);
+  --color-inkblue: #c2410c;
 
   --color-violet: #7c3aed;
   --color-sun: #c8b68a;
@@ -53,7 +62,7 @@
   --color-gold-text: #6b4a00;
 
   /* Hover state for the ink primary button. */
-  --color-ink-hover: #2a2a2a;
+  --color-ink-hover: #33291f;
 
   /* Verified gauge track on light surfaces. */
   --color-gauge-track: #e3e6f3;
@@ -67,6 +76,8 @@
   --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
   --font-serif: "Newsreader Variable", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  /* Display: route titles and hero numerals. Serif stays for section and article headings. */
+  --font-display: "Space Grotesk", var(--font-sans);
 
   /* Type scale: display / title / heading / body / small / caption. */
   --text-caption: 0.75rem;
@@ -87,6 +98,7 @@
   --radius-sm: 12px;
   --radius-md: 16px;
   --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 999px;
 
   /* Motion: calm durations only. Fast for taps, base for hovers, slow for
@@ -95,9 +107,9 @@
   --duration-base: 280ms;
   --duration-slow: 640ms;
 
-  --shadow-hairline: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
-  --shadow-overlay: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px rgba(0, 0, 0, 0.08);
+  --shadow-hairline: 0 1px 2px rgba(60, 35, 10, 0.05);
+  --shadow-raised: 0 1px 2px rgba(60, 35, 10, 0.05), 0 12px 32px rgba(60, 35, 10, 0.08);
+  --shadow-overlay: 0 1px 2px rgba(60, 35, 10, 0.05), 0 24px 48px rgba(60, 35, 10, 0.1);
   --shadow-glow: 0 0 0 1px rgba(200, 182, 138, 0.3), 0 8px 24px rgba(200, 182, 138, 0.15);
   --shadow-glow-orange: 0 8px 24px rgba(194, 65, 12, 0.15);
 
@@ -169,6 +181,31 @@
     transition: color var(--duration-fast) ease;
   }
 
+  /* One voice per level, applied centrally so no page re-types it:
+     h1 = display (the brand moment), h2 = serif (sections/articles), h3 = sans UI title. */
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: rgba(238, 90, 11, 0.18);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
@@ -178,7 +215,7 @@
 @layer components {
   /* ---- Layout ---- */
   .page-shell {
-    width: min(100%, 1280px);
+    width: min(100%, 1152px);
     margin-inline: auto;
     padding-inline: 16px;
     padding-block: 1rem;
@@ -224,80 +261,192 @@
     --color-ledger-line: var(--color-ledger-line-on-dark);
   }
   .dark-surface a {
-    color: var(--color-accent);
-  }
-  .dark-surface a {
     color: var(--color-accent-soft);
   }
 
   
-  /* ---- Buttons ---- */
+  /* ---- Buttons ----
+     One base for every variant (this selector list used to lose its declaration block, which left
+     every .btn at opacity .5, zero padding and zero radius). Variants only set colours. */
   .btn,
   .btn-primary,
   .btn-outline,
+  .btn-ghost,
   .btn-verified,
-  .btn-cta,
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn:active:not(:disabled) { transform: scale(0.97); }
-
-  .btn-primary {
-    background: var(--color-ink);
-    color: #fff;
-    box-shadow: none;
-  }
-  .btn-primary:hover:not(:disabled) {
-    transform: translateY(-1px);
-    background: var(--color-accent);
-    box-shadow: var(--shadow-raised);
-  }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--color-ink);
-    border-color: rgba(0, 0, 0, 0.25);
-  }
-  .btn-outline:hover:not(:disabled) {
-    background: var(--color-ink);
-    color: #fff;
-    border-color: var(--color-ink);
-  }
-
-  .btn-danger {
-    background: var(--color-rust);
-    color: #fff;
-    box-shadow: var(--shadow-glow-orange);
-  }
-  .btn-danger:hover:not(:disabled) { transform: translateY(-1px); background: #a8370b; }
-
-  .btn-ghost { background: transparent; color: var(--color-ink-soft); }
-  .btn-ghost:hover:not(:disabled) { color: var(--color-ink); background: rgba(0, 0, 0, 0.04); }
-
-    .btn-verified:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.95; }
-
+  .btn-danger,
   .btn-cta {
-    background: var(--color-durza-deep);
-    color: #fff;
-    border-radius: var(--radius-xs);
-    padding: 0.625rem 1.25rem;
-    box-shadow: none;
+    --btn-bg: transparent;
+    --btn-fg: var(--color-ink);
+    --btn-bd: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--btn-bd);
+    border-radius: var(--radius-full);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
     transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out),
       background-color var(--duration-fast) ease, color var(--duration-fast) ease,
       border-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
   }
+  .btn:disabled,
+  .btn[aria-disabled="true"],
+  .btn-primary:disabled,
+  .btn-outline:disabled,
+  .btn-cta:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn:active:not(:disabled),
+  .btn-primary:active:not(:disabled),
+  .btn-outline:active:not(:disabled),
+  .btn-cta:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn-sm { min-height: 36px; padding: 0.4rem 0.9rem; font-size: 0.8125rem; }
+  .btn-lg { min-height: 52px; padding: 0.8rem 1.6rem; font-size: 1rem; }
+
+  .btn-primary { --btn-bg: var(--color-ink); --btn-fg: #fff; }
+  .btn-primary:hover:not(:disabled) {
+    --btn-bg: var(--color-accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .btn-outline { --btn-bd: rgba(28, 22, 16, 0.25); }
+  .btn-outline:hover:not(:disabled) {
+    --btn-bg: var(--color-ink);
+    --btn-fg: #fff;
+    --btn-bd: var(--color-ink);
+  }
+
+  .btn-ghost { --btn-fg: var(--color-ink-soft); }
+  .btn-ghost:hover:not(:disabled) { --btn-fg: var(--color-ink); --btn-bg: rgba(28, 22, 16, 0.05); }
+
+  .btn-verified { --btn-bg: var(--color-verified-ink); --btn-fg: #fff; }
+  .btn-verified:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.95; }
+
+  .btn-danger { --btn-bg: var(--color-rust); --btn-fg: #fff; }
+  .btn-danger:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-glow-orange); }
+
+  .btn-cta {
+    background: linear-gradient(135deg, #d24a0a, var(--color-durza-deep));
+    --btn-fg: #fff;
+    padding: 0.65rem 1.4rem;
+  }
   .btn-cta:hover:not(:disabled) {
     transform: translateY(-1px);
-    background: #a8370a;
-    box-shadow: var(--shadow-raised);
+    box-shadow: var(--shadow-glow-orange);
+    filter: brightness(1.05);
   }
   .btn-cta::after {
     content: "→";
-    margin-left: 0.5rem;
     display: inline-block;
     transition: transform var(--duration-fast) var(--ease-out);
   }
-  .btn-cta:hover:not(:disabled)::after {
-    transform: translateX(2px);
+  .btn-cta:hover:not(:disabled)::after { transform: translateX(2px); }
+
+  /* ---- Shared primitives: eyebrow, lede, surface, chip ----
+     These replace the hand-typed class strings repeated across pages. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-inkblue);
   }
+  .eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(238, 90, 11, 0.28);
+    border-radius: var(--radius-full);
+    background: #fff4e5;
+    color: #8a3a07;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .eyebrow-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-durza);
+  }
+  .lede {
+    max-width: 44rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+  }
+  .surface {
+    border: 1px solid var(--color-ledger-line);
+    background: var(--color-paper-raised);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hairline);
+  }
+  .surface-tint {
+    border: 1px solid rgba(238, 90, 11, 0.2);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, var(--color-accent-faint), var(--color-paper-raised));
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-ledger-line);
+    border-radius: var(--radius-full);
+    background: var(--color-paper-raised);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  }
+  .grad-word {
+    background-image: linear-gradient(95deg, var(--color-durza-deep), var(--color-durza) 55%, #f59e0b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--color-durza-deep);
+  }
+  /* The page header every non-hub route opens with: same family as the hub hero, quieter. */
+  .page-header {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-ledger-line);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, var(--color-paper-alt), var(--color-paper) 70%);
+    box-shadow: var(--shadow-raised);
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  }
+  .page-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(640px 320px at 88% -20%, rgba(255, 122, 47, 0.2), transparent 62%),
+      radial-gradient(520px 300px at -6% 110%, rgba(255, 176, 32, 0.14), transparent 60%);
+  }
+  .page-header > * { position: relative; }
+  .chip:hover { border-color: rgba(238, 90, 11, 0.5); color: var(--color-accent); background: var(--color-accent-faint); }
 
   /* ---- Inputs ---- */
   .input {

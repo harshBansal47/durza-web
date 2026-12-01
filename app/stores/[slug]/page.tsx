@@ -64,7 +64,7 @@ function unavailableMetadata(slug: string): Metadata {
 function StoreUnavailable({ slug }: { slug: string }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-serif text-2xl font-bold text-ink">{formatStoreDisplayName({ slug, name: slug })}</h1>
+      <h1 className="font-display text-2xl font-bold text-ink">{formatStoreDisplayName({ slug, name: slug })}</h1>
       <p className="mt-3 text-sm text-ink-soft">
         We could not load live offers for this store right now. Try again shortly, or browse our
         curated collections while we reconnect.
@@ -322,7 +322,7 @@ export default async function StorePage({ params, searchParams }: Props) {
           }}
         />
         {store.pricing_summary && Object.keys(store.pricing_summary).length > 0 && (
-          <section className="mt-10 rounded-2xl border border-ledger-line bg-white p-5 sm:p-6" aria-labelledby="pricing-heading">
+          <section className="surface mt-10 p-5 sm:p-6" aria-labelledby="pricing-heading">
             <h2 id="pricing-heading" className="font-serif text-2xl font-extrabold text-ink">{storeName} pricing</h2>
             {store.pricing_checked_at && (
               <p className="mt-1 text-xs text-ink-soft">Pricing checked {new Date(store.pricing_checked_at).toLocaleDateString("en-IN")}</p>
@@ -352,7 +352,7 @@ export default async function StorePage({ params, searchParams }: Props) {
         {destination.related_content.length ? (
           <section className="mt-12" aria-label={`Buying content related to ${storeName}`}>
             <div className="mb-5">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-inkblue">Make a confident choice</p>
+              <p className="eyebrow">Make a confident choice</p>
               <h2 className="mt-1 font-serif text-2xl font-extrabold text-ink">Guides, reviews and comparisons for {storeName}</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

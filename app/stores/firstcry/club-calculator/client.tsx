@@ -28,7 +28,7 @@ export default function ClubCalculatorPage() {
           </select>
         </label>
       </div>
-      <div className="rounded-2xl border border-ledger-line bg-white p-6">
+      <div className="surface p-6">
         <p className="text-sm text-ink-soft">Estimated annual savings: {savings.toLocaleString("en-IN")}</p>
         <p className="mt-1 text-sm text-ink-soft">Membership cost: {membership}</p>
         <p className={`mt-2 text-lg font-bold ${net > 0 ? "text-green-700" : "text-rust"}`}>

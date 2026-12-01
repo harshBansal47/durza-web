@@ -123,7 +123,7 @@ export default function OfferCard({
   }
 
   return (
-    <article className="group flex h-full w-full sm:max-w-[300px] flex-col rounded-xl border border-slate-200 bg-white p-3 transition-all hover:border-slate-300 hover:shadow-sm">
+    <article className="group flex h-full w-full sm:max-w-[300px] flex-col rounded-xl border border-ledger-line bg-white p-3 transition-all hover:border-ledger-line hover:shadow-sm">
       {/* Brand + Save */}
       <div className="flex items-start justify-between">
         {brand ? <OfferBrandMark brand={brand} /> : <span />}
@@ -134,7 +134,7 @@ export default function OfferCard({
       </div>
 
       {/* Title */}
-      <h3 className="mt-1.5 text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600">
+      <h3 className="mt-1.5 text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-indigo-600">
         {title}
       </h3>
 
@@ -157,7 +157,7 @@ export default function OfferCard({
       ) : null}
 
       {/* Actions */}
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-ledger-line pt-2.5">
         {isCoded ? (
           <>
             <span className="inline-flex items-center gap-1 text-[10px] font-medium text-amber-700">
@@ -170,7 +170,7 @@ export default function OfferCard({
               onClick={copyAndRedirect}
               disabled={copied}
               aria-live="polite"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-default disabled:bg-emerald-600"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-ink-hover disabled:cursor-default disabled:bg-emerald-600"
             >
               {copied ? (
                 <>
@@ -195,7 +195,7 @@ export default function OfferCard({
               type="button"
               onClick={() => void openOffer()}
               disabled={opening}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-default disabled:bg-emerald-600"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-ink-hover disabled:cursor-default disabled:bg-emerald-600"
             >
               {opening ? (
                 <>

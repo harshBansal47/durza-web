@@ -14,9 +14,9 @@ export default function VerifiedResearchPanel({
   return (
     <aside
       aria-labelledby={`verified-research-${kind}`}
-      className="rounded-2xl border border-ledger-line bg-paper-raised p-5"
+      className="surface p-5"
     >
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-durza-deep">
+      <p className="eyebrow">
         {set.kicker} · checked {RESEARCH_CHECK_DATE}
       </p>
       <h2 id={`verified-research-${kind}`} className="mt-2 font-serif text-xl font-bold text-ink">

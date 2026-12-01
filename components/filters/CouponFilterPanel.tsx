@@ -72,7 +72,7 @@ export default function CouponFilterPanel({
         {/* A label, not a document heading: this panel is rendered three times
             (desktop, drawer, sticky), and its h2 was landing before the page h1
             and duplicating in the heading outline. */}
-        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+        <p className="eyebrow text-ink-soft">
           Filters{count > 0 ? ` (${count})` : ""}
         </p>
         {count > 0 && (
@@ -192,7 +192,7 @@ function Select({
 function FilterGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-ink-soft">{label}</p>
+      <p className="eyebrow mb-1.5 text-ink-soft">{label}</p>
       {children}
     </div>
   );

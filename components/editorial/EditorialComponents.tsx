@@ -48,7 +48,7 @@ export function EditorialCard({ content, wide = false }: { content: EditorialCon
           className="mb-4"
         />
       )}
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-durza-deep">
+      <p className="eyebrow">
         {TYPE_LABELS[content.content_type]}
         {updated ? ` · Updated ${updated}` : ""}
       </p>

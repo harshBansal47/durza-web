@@ -33,7 +33,7 @@ export default function StoreCard({ store }: { store: Store }) {
   return (
     <Link
       href={`/stores/${store.slug}`}
-      className="lift group relative flex h-full items-center gap-3 overflow-hidden rounded-2xl border border-ledger-line bg-white p-4 pr-4 shadow-[var(--shadow-hairline)]"
+      className="surface lift group relative flex h-full items-center gap-3 overflow-hidden p-4 pr-4 shadow-[var(--shadow-hairline)]"
     >
       {accent && (
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: accent }} />

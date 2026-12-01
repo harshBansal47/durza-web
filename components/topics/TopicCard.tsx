@@ -40,7 +40,7 @@ export default function TopicCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-white/80">
+            <p className="eyebrow text-white/80">
               {topic.eyebrow}
             </p>
             <h3 className="mt-1 font-serif text-2xl font-extrabold text-white">{topic.label}</h3>
@@ -68,7 +68,7 @@ export default function TopicCard({
 
       {topItems.length > 0 && (
         <div className="border-t border-ledger-line px-5 pb-5 pt-4">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-soft">
+          <p className="eyebrow text-ink-soft">
             Top in this topic
           </p>
           <ul className="mt-2 space-y-1.5">
@@ -88,7 +88,7 @@ export default function TopicCard({
                     />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-mono text-[10px] uppercase tracking-widest text-durza-deep">
+                    <span className="eyebrow block">
                       {CONTENT_TYPE_PRESENTATION[item.contentType].singular}
                     </span>
                     <span className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-ink">

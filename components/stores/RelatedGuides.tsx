@@ -298,7 +298,7 @@ export default function RelatedGuides({
               <li key={guide.slug}>
                 <Link
                   href={`/guides/${guide.slug}`}
-                  className="flex h-full flex-col rounded-2xl border border-ledger-line bg-white p-4 transition hover:border-inkblue hover:shadow-sm"
+                  className="surface flex h-full flex-col p-4 transition hover:border-inkblue hover:shadow-sm"
                 >
                   <p className="font-semibold leading-snug text-ink">{guide.title}</p>
                   <p className="mt-1.5 text-xs leading-5 text-ink-soft">{guide.hook}</p>
@@ -325,7 +325,7 @@ export default function RelatedGuides({
                 <li key={item.slug} className="w-52 shrink-0 sm:w-auto">
                   <Link
                     href={`/stores/${item.slug}`}
-                    className="block h-full rounded-2xl border border-ledger-line bg-white p-4 transition hover:border-inkblue hover:shadow-sm"
+                    className="surface block h-full p-4 transition hover:border-inkblue hover:shadow-sm"
                   >
                     <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-ledger-line bg-paper text-xs font-bold text-ink-soft">
                       {logo ? (

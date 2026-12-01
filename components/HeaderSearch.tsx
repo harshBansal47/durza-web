@@ -452,7 +452,7 @@ export function HeaderSearch({ popular = [], prominent = false }: { popular?: st
         >
           {grouped.map((section) => (
             <li key={section.title} role="presentation">
-              <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-widest text-ink-soft">{section.title}</p>
+              <p className="eyebrow px-3 pb-1 pt-2 text-ink-soft">{section.title}</p>
               <ul role="presentation">
                 {section.items.map(({ suggestion, index }) => (
                   <li key={`${suggestion.kind}-${suggestion.label}`} role="presentation">
@@ -588,7 +588,7 @@ export function MobileSearch({ isOpen, onClose }: { isOpen: boolean; onClose: ()
       <div className="flex-1 overflow-y-auto overscroll-contain p-4">
         {live.length > 0 ? (
           <section aria-label="Suggestions">
-            <h2 className="mb-3 font-mono text-[10px] uppercase tracking-widest text-ink-soft">Suggestions</h2>
+            <h2 className="eyebrow mb-3 text-ink-soft">Suggestions</h2>
             <ul className="space-y-1">
               {live.map((item) => (
                 <li key={item.label}>
@@ -616,7 +616,7 @@ export function MobileSearch({ isOpen, onClose }: { isOpen: boolean; onClose: ()
 
         {recent.length > 0 && (
           <section className="mb-6" aria-label="Recent searches">
-            <h2 className="mb-3 font-mono text-[10px] uppercase tracking-widest text-ink-soft">Recent searches</h2>
+            <h2 className="eyebrow mb-3 text-ink-soft">Recent searches</h2>
             <ul className="space-y-1">
               {recent.map((r) => (
                 <li key={r}>
@@ -632,7 +632,7 @@ export function MobileSearch({ isOpen, onClose }: { isOpen: boolean; onClose: ()
 
         {popular.length > 0 && (
           <section aria-label="Popular searches">
-            <h2 className="mb-3 font-mono text-[10px] uppercase tracking-widest text-ink-soft">Popular searches</h2>
+            <h2 className="eyebrow mb-3 text-ink-soft">Popular searches</h2>
             <ul className="space-y-1">
               {popular.map((p) => (
                 <li key={p}>

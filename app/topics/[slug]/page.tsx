@@ -159,7 +159,7 @@ export default async function TopicHubPage({ params }: { params: Promise<{ slug:
               <section key={type} aria-labelledby={sectionId}>
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-durza-deep">
+                    <p className="eyebrow">
                       {items.length} {presentation.plural.toLowerCase()}
                     </p>
                     <h2 id={sectionId} className="mt-1 font-serif text-2xl font-extrabold text-ink sm:text-3xl">
@@ -204,7 +204,7 @@ export default async function TopicHubPage({ params }: { params: Promise<{ slug:
               <Link
                 key={id}
                 href={sibling.hubHref}
-                className="group flex items-center gap-4 rounded-2xl border border-ledger-line bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="surface group flex items-center gap-4 p-3 transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <span className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-paper">
                   <Image
@@ -217,7 +217,7 @@ export default async function TopicHubPage({ params }: { params: Promise<{ slug:
                 </span>
                 <span className="min-w-0">
                   <span className="block font-serif text-base font-bold text-ink">{sibling.label}</span>
-                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+                  <span className="eyebrow mt-1 block text-ink-soft">
                     {siblingCount} editorial pieces
                   </span>
                 </span>

@@ -53,7 +53,7 @@ export default function CategoriesHub({ items }: { items: CategoryCardData[] }) 
           <Link
             key={c.id}
             href={c.href}
-            className="group flex h-full flex-col rounded-2xl border border-ledger-line bg-white p-5 shadow-[var(--shadow-hairline)] transition-all hover:-translate-y-0.5 hover:border-accent-soft hover:shadow-sm"
+            className="surface group flex h-full flex-col p-5 shadow-[var(--shadow-hairline)] transition-all hover:-translate-y-0.5 hover:border-accent-soft hover:shadow-sm"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">

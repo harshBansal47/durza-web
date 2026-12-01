@@ -11,9 +11,9 @@ export default function ExploreStoreCta({ storeName, href, description }: Props)
   return (
     <section
       aria-labelledby="explore-official-store"
-      className="rounded-2xl border border-ledger-line bg-white px-5 py-8 text-center sm:px-8"
+      className="surface px-5 py-8 text-center sm:px-8"
     >
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-inkblue">
+      <p className="eyebrow">
         Official store
       </p>
       <h2 id="explore-official-store" className="mt-2 font-serif text-xl font-extrabold text-ink sm:text-2xl">

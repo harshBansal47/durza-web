@@ -127,7 +127,7 @@ export default function ReviewsHub({ items }: { items: ReviewHubItem[] }) {
                     className="object-cover transition duration-300 group-hover:scale-[1.02]"
                   />
                   {item.featured ? (
-                    <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-paper-raised">
+                    <span className="eyebrow absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-paper-raised">
                       Editor&apos;s pick
                     </span>
                   ) : null}

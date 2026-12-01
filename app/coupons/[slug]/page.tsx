@@ -438,11 +438,11 @@
               <div className="grid grid-cols-2 border-b border-ledger-line bg-paper-raised">
                 <div className="p-4 text-center border-r border-ledger-line">
                   <p className="font-serif text-3xl text-verified">{successRate}%</p>
-                  <p className="text-xs text-ink-soft font-mono uppercase tracking-wider">Success Rate</p>
+                  <p className="eyebrow text-ink-soft">Success Rate</p>
                 </div>
                 <div className="p-4 text-center">
                   <p className="font-serif text-3xl text-ink">{totalReports}</p>
-                  <p className="text-xs text-ink-soft font-mono uppercase tracking-wider">Total Reports</p>
+                  <p className="eyebrow text-ink-soft">Total Reports</p>
                 </div>
               </div>
               <div className="p-4">

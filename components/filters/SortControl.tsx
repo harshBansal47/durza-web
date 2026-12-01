@@ -49,7 +49,7 @@ export default function SortControl({ className = "" }: { className?: string }) 
             className="input flex items-center text-left"
           >
             <span className="flex w-full items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+              <span className="eyebrow text-ink-soft">
                 Sort
               </span>
               <span className="truncate">{selected.label}</span>

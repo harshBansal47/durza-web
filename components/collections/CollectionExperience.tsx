@@ -261,13 +261,13 @@ export default function CollectionExperience({ data }: { data: CollectionExperie
       <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Who this toolkit is for">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl border border-[#D9CABE] bg-white p-4">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#8F4E38]">Who it is for</p>
+            <p className="eyebrow text-[#8F4E38]">Who it is for</p>
             <ul className="mt-2 space-y-1 text-sm leading-6 text-[#5B4B42]">
               {data.forWho.map((item) => <li key={item}>• {item}</li>)}
             </ul>
           </div>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-800">Who should skip it</p>
+            <p className="eyebrow text-amber-800">Who should skip it</p>
             <ul className="mt-2 space-y-1 text-sm leading-6 text-[#5B4B42]">
               {data.skipIf.map((item) => <li key={item}>• {item}</li>)}
             </ul>
@@ -283,7 +283,7 @@ export default function CollectionExperience({ data }: { data: CollectionExperie
         />
 
         <div className="mt-6 rounded-2xl border border-[#E8DDD2] bg-white p-5">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8F4E38]">Quick verdict</p>
+          <p className="eyebrow text-[#8F4E38]">Quick verdict</p>
           <h2 className={`${serif} mt-2 text-2xl font-semibold text-[#2C2420]`}>{data.verdict.heading}</h2>
           <p className="mt-2 text-sm leading-7 text-[#7A6A5F]">{data.verdict.body}</p>
           <div className="mt-4 flex flex-wrap gap-2">

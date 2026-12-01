@@ -216,7 +216,7 @@ export default async function CategoryPage({
         <div className="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-ledger-line pb-4">
           <div>
             <h2 className="font-serif text-xl text-ink">Latest {categoryName} offers</h2>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+            <p className="eyebrow mt-1 text-ink-soft">
               {total} live coupon{total === 1 ? "" : "s"} &amp; deal{total === 1 ? "" : "s"}
             </p>
           </div>
@@ -295,7 +295,7 @@ export default async function CategoryPage({
                 });
                 return (
                   <li key={g.slug}>
-                    <Link href={`/guides/${g.slug}`} className="flex h-full gap-3 rounded-2xl border border-ledger-line bg-white p-4 shadow-[var(--shadow-hairline)] transition hover:-translate-y-0.5 hover:border-inkblue">
+                    <Link href={`/guides/${g.slug}`} className="surface flex h-full gap-3 p-4 shadow-[var(--shadow-hairline)] transition hover:-translate-y-0.5 hover:border-inkblue">
                       <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-ledger-line bg-paper">
                         <Image src={coverImage} alt="" fill sizes="44px" className="object-cover" />
                       </span>

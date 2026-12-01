@@ -94,7 +94,7 @@ export default function AccountMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 min-w-48 rounded-2xl border border-ledger-line bg-white p-2 shadow-[var(--shadow-overlay)]">
+        <div className="surface absolute right-0 top-full z-50 mt-2 min-w-48 p-2 shadow-[var(--shadow-overlay)]">
           <Link
             href="/account"
             onClick={() => setOpen(false)}

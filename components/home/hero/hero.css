@@ -9,15 +9,6 @@
   Everything is prefixed `hx-`. `.hx-portal` shares the tokens with the drawer and
   tool modal, which render in a portal on <body> so they sit above the sticky header.
 */
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  /* Latin subset of the OFL-licensed face. ₹ is not in the subset, so it falls through to the site sans. */
-  src: url("/fonts/space-grotesk-700.woff2") format("woff2");
-}
-
 .hx,
 .hx-portal {
   --hx-bg0: #fffdfa;

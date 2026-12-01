@@ -260,7 +260,7 @@ export function Dropdown({
                   return (
                     <div
                       key={`section-${i}`}
-                      className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-ink-soft"
+                      className="eyebrow px-3 py-1.5 text-ink-soft"
                     >
                       {opt.sectionTitle}
                     </div>

@@ -111,7 +111,7 @@ export function SavedPageClient() {
               <li key={s.id}>
                 <Link
                   href={`/stores/${s.slug}`}
-                  className="lift flex items-center gap-3 rounded-2xl border border-ledger-line bg-white p-3"
+                  className="surface lift flex items-center gap-3 p-3"
                 >
                   <span
                     aria-hidden="true"

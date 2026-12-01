@@ -37,7 +37,7 @@ export default function PendingLink({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-white/70"
           >
-            <Loader2 className="h-6 w-6 animate-spin text-slate-700" strokeWidth={2} />
+            <Loader2 className="h-6 w-6 animate-spin text-ink-soft" strokeWidth={2} />
           </span>
         )}
       </Link>

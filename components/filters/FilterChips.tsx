@@ -46,7 +46,7 @@ export default function FilterChips({
 
   return (
     <div className="flex flex-wrap items-center gap-2" aria-label="Active filters">
-      <span className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">Showing</span>
+      <span className="eyebrow text-ink-soft">Showing</span>
       {chips.map((chip) => (
         <button
           key={chip.key}

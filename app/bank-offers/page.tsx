@@ -173,7 +173,7 @@ function BankSection({ group }: { group: BankOfferGroup }) {
           const rate = successRateLabel(coupon);
           return (
             <li key={coupon.id}>
-              <article className="flex flex-col gap-4 rounded-2xl border border-ledger-line bg-paper-raised p-4 transition-colors hover:border-inkblue/30 sm:flex-row sm:items-center">
+              <article className="surface flex flex-col gap-4 p-4 transition-colors hover:border-inkblue/30 sm:flex-row sm:items-center">
                 <div className="flex min-w-0 flex-1 items-start gap-3">
                   {logo ? (
                     <Image
@@ -281,7 +281,7 @@ export default async function BankOffersPage() {
               </span>
               Bank &amp; card offers
             </nav>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">
+            <p className="eyebrow">
               Bank &amp; card offers
             </p>
             <PageTitle className="mt-3 leading-tight">Credit card deals that actually stack</PageTitle>
@@ -308,7 +308,7 @@ export default async function BankOffersPage() {
           <div className="mx-auto max-w-6xl">
             <section aria-labelledby="how-heading" className="mt-4">
               <div className="mb-6 max-w-2xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">
+                <p className="eyebrow">
                   Before you shop
                 </p>
                 <h2 id="how-heading" className="mt-2 font-serif text-2xl font-extrabold text-ink sm:text-3xl">
@@ -344,7 +344,7 @@ export default async function BankOffersPage() {
 
             <section id="live-offers" aria-labelledby="live-heading" className="mt-14 scroll-mt-24">
               <div className="mb-4 max-w-2xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">
+                <p className="eyebrow">
                   Live now
                 </p>
                 <h2 id="live-heading" className="mt-2 font-serif text-2xl font-extrabold text-ink sm:text-3xl">
@@ -393,7 +393,7 @@ export default async function BankOffersPage() {
 
             <section aria-labelledby="compare-heading" className="mt-14">
               <div className="mb-6 max-w-2xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">
+                <p className="eyebrow">
                   At a glance
                 </p>
                 <h2 id="compare-heading" className="mt-2 font-serif text-2xl font-extrabold text-ink sm:text-3xl">
@@ -404,7 +404,7 @@ export default async function BankOffersPage() {
                   store-specific. The live count is real and comes from Durza&apos;s catalogue.
                 </p>
               </div>
-              <div className="overflow-x-auto rounded-2xl border border-ledger-line bg-white">
+              <div className="surface overflow-x-auto">
                 <table className="min-w-full text-left text-sm">
                   <thead className="bg-paper">
                     <tr>
@@ -441,7 +441,7 @@ export default async function BankOffersPage() {
 
             <section aria-labelledby="cobranded-heading" className="mt-10">
               <div className="mb-4 max-w-3xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">2026 reference</p>
+                <p className="eyebrow">2026 reference</p>
                 <h2 id="cobranded-heading" className="mt-2 font-serif text-2xl font-extrabold text-ink sm:text-3xl">
                   2026 Co-Branded Cashback Card Cheat-Sheet
                 </h2>
@@ -449,7 +449,7 @@ export default async function BankOffersPage() {
                   Quick reference for popular co-branded cards. Rates, caps, and exclusions can change—confirm live terms with your bank/store before checkout.
                 </p>
               </div>
-              <div className="overflow-x-auto rounded-2xl border border-ledger-line bg-white">
+              <div className="surface overflow-x-auto">
                 <table className="min-w-full text-left text-sm">
                   <thead className="bg-paper">
                     <tr>
@@ -473,7 +473,7 @@ export default async function BankOffersPage() {
 
             <section aria-labelledby="stack-heading" className="mt-14">
               <div className="mb-6 max-w-2xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-inkblue">
+                <p className="eyebrow">
                   Get the most out of it
                 </p>
                 <h2 id="stack-heading" className="mt-2 font-serif text-2xl font-extrabold text-ink sm:text-3xl">
@@ -504,7 +504,7 @@ export default async function BankOffersPage() {
               <h2 id="faq-heading" className="font-serif text-2xl font-extrabold text-ink">
                 Frequently asked questions
               </h2>
-              <dl className="mt-4 divide-y divide-ledger-line rounded-2xl border border-ledger-line bg-white px-5">
+              <dl className="surface mt-4 divide-y divide-ledger-line px-5">
                 {FAQS.map((faq) => (
                   <div key={faq.question} className="py-4">
                     <dt className="font-semibold text-ink">{faq.question}</dt>
@@ -549,7 +549,7 @@ export default async function BankOffersPage() {
                   <li key={guide.href}>
                     <Link
                       href={guide.href}
-                      className="flex h-full flex-col rounded-2xl border border-ledger-line bg-white p-4 transition-colors hover:border-inkblue"
+                      className="surface flex h-full flex-col p-4 transition-colors hover:border-inkblue"
                     >
                       <span className="font-serif font-bold text-ink">{guide.title}</span>
                       <span className="mt-1 text-xs leading-5 text-ink-soft">{guide.note}</span>

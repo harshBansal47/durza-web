@@ -11,9 +11,9 @@ export default function VerifiedListingsTable({
   if (!rows?.length) return null;
 
   return (
-    <section aria-labelledby={`verified-listings-${store}`} className="my-8 overflow-hidden rounded-2xl border border-ledger-line bg-white">
+    <section aria-labelledby={`verified-listings-${store}`} className="surface my-8 overflow-hidden">
       <div className="border-b border-ledger-line px-5 py-4">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-durza-deep">
+        <p className="eyebrow">
           Exact-code listings · checked {RESEARCH_CHECK_DATE}
         </p>
         <h2 id={`verified-listings-${store}`} className="mt-1 font-serif text-xl font-bold text-ink">

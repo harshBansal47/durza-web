@@ -104,11 +104,11 @@ export default function ProductDealRouter({
         : "grid gap-4 sm:grid-cols-2";
 
   return (
-    <section id="tool" aria-labelledby="deal-router-heading" className="scroll-mt-24 rounded-2xl border border-ledger-line bg-white p-5 sm:p-6">
+    <section id="tool" aria-labelledby="deal-router-heading" className="surface scroll-mt-24 p-5 sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           {eyebrow ? (
-            <p className="font-mono text-[10px] uppercase tracking-widest text-inkblue">{eyebrow}</p>
+            <p className="eyebrow">{eyebrow}</p>
           ) : null}
           <h2 id="deal-router-heading" className="mt-1 text-lg font-bold text-ink">{title}</h2>
           <p className="mt-0.5 text-xs text-ink-soft">
@@ -155,7 +155,7 @@ export default function ProductDealRouter({
             return (
             <div
               key={`${p.name}-${p.targetUrl}-${idx}`}
-              className="group flex h-full flex-col rounded-2xl border border-ledger-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-inkblue hover:shadow-sm"
+              className="surface group flex h-full flex-col p-4 transition-all hover:-translate-y-0.5 hover:border-inkblue hover:shadow-sm"
             >
               {/* 1 · Discount anchor header — badge from the DB, never invented */}
               <div className="flex flex-wrap items-center gap-2">
@@ -199,7 +199,7 @@ export default function ProductDealRouter({
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
                 aria-label={cta.replace(/\s*↗\s*$/, "")}
-                className="mt-auto inline-flex min-h-11 items-center justify-center gap-1 rounded-xl bg-ink px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-slate-800"
+                className="mt-auto inline-flex min-h-11 items-center justify-center gap-1 rounded-xl bg-ink px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-ink-hover"
               >
                 {cta}
                 {!/↗/.test(cta) && <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />}

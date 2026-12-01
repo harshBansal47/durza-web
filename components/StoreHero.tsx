@@ -90,11 +90,11 @@ export default function StoreHero({
   const countLabel = typeof offerCount === "number" && offerCount > 0 ? `${offerCount} Offers` : "Offers";
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-      <div className="bg-gradient-to-br from-slate-50 via-white to-indigo-50/30 px-5 py-5 sm:px-7 sm:py-6">
+    <section className="overflow-hidden rounded-2xl border border-ledger-line/80 bg-white shadow-sm">
+      <div className="bg-gradient-to-br from-paper-alt via-white to-indigo-50/30 px-5 py-5 sm:px-7 sm:py-6">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:gap-6">
           {/* Brand logo card */}
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs md:h-20 md:w-20">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-ledger-line/90 bg-white p-2.5 shadow-xs md:h-20 md:w-20">
             {heroImageUrl ? (
               <Image
                 src={heroImageUrl}
@@ -105,7 +105,7 @@ export default function StoreHero({
                 className="h-full w-full object-contain"
               />
             ) : (
-              <span aria-hidden="true" className="select-none text-2xl font-bold tracking-tight text-slate-400">
+              <span aria-hidden="true" className="select-none text-2xl font-bold tracking-tight text-ink-soft/70">
                 {monogram(name)}
               </span>
             )}
@@ -114,15 +114,15 @@ export default function StoreHero({
           {/* Title + trust signals */}
           <div className="min-w-0 flex-1">
             {headingLevel === 1 ? (
-              <h1 className="font-sans text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
                 {heading ?? `${name} Coupons, Deals & Smart Savings`}
               </h1>
             ) : (
-              <h2 className="font-sans text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              <h2 className="font-sans text-2xl font-bold tracking-tight text-ink md:text-3xl">
                 {heading ?? `${name} Coupons, Deals & Smart Savings`}
               </h2>
             )}
-            <p className="mt-1 max-w-2xl text-sm text-slate-600 md:text-base">{subtitle}</p>
+            <p className="mt-1 max-w-2xl text-sm text-ink-soft md:text-base">{subtitle}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium">
               {showStatus ? (
                 <>
@@ -133,7 +133,7 @@ export default function StoreHero({
                     </span>
                     {countLabel}
                   </span>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+                  <span className="rounded-full bg-paper-alt px-2.5 py-1 text-ink-soft">
                     {lastCheckedAt && !Number.isNaN(new Date(lastCheckedAt).getTime())
                       ? `Last checked ${new Date(lastCheckedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`
                       : "No recent check"}
@@ -141,7 +141,7 @@ export default function StoreHero({
                 </>
               ) : null}
               {domain ? (
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">{domain}</span>
+                <span className="rounded-full bg-paper-alt px-2.5 py-1 text-ink-soft">{domain}</span>
               ) : null}
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function StoreHero({
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
                 data-affiliate-click={ctaTrackingId}
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-ink-hover"
               >
                 {ctaLabel ?? `Go to ${name}`}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
@@ -166,11 +166,11 @@ export default function StoreHero({
       </div>
 
       {/* Quick perks bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 bg-slate-50/70 px-5 py-3 text-xs text-slate-600 sm:px-7">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ledger-line bg-paper-alt/70 px-5 py-3 text-xs text-ink-soft sm:px-7">
         {resolvedPerks.map((perk) => (
           <div key={perk.label} className="flex items-center gap-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{perk.label}</span>
-            <span className="font-semibold text-slate-800">{perk.value}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft/70">{perk.label}</span>
+            <span className="font-semibold text-ink">{perk.value}</span>
           </div>
         ))}
       </div>

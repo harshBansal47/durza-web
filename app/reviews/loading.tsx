@@ -12,7 +12,7 @@ export default function Loading() {
       </div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="overflow-hidden rounded-3xl border border-[#141413]/10 bg-white">
+          <div key={i} className="overflow-hidden rounded-3xl border border-ink/10 bg-white">
             <div className="aspect-[16/9] w-full animate-pulse bg-[#f1ede6]" />
             <div className="space-y-3 p-5">
               <div className="h-5 w-2/3 animate-pulse rounded bg-[#e9e4db]" />
