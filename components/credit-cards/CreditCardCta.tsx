@@ -15,10 +15,12 @@ import {
 export default function CreditCardCta({
   card,
   placement = "card-page-hero",
+  tone = "primary",
   className = "",
 }: {
   card: CreditCard;
   placement?: CardSrc;
+  tone?: "primary" | "secondary";
   className?: string;
 }) {
   return (
@@ -27,7 +29,11 @@ export default function CreditCardCta({
       target="_blank"
       rel="sponsored nofollow noopener"
       aria-label={ctaAccessibleLabel(card)}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-inkblue ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+        tone === "secondary"
+          ? "border border-ledger-line bg-paper-raised text-ink hover:bg-ink hover:text-paper"
+          : "bg-ink text-paper hover:bg-inkblue"
+      } ${className}`}
     >
       {ctaLabel(card.issuer.name)}
       <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
