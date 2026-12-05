@@ -259,15 +259,15 @@ export default function HeroSearch({
         <Link
           href={`/collections/${toolkit.slug}`}
           className="hx-toolkit"
-          aria-label={`Explore curated toolkit: ${toolkit.title}`}
+          aria-label={`Shop featured storefront: ${toolkit.title}`}
         >
           <span className="hx-toolkit-media" aria-hidden="true">
             <Image src={toolkit.heroImage} alt="" width={64} height={64} className="hx-toolkit-img" />
           </span>
           <span className="hx-toolkit-body">
-            <span className="hx-toolkit-kicker">Curated toolkit</span>
+            <span className="hx-toolkit-kicker">Featured storefront</span>
             <span className="hx-toolkit-title">{toolkit.title}</span>
-            <span className="hx-toolkit-meta">{toolkit.itemCountLabel} · Amazon India picks</span>
+            <span className="hx-toolkit-meta">{toolkit.itemCountLabel} · browse the products</span>
           </span>
           <span className="hx-toolkit-cta" aria-hidden="true">
             Explore <ArrowRight size={14} strokeWidth={2.3} />

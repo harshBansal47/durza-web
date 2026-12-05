@@ -1,67 +1,63 @@
 import type { Metadata } from "next";
 import CollectionsHub, { type CollectionHubItem } from "@/components/collections/CollectionsHub";
 import JsonLd from "@/components/JsonLd";
-import ListingHero from "@/components/listing/ListingHero";
 import { listAllPages } from "@/lib/content";
+import { toCollectionExperience } from "@/lib/collection-experience";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Collections Built Around Real Goals | Curated Buying Kits | Durza",
+  title: "Shop Curated Storefronts and Products | Durza",
   description:
-    "Complete multi-brand kits researched for Indian homes, wardrobes, desks, and wellness—every item vetted for real utility and linked straight to official stores.",
+    "Discover curated product storefronts. Browse useful picks by category, compare supplied prices, and shop directly with merchants.",
   alternates: { canonical: "/collections" },
   openGraph: {
-    title: "Collections Built Around Real Goals | Durza",
+    title: "Shop Curated Storefronts and Products | Durza",
     description:
-      "Complete multi-brand kits researched for Indian homes, wardrobes, desks, and wellness—every item vetted for real utility and linked straight to official stores.",
+      "Discover curated product storefronts. Browse useful picks by category, compare supplied prices, and shop directly with merchants.",
     url: absoluteUrl("/collections"),
     type: "website",
   },
 };
 
-function text(value: unknown, fallback = ""): string {
-  return typeof value === "string" && value.trim() ? value.trim() : fallback;
-}
-
 export default async function CollectionsPage() {
-  // PostgreSQL is the only content source for the collection hub.
   const pages = await listAllPages("collection");
   const items: CollectionHubItem[] = pages.map((page) => {
-    const structured = page.structured_data ?? {};
+    const data = toCollectionExperience(page);
     return {
       slug: page.slug,
-      category: text(structured.category, "Collections"),
-      title: page.title,
-      heroImage: page.hero_image_url || "/collections/amazon-beauty-toolkit/hero-vanity.webp",
-      summary: text(structured.summary) || page.description,
-      updatedLabel: text(structured.updatedLabel, "Updated recently"),
-      itemCountLabel: text(structured.itemCountLabel, "Curated picks"),
+      category: data.eyebrow,
+      title: data.title,
+      summary: data.description,
+      heroImage: data.heroImage || "",
+      products: data.allProducts.slice(0, 3).map((product) => ({
+        id: product.id,
+        name: product.name,
+        image: product.image,
+        priceLabel: product.priceLabel,
+      })),
+      productCount: data.allProducts.length,
     };
   });
   return (
-    <div className="hx-portal lx mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
+    <main className="min-h-screen bg-paper text-ink">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Collections", path: "/collections" },
+          { name: "Storefronts", path: "/collections" },
         ])}
       />
-      <ListingHero
-        eyebrow="Curated Buying Kits"
-        title="Collections Built Around Real Goals"
-        lead="Complete multi-brand kits researched for Indian homes, wardrobes, desks, and wellness—every item vetted for real utility and linked straight to official stores."
-        chips={[
-          { href: "/guides", label: "Buying guides" },
-          { href: "/reviews", label: "Reviews" },
-          { href: "/compare", label: "Comparisons" },
-          { href: "/topics", label: "Topics" },
-        ]}
-        stats={[{ value: items.length.toLocaleString("en-IN"), label: "Collections" }]}
-        trust={false}
-      />
-      <CollectionsHub items={items} />
-    </div>
+      <div className="mx-auto max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        <header className="mb-7 max-w-3xl sm:mb-9">
+          <p className="eyebrow text-accent">Durza storefronts</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Find something worth bringing home.</h1>
+          <p className="mt-2 text-sm leading-6 text-ink-soft sm:text-base">
+            Browse real product picks, grouped around the things you want to shop.
+          </p>
+        </header>
+        <CollectionsHub items={items} />
+      </div>
+    </main>
   );
 }

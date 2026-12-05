@@ -30,7 +30,7 @@ import JsonLd from "@/components/JsonLd";
 import type { CouponPublic, Store } from "@/lib/types";
 
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 const PAGE_SIZE = 20;
 
 type Params = Promise<{ slug: string }>;
@@ -51,7 +51,7 @@ async function fetchAllCategoryCoupons(categoryId: string, storeIds?: string[]):
   const total = first.total;
   if (total <= items.length) return items;
   const pages: Array<Promise<typeof first>> = [];
-  for (let skip = pageSize; skip < total && skip < 500; skip += pageSize) {
+  for (let skip = pageSize; skip < total && skip < 100; skip += pageSize) {
     pages.push(
       resilient.listCoupons({
         category_id: categoryId,
@@ -155,6 +155,13 @@ export default async function CategoryPage({
 
   const storeSlugSet = new Set(offerStores.map((s) => s.slug));
   const guides = await guidesForCategory(category.slug, categoryName, storeSlugSet);
+
+  const [categoryStoresPage, categoryEditorialPage] = await Promise.all([
+    resilient.listStores({ category_id: category.id, limit: 100 }).catch(() => ({ items: [] as Store[], total: 0, skip: 0, limit: 0 })),
+    resilient.listEditorial({ category_id: category.id, limit: 12 }).catch(() => ({ items: [] as any[], total: 0, skip: 0, limit: 0 })),
+  ]);
+  const categoryStores = categoryStoresPage.items;
+  const categoryEditorial = categoryEditorialPage.items;
 
   const subcategories = categories.filter((c) => c.parent_id === category.id);
   const parent = category.parent_id ? categories.find((c) => c.id === category.parent_id) : null;
@@ -274,6 +281,46 @@ export default async function CategoryPage({
                   ) : null}
                 </li>
               ))}
+            </ul>
+          </section>
+        )}
+
+        {categoryStores.filter((s) => !offerStores.some((o) => o.id === s.id)).length > 0 && (
+          <section aria-labelledby="category-assigned-stores" className="mt-12 border-t border-ledger-line pt-8">
+            <div className="mb-4">
+              <h2 id="category-assigned-stores" className="font-serif text-xl text-ink">More stores in {categoryName}</h2>
+            </div>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {categoryStores.filter((s) => !offerStores.some((o) => o.id === s.id)).map((s) => (
+                <li key={s.id}><StoreCard store={s} /></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {categoryEditorial.length > 0 && (
+          <section aria-labelledby="category-editorial" className="mt-12 border-t border-ledger-line pt-8">
+            <div className="mb-4">
+              <h2 id="category-editorial" className="font-serif text-xl text-ink">Editorial in {categoryName}</h2>
+            </div>
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {categoryEditorial.map((e: any) => {
+                const path = e.content_type === "guide" ? `/guides/${e.slug}`
+                  : e.content_type === "review" ? `/reviews/${e.slug}`
+                  : e.content_type === "comparison" ? `/compare/${e.slug}`
+                  : e.content_type === "collection" ? `/collections/${e.slug}`
+                  : `/stores/${e.slug}`;
+                return (
+                  <li key={e.id}>
+                    <Link href={path} className="surface flex h-full gap-3 p-4 shadow-[var(--shadow-hairline)] transition hover:-translate-y-0.5 hover:border-inkblue">
+                      <div className="min-w-0">
+                        <p className="line-clamp-2 text-sm font-semibold text-ink">{e.title}</p>
+                        <p className="mt-1 text-xs text-ink-soft">{e.content_type}</p>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}

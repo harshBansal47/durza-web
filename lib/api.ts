@@ -222,6 +222,7 @@ export interface CouponListParams {
 export interface StoreListParams {
   search?: string;
   country_code?: string;
+  category_id?: string;
   skip?: number;
   limit?: number;
   [key: string]: string | number | boolean | undefined;
@@ -384,7 +385,7 @@ export const api = {
 
 
   listEditorial: (
-    params: { content_type?: EditorialType; skip?: number; limit?: number } = {},
+    params: { content_type?: EditorialType; category_id?: string; skip?: number; limit?: number } = {},
   ) => apiFetch<Paginated<EditorialContent>>(`/editorial${qs(params)}`, { revalidate: STATIC_REVALIDATE }),
 
   /** Live collection items after referenced offers are filtered out (Phase 2 T4). */
@@ -408,7 +409,7 @@ export const api = {
     ),
 
   listEditorialFresh: (
-    params: { content_type?: EditorialType; skip?: number; limit?: number } = {},
+    params: { content_type?: EditorialType; category_id?: string; skip?: number; limit?: number } = {},
   ) => apiFetch<Paginated<EditorialContent>>(`/editorial${qs(params)}`, { cache: "no-store" }),
 
   getEditorialHomepage: () =>
@@ -673,7 +674,7 @@ export const resilient = {
   getPageBySlug: (slug: string) => orNull(api.getPageBySlug(slug)),
   getCouponVerificationHistory: (couponId: string, limit = 50) =>
     orEmptyArray(api.getCouponVerificationHistory(couponId, limit)),
-  listEditorial: (params: { content_type?: EditorialType; skip?: number; limit?: number } = {}) =>
+  listEditorial: (params: { content_type?: EditorialType; category_id?: string; skip?: number; limit?: number } = {}) =>
     orEmpty(api.listEditorial(params)),
   getEditorial: (contentType: EditorialType, slug: string) =>
     orNull(api.getEditorial(contentType, slug)),

@@ -24,7 +24,7 @@ export const SITE_NAV: readonly SiteNavItem[] = [
   { label: "Deals", href: "/deals", tier: 3 },
   { label: "Stores", href: "/stores", tier: 3 },
   { label: "Categories", href: "/categories", tier: 3 },
-  { label: "Collections", href: "/collections", tier: 3 },
+  { label: "Storefronts", href: "/collections", tier: 3 },
   { label: "Bank & card offers", href: "/bank-offers", tier: 3 },
   { label: "Credit cards", href: "/credit-cards", tier: 3 },
   { label: "How we research", href: "/methodology", tier: 3, icon: "shield" },

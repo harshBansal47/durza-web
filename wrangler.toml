@@ -17,3 +17,9 @@ binding = "IMAGES"
 [vars]
 NEXT_PUBLIC_API_URL = "https://api.durza.in/api/v1"
 API_INTERNAL_URL = "https://api.durza.in/api/v1"
+
+# Persistent OpenNext incremental cache (R2 free tier). Create the bucket:
+#   wrangler r2 bucket create couponza-web-cache
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "couponza-web-cache"

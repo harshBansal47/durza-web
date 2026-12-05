@@ -109,7 +109,7 @@ describe("HomeHero — structure", () => {
 
   it("places the curated toolkit feature below the search scopes", () => {
     renderHero();
-    const promo = screen.getByRole("link", { name: /explore curated toolkit/i });
+    const promo = screen.getByRole("link", { name: /shop featured storefront/i });
     expect(promo).toHaveAttribute("href", "/collections/complete-amazon-makeup-toolkit");
     expect(within(promo).getByText("Complete Makeup Toolkit on Amazon India")).toBeInTheDocument();
     const scopes = screen.getByRole("group", { name: "Search scope" });

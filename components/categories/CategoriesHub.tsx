@@ -104,7 +104,7 @@ export default function CategoriesHub({ items }: { items: CategoryCardData[] }) 
         className="mt-10"
         ariaLabel="More ways to browse"
         items={[
-          { href: "/collections", title: "Curated Buying Kits", note: "Multi-store kits built for WFH desks, humidity skincare & home gyms." },
+          { href: "/collections", title: "Curated storefronts", note: "Browse product picks by category and shop the products that fit." },
           { href: "/compare", title: "Side-by-Side Comparisons", note: "Amazon vs. Flipkart, brand eStores vs. marketplaces, and bank card math." },
           { href: "/stores", title: "All Stores A–Z", note: "Browse every brand hub and affiliate storefront on Durza." },
         ]}

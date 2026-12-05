@@ -5,7 +5,7 @@ export default function DiscoveryStrip({
   items = [
     { href: "/bank-offers", title: "Stack With Bank Card Offers", note: "Compare instant discounts, co-branded cashback caps, and No-Cost EMI rules." },
     { href: "/compare", title: "Side-by-Side Comparisons", note: "See where brand stores, marketplaces, and card offers actually win." },
-    { href: "/collections", title: "Curated Buying Kits", note: "Multi-store picks built around real goals and everyday Indian use cases." },
+    { href: "/collections", title: "Curated storefronts", note: "Browse product picks by category and shop the products that fit." },
   ],
   className = "mt-12",
   ariaLabel = "Keep exploring",

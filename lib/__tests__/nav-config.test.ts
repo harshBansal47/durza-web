@@ -39,7 +39,7 @@ describe("single header nav config", () => {
       "Deals",
       "Stores",
       "Categories",
-      "Collections",
+      "Storefronts",
       "Bank & card offers",
       "Credit cards",
       "Black Friday 2026",

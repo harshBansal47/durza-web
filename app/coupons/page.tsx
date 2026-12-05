@@ -21,7 +21,7 @@ import JsonLd from "@/components/JsonLd";
 import type { CouponPublic } from "@/lib/types";
 
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 const PAGE_SIZE = 20;
 
 export async function generateMetadata(): Promise<Metadata> {

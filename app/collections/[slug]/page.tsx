@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import CollectionExperience from "@/components/collections/CollectionExperience";
+import StorefrontExperience from "@/components/collections/StorefrontExperience";
 import { getPage, listPages } from "@/lib/content";
 import { toCollectionExperience } from "@/lib/collection-experience";
 import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = await getPage("collection", slug);
   if (!page) {
-    return { title: "Collection not found", robots: { index: false, follow: false } };
+    return { title: "Storefront not found", robots: { index: false, follow: false } };
   }
 
   const title = page.seo_title || page.title;
@@ -60,14 +60,14 @@ export default async function CollectionPage({ params }: Props) {
   const categoryList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${data.title} routine steps`,
+    name: `${data.title} product categories`,
     description: data.description,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     numberOfItems: data.categories.length,
     itemListElement: data.categories.map((category, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: `${category.stepLabel}: ${category.title}`,
+      name: category.title,
       description: category.shortIntro,
       url: absoluteUrl(`${data.canonical}#${category.slug}`),
     })),
@@ -107,7 +107,7 @@ export default async function CollectionPage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Collections", path: "/collections" },
+          { name: "Storefronts", path: "/collections" },
           { name: data.heroLead || data.title, path: data.canonical },
         ])}
       />
@@ -115,20 +115,20 @@ export default async function CollectionPage({ params }: Props) {
       <JsonLd data={productList} />
       {data.faqs.length > 0 ? <JsonLd data={faqPageJsonLd(data.faqs)} /> : null}
 
-      <CollectionExperience data={data} />
+      <StorefrontExperience data={data} />
 
       {data.faqs.length > 0 ? (
-        <section className="mx-auto max-w-4xl px-4 pb-16 sm:px-6" aria-labelledby="collection-faq">
-          <h2 id="collection-faq" className="font-serif text-2xl font-extrabold text-[#2C2420]">
-            Frequently asked questions
+        <section className="mx-auto max-w-4xl px-4 pb-12 sm:px-6" aria-labelledby="storefront-faq">
+          <h2 id="storefront-faq" className="text-xl font-semibold text-ink">
+            Shopping questions
           </h2>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 divide-y divide-ledger-line border-y border-ledger-line">
             {data.faqs.map((faq) => (
-              <details key={faq.question} className="group rounded-2xl border border-[#E8DDD2] bg-white p-4">
-                <summary className="cursor-pointer list-none font-semibold text-[#2C2420] marker:content-none">
+              <details key={faq.question} className="py-4">
+                <summary className="cursor-pointer font-medium text-ink marker:text-accent">
                   {faq.question}
                 </summary>
-                <p className="mt-3 text-sm leading-7 text-[#7A6A5F]">{faq.answer}</p>
+                <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-soft">{faq.answer}</p>
               </details>
             ))}
           </div>
@@ -136,10 +136,10 @@ export default async function CollectionPage({ params }: Props) {
       ) : null}
 
       {data.relatedLinks.length > 0 ? (
-        <section className="mx-auto max-w-4xl px-4 pb-16 sm:px-6" aria-labelledby="collection-related">
-          <div className="border-t border-[#E8DDD2] pt-6">
-            <h2 id="collection-related" className="font-serif text-xl font-bold text-[#2C2420]">
-              Keep exploring
+        <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6" aria-labelledby="collection-related">
+          <div className="border-t border-ledger-line pt-6">
+            <h2 id="collection-related" className="text-xl font-semibold text-ink">
+              More storefronts to explore
             </h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {data.relatedLinks.map((link) => (
@@ -149,7 +149,7 @@ export default async function CollectionPage({ params }: Props) {
                       href={link.href}
                       rel="noopener noreferrer nofollow"
                       target="_blank"
-                      className="inline-flex min-h-11 items-start gap-1.5 text-sm text-[#8F4E38] hover:underline"
+                      className="inline-flex min-h-11 items-start gap-1.5 text-sm font-medium text-accent hover:underline"
                     >
                       <span aria-hidden="true">→</span>
                       {link.label}
@@ -157,7 +157,7 @@ export default async function CollectionPage({ params }: Props) {
                   ) : (
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-11 items-start gap-1.5 text-sm text-[#8F4E38] hover:underline"
+                      className="inline-flex min-h-11 items-start gap-1.5 text-sm font-medium text-accent hover:underline"
                     >
                       <span aria-hidden="true">→</span>
                       {link.label}

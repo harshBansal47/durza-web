@@ -22,7 +22,7 @@ function columns(hasComparisons: boolean) {
     { href: "/guides", label: "Buying guides" },
     ...(hasComparisons ? [{ href: "/compare", label: "Comparisons" }] : []),
     { href: "/reviews", label: "Reviews" },
-    { href: "/collections", label: "Collections" },
+    { href: "/collections", label: "Storefronts" },
   ];
   return [
     { title: "Deals", links: dealsLinks },

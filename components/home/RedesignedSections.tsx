@@ -11,8 +11,10 @@ interface CollectionCardData {
   slug: string;
   title: string;
   summary: string;
+  category: string;
   heroImage: string;
-  productImages?: string[];
+  products: { name: string; image: string; priceLabel: string }[];
+  productCount: number;
 }
 
 interface RedesignedSectionsProps {
@@ -132,6 +134,9 @@ function Shell({
 
 const CARD =
   "group flex h-full flex-col rounded-xl border border-ledger-line bg-white p-3 transition-all hover:border-ledger-line hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
+
+const STOREFRONT_CARD =
+  "group flex h-full flex-col rounded-xl border border-ledger-line bg-white p-3 transition-colors hover:border-ink/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 const CARD_TITLE =
   "text-base font-semibold leading-snug text-ink transition-colors group-hover:text-indigo-600";
@@ -346,33 +351,33 @@ function ReviewsSection({ items }: { items: DiscoverableContent[] }) {
 /* Collections                                                                */
 /* -------------------------------------------------------------------------- */
 
-function CollectionImageGrid({ images, title, fallback }: { images: string[]; title: string; fallback: string }) {
-  const cells = images.length > 0 ? images.slice(0, 4) : [fallback];
-  while (cells.length < 4 && cells.length > 1) cells.push(cells[cells.length - 1]);
-  const isSingle = cells.length === 1;
-
-  if (isSingle) {
+function CollectionProductGrid({ item }: { item: CollectionCardData }) {
+  if (item.products.length === 0) {
     return (
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-paper-alt">
-        <Image src={cells[0]} alt={`Products in ${title}`} fill sizes="(min-width: 1024px) 33vw, 100vw" loading="lazy" unoptimized className="object-cover object-center" />
+      <div className="relative aspect-[2/1] overflow-hidden rounded-lg bg-paper-alt">
+        <Image src={item.heroImage} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" loading="lazy" unoptimized className="object-cover object-center" />
       </div>
     );
   }
-
   return (
-    <div className="grid aspect-[4/3] grid-cols-2 gap-1 overflow-hidden rounded-lg bg-paper-alt">
-      {cells.map((src, i) => (
-        <div key={`${src}-${i}`} className="relative overflow-hidden bg-paper-alt">
+    <div className="grid grid-cols-3 gap-2">
+      {item.products.map((product) => (
+        <div key={`${item.slug}-${product.name}`} className="min-w-0 overflow-hidden rounded-lg bg-paper-alt">
+          <div className="relative aspect-square">
           <Image
-            src={src}
-            alt={i === 0 ? `Products in ${title}` : ""}
-            aria-hidden={i === 0 ? undefined : true}
+            src={product.image}
+            alt={product.name}
             fill
-            sizes="(min-width: 1024px) 16vw, 50vw"
+            sizes="(min-width: 1024px) 12vw, 32vw"
             loading="lazy"
             unoptimized
-            className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+            className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
           />
+          </div>
+          <div className="px-2 pb-2">
+            <p className="line-clamp-1 text-[11px] font-medium text-ink">{product.name}</p>
+            {product.priceLabel ? <p className="mt-0.5 text-[11px] text-ink-soft">{product.priceLabel}</p> : null}
+          </div>
         </div>
       ))}
     </div>
@@ -385,20 +390,26 @@ function CollectionsSection({ items }: { items: CollectionCardData[] }) {
     <Shell id="collections" tone="soft">
       <SectionHead
         id="collections"
-        pill="Curated collections"
-        title="Shop by collection"
-        description="Product sets picked for a goal — browse the grid, open the collection, and shop the picks."
+        pill="Curated storefronts"
+        title="Find your next favorite thing"
+        description="Explore useful product picks, grouped around what you want to shop."
         href="/collections"
-        linkLabel="All collections"
+        linkLabel="All storefronts"
       />
       <div className={GRID}>
         {items.map((item) => (
-          <Link key={item.slug} href={`/collections/${item.slug}`} className={CARD}>
-            <CollectionImageGrid images={item.productImages ?? []} title={item.title} fallback={item.heroImage} />
+          <Link key={item.slug} href={`/collections/${item.slug}`} className={`${STOREFRONT_CARD} gap-3`}>
+            <CollectionProductGrid item={item} />
             <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
-              <h3 className={CARD_TITLE}>{item.title}</h3>
-              <p className={CARD_TEXT}>{item.summary}</p>
-              <CardCta>View collection</CardCta>
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-xs font-medium text-ink-soft">{item.category}</span>
+                <span className="shrink-0 text-xs text-ink-soft">
+                  {item.productCount} {item.productCount === 1 ? "product" : "products"}
+                </span>
+              </div>
+              <h3 className="mt-2 text-base font-semibold leading-snug text-ink transition-colors group-hover:text-accent">{item.title}</h3>
+              <p className="mt-1 line-clamp-1 text-sm text-ink-soft">{item.summary}</p>
+              <CardCta>Shop this storefront</CardCta>
             </div>
           </Link>
         ))}

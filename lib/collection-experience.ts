@@ -28,6 +28,8 @@ export interface CollectionExperienceProduct {
   id: string;
   name: string;
   brand: string;
+  merchant?: string;
+  subcategory?: string;
   description: string;
   image: string;
   tag: string;
@@ -169,11 +171,20 @@ function productFromBlock(
   const href = resolveCollectionHref(item.href || original.ctaHref || item.affiliate_href, slug);
   const priceLabel = asString(item.priceLabel, "Check price");
   const mrpLabel = asString(item.mrpLabel);
+  const merchant = asString(item.merchant_name)
+    || asString(item.merchant)
+    || asString(item.store_name)
+    || asString(original.storeBadge);
+  const subcategory = asString(item.subcategory)
+    || asString(item.product_subcategory)
+    || asString(original.subcategory);
 
   return {
     id,
     name,
     brand: brands[id] || asString(original.storeBadge) || asString(item.brand, "Curated pick"),
+    ...(merchant ? { merchant } : {}),
+    ...(subcategory ? { subcategory } : {}),
     description: asString(original.why) || asString(item.why) || asString(item.description),
     image: asString(item.image_url) || COLLECTION_PLACEHOLDER_IMAGE,
     tag: asString(item.badge, "Curated pick"),

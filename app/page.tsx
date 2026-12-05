@@ -59,26 +59,38 @@ function text(value: unknown, fallback = ""): string {
   return typeof value === "string" && value.trim() ? value.trim() : fallback;
 }
 
+function record(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+}
+
 function toCollectionCard(item: EditorialContent) {
   const structured = item.structured_data ?? {};
-  const productImages = (item.content_blocks ?? [])
-    .flatMap((block) =>
-      block.type === "collectionGroup" && Array.isArray(block.items)
-        ? block.items.map((raw: unknown) =>
-            text((raw as { image_url?: unknown })?.image_url),
-          )
-        : [],
-    )
-    .filter((image) => image && !image.includes("product-placeholder"))
-    .slice(0, 4);
+  const sourceProducts = (item.content_blocks ?? [])
+    .filter((block) => block.type === "collectionGroup" && Array.isArray(block.items))
+    .flatMap((block) => block.items as unknown[])
+    .map((raw) => {
+      const product = record(raw);
+      return {
+        name: text(product.name) || text(product.product),
+        image: text(product.image_url),
+        priceLabel: text(product.priceLabel),
+      };
+    })
+    .filter((product) => product.name);
+  const products = sourceProducts.filter((product) => product.image && !product.image.includes("product-placeholder"));
+  const productImages = products.slice(0, 4).map((product) => product.image);
+  const heroImage = item.hero_image_url || productImages[0] || "/collections/amazon-beauty-toolkit/product-placeholder.svg";
 
   return {
     slug: item.slug,
     title: item.title,
     summary: text(structured.summary) || item.summary,
-    heroImage: item.hero_image_url || "/collections/amazon-beauty-toolkit/hero-vanity.webp",
-    productImages,
-    itemCountLabel: text(structured.itemCountLabel, "Curated picks"),
+    category: text(structured.category, "Curated picks"),
+    heroImage,
+    products: products.slice(0, 3),
+    productCount: sourceProducts.length,
   };
 }
 
@@ -237,9 +249,20 @@ export default async function HomePage() {
 
   // Collections are DB-backed; the editorial homepage feed is their only source.
   const collectionsForRail = editorial.collections.map(toCollectionCard);
-  const toolkitCollection = collectionsForRail.find(
+  const featuredCollection = collectionsForRail.find(
     (item) => item.slug === "complete-amazon-makeup-toolkit",
   );
+  const toolkitCollection = featuredCollection
+    ? {
+        slug: featuredCollection.slug,
+        title: featuredCollection.title,
+        summary: featuredCollection.summary,
+        itemCountLabel: featuredCollection.productCount
+          ? `${featuredCollection.productCount.toLocaleString("en-IN")} products`
+          : "Curated products",
+        heroImage: featuredCollection.heroImage,
+      }
+    : null;
 
   // Hero view-model. The search index is separate from the visible rails: it is
   // capped to keep the client payload small and keyed by coupon id, so the same

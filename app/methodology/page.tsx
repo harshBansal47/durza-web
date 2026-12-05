@@ -4,7 +4,7 @@ import ContentPage from "@/components/content/ContentPage";
 import VerifiedResearchPanel from "@/components/editorial/VerifiedResearchPanel";
 import { getPage } from "@/lib/content";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "How Durza researches",

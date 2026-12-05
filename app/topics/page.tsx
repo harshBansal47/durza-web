@@ -72,7 +72,7 @@ export default async function TopicsIndexPage() {
           { href: "/guides", label: "Buying guides" },
           { href: "/reviews", label: "Reviews" },
           { href: "/compare", label: "Comparisons" },
-          { href: "/collections", label: "Collections" },
+          { href: "/collections", label: "Storefronts" },
         ]}
         stats={[
           { value: editorialCount.toLocaleString("en-IN"), label: "Guides, reviews & comparisons" },

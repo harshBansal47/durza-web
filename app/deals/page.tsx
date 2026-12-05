@@ -8,7 +8,7 @@ import KeywordForm from "@/components/filters/KeywordForm";
 import DealsFeedSection from "@/components/deals/DealsFeedSection";
 
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 export const metadata: Metadata = {
   // Static copy on purpose: an exact-count title/description forced one Neon round
   // trip before <head> could flush — costing ~0.5s on every cold render for very

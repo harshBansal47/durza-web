@@ -32,3 +32,4 @@ One theme, one set of primitives. If a page needs something below, use it instea
 ## Rules
 - Never remove the base block of `.btn`. (A refactor once did, which left every button at 50% opacity with no padding.)
 - Persuade with clarity, not pressure: no fake urgency, no countdowns, no implied endorsement badges.
+- **Storefronts:** lead with the actual products, not editorial copy. Use real product imagery, concise product names, merchant attribution, and only source-provided prices; show an MRP or discount only when the supplied numeric values support it. Keep category navigation and useful filters close to the product grid, and keep affiliate disclosure visible.

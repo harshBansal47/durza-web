@@ -34,13 +34,20 @@ function expiryOf(jwt: string): number | null {
   }
 }
 
+// Paths that need an up-to-date session for server-side rendering. Public
+// content pages are cached/static, so refreshing auth for them wastes CPU.
+const SESSION_PATHS = /^\/(account|admin|api\/session|api\/auth|auth)(\/|$)/;
+
 export default async function proxy(request: NextRequest) {
-  const access = request.cookies.get(ACCESS_COOKIE)?.value;
+  const { pathname } = request.nextUrl;
+
+  // Fast path: never do auth work for anonymous requests, and never for
+  // public navigation. Public pages don't need a refreshed token.
   const refresh = request.cookies.get(REFRESH_COOKIE)?.value;
-
-  // Nothing to do for anonymous visitors.
   if (!refresh) return NextResponse.next();
+  if (!SESSION_PATHS.test(pathname)) return NextResponse.next();
 
+  const access = request.cookies.get(ACCESS_COOKIE)?.value;
   const nowSeconds = Date.now() / 1000;
   const accessExpiry = access ? expiryOf(access) : 0;
   const needsRefresh = accessExpiry === null || accessExpiry - nowSeconds < REFRESH_MARGIN_SECONDS;
@@ -89,8 +96,7 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Never run on the API itself, the /go redirects (a redirect needs no session work and
-  // should be as fast as possible), static assets, image optimisation or the service worker:
-  // only on real page navigations.
-  matcher: ["/((?!api|go/|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|sw.js).*)"],
+  // Only session-requiring routes. Public pages, API (non-session), /go redirects,
+  // static assets, image optimisation and the service worker skip middleware entirely.
+  matcher: ["/account/:path*", "/admin/:path*", "/api/session", "/api/auth/:path*", "/auth/:path*"],
 };

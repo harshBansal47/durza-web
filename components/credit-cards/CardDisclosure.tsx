@@ -16,7 +16,7 @@ export default function CardDisclosure({ compact = false }: { compact?: boolean 
       <AffiliateDisclosure />
       <p className="mt-2">
         Card links pass through our tracking provider to the issuer&apos;s site. We do not collect
-        your application details, and commission never changes how cards are ordered.
+        your application details.
       </p>
     </aside>
   );

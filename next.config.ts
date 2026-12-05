@@ -40,7 +40,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**" },
       { protocol: "https", hostname: "m.media-amazon.com" },
     ],
-    unoptimized: process.env.CAPACITOR_BUILD === "true",
+    // Free plan: do not run on-worker image optimization (CPU). Serve source images.
+    // A Cloudflare Images binding can replace this on paid plans.
+    unoptimized: true,
   },
   // `headers()` is not supported by a static export (the Capacitor build), so it is only
   // defined for the server build.

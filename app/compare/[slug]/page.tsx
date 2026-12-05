@@ -5,7 +5,7 @@ import { getPage, listPages } from "@/lib/content";
 import { contentPageMetadata } from "@/lib/content/render";
 
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ slug: string }> };
 

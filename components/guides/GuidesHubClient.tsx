@@ -166,7 +166,7 @@ export default function GuidesHubClient({ items }: { items: GuideHubItem[] }) {
         ariaLabel="Explore more"
         items={[
           { href: "/compare", title: "Side-by-Side Comparisons", note: "Amazon vs Flipkart, brand stores vs marketplaces, and bank card math." },
-          { href: "/collections", title: "Curated Buying Kits", note: "Multi-store kits for WFH desks, humidity skincare, home gyms, and more." },
+          { href: "/collections", title: "Curated storefronts", note: "Browse product picks by category and shop the products that fit." },
           { href: "/stores", title: "Official Brand Stores", note: "Browse verified brand hubs and partner storefronts on Durza." },
         ]}
       />
